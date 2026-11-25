@@ -1,5 +1,4 @@
 'use strict';
-const _ = (typeof window !== 'undefined' && window._) || function (s) { return s; };
 'require view';
 'require rpc';
 'require fs';
