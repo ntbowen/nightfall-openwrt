@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: nightfall-monitor 1.0\n"
+"Project-Id-Version: nightfall 1.0\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: Devin <devin@cognition.ai>\n"
 "Language-Team: Chinese (Simplified Han script)\n"
@@ -9,2882 +9,3909 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid ""
+msgstr "现在"
+
+msgid " (ваш)"
+msgstr "现在"
+
+msgid " (входящее на WAN: "
+msgstr "现在"
+
+msgid " (данные свежие)"
+msgstr "现在"
+
+msgid " (до 25 секунд)…"
+msgstr "现在"
+
+msgid " (до 30 секунд)…"
+msgstr "现在"
+
+msgid " (записей: "
+msgstr "现在"
+
+msgid " (нагрузка "
+msgstr "现在"
+
+msgid " (накоплено %s сут из %s)"
+msgstr "现在"
+
+msgid " (обновления, DNS, замер скорости, прокси или VPN на роутере). В список устройств он не входит."
+msgstr "现在"
+
+msgid " (по данным устройств)"
+msgstr "现在"
+
+msgid " · автозапуск включён"
+msgstr "现在"
+
+msgid " · автозапуск выключен"
+msgstr "现在"
+
+msgid " · дальше "
+msgstr "现在"
+
+msgid " · за NAT"
+msgstr "现在"
+
+msgid " · записей "
+msgstr "现在"
+
+msgid " · и ещё "
+msgstr "现在"
+
+msgid " · канал "
+msgstr "现在"
+
+msgid " · линк "
+msgstr "现在"
+
+msgid " · обновлено "
+msgstr "现在"
+
+msgid " · опрос раз в "
+msgstr "现在"
+
+msgid " · подключился "
+msgstr "现在"
+
+msgid " · показаны "
+msgstr "现在"
+
+msgid " · показаны %s самых активных из %s"
+msgstr "现在"
+
+msgid " · работает "
+msgstr "现在"
+
+msgid " · ушёл "
+msgstr "现在"
+
+msgid " · частный MAC"
+msgstr "现在"
+
+msgid " · через ретранслятор"
+msgstr "现在"
+
+msgid " · шлюз "
+msgstr "现在"
+
+msgid " Б"
+msgstr "现在"
+
+msgid " Вероятная причина: аппаратное ускорение пакетов (Сеть → Межсетевой экран) скрывает трафик от счётчиков порта."
+msgstr "现在"
+
+msgid " ГБ"
+msgstr "现在"
+
+msgid " Запись истории Wi-Fi выключена в настройках (WIFI_HIST=0)."
+msgstr "现在"
+
+msgid " КБ"
+msgstr "现在"
+
+msgid " МБ"
+msgstr "现在"
+
+msgid " Мбит/с"
+msgstr "现在"
+
+msgid " Обновите тему на роутере до последней версии."
+msgstr "现在"
+
+msgid " Причина: на роутере включено аппаратное ускорение пакетов (Сеть → Межсетевой экран), оно скрывает часть трафика от счётчиков порта."
+msgstr "现在"
+
+msgid " Пустые клетки — время, за которое истории ещё нет: подробные данные хранятся 7 суток, а длинная история (до "
+msgstr "现在"
+
+msgid " Сейчас запись истории Wi-Fi выключена в настройках (WIFI_HIST=0)."
+msgstr "现在"
+
+msgid " Сейчас стоит «auto»: роутер выбирает сам, но не всегда удачно."
+msgstr "现在"
+
+msgid " Собственный трафик роутера: "
+msgstr "现在"
+
+msgid " адреса"
+msgstr "现在"
+
+msgid " в день."
+msgstr "现在"
+
+msgid " групп из "
+msgstr "现在"
+
+msgid " д "
+msgstr "现在"
+
+msgid " дБм"
+msgstr "现在"
+
+msgid " дБм. Поднесите ближе к роутеру или добавьте точку доступа; если устройство на 2,4 ГГц, проверьте, нет ли помех на канале (карточка ниже)."
+msgstr "现在"
+
+msgid " для роутера на 24 часа?"
+msgstr "现在"
+
+msgid " дн."
+msgstr "现在"
+
+msgid " за неделю"
+msgstr "现在"
+
+msgid " загружен (сетей на нём: "
+msgstr "现在"
+
+msgid " занят не сильнее других: менять канал нет смысла."
+msgstr "现在"
+
+msgid " записей"
+msgstr "现在"
+
+msgid " и "
+msgstr "现在"
+
+msgid " и перезагрузите роутер."
+msgstr "现在"
+
+msgid " из "
+msgstr "现在"
+
+msgid " из диапазона провайдерского NAT (CGNAT или двойной NAT): входящие соединения из интернета и проброс портов, скорее всего, не заработают. Выход: запросить у провайдера «белый» IP."
+msgstr "现在"
+
+msgid " категорий)"
+msgstr "现在"
+
+msgid " мин"
+msgstr "现在"
+
+msgid " мс"
+msgstr "现在"
+
+msgid " не похож на NAT провайдера: проброс портов и входящие соединения возможны."
+msgstr "现在"
+
+msgid " отключений за период. Часто виновато энергосбережение Wi‑Fi на устройстве; попробуйте отключить его или включить «Фиксированный MAC» вместо частного."
+msgstr "现在"
+
+msgid " отключился"
+msgstr "现在"
+
+msgid " подключился"
+msgstr "现在"
+
+msgid " раз в час и переживёт перезагрузку роутера."
+msgstr "现在"
+
+msgid " с"
+msgstr "现在"
+
+msgid " с "
+msgstr "现在"
+
+msgid " свободен: менять ничего не нужно."
+msgstr "现在"
+
+msgid " сегодня"
+msgstr "现在"
+
+msgid " суток) копится с момента обновления до v1.14.0 и со временем заполнит карту."
+msgstr "现在"
+
+msgid " счётчики порта WAN показывали заметно меньше, чем прошло через устройства (аппаратное ускорение пакетов скрывает трафик от порта), поэтому итог взят по данным устройств, без трафика самого роутера. Они совпадают с отчётом по дню (нажмите на день)."
+msgstr "现在"
+
+msgid " устр. · "
+msgstr "现在"
+
+msgid " устройств"
+msgstr "现在"
+
+msgid " устройств, на 5 ГГц "
+msgstr "现在"
+
+msgid " ч "
+msgstr "现在"
+
+msgid " число"
+msgstr "现在"
+
+msgid " — лимит будет превышен"
+msgstr "现在"
+
+msgid " — не было в сети"
+msgstr "现在"
+
 msgid "% от вчера"
-msgstr "% 较昨日"
+msgstr "现在"
 
 msgid "%s %s"
-msgstr "%s %s"
+msgstr "现在"
 
 msgid "%s дБм"
-msgstr "%s dBm"
+msgstr "现在"
 
 msgid "%s из %s"
-msgstr "%s / %s"
+msgstr "现在"
 
 msgid "%s мин"
-msgstr "%s 分钟"
+msgstr "现在"
 
 msgid "%s с"
-msgstr "%s 秒"
+msgstr "现在"
 
 msgid "%s ч %s мин"
-msgstr "%s 小时 %s 分钟"
+msgstr "现在"
 
 msgid "%s%s"
-msgstr "%s%s"
+msgstr "现在"
 
 msgid "%s%s · период %s — %s (%s)"
-msgstr "%s%s · 周期 %s — %s（%s）"
+msgstr "现在"
 
 msgid "%s: нет данных"
-msgstr "%s：无数据"
+msgstr "现在"
 
 msgid "%s: ↓ %s, ↑ %s%s. Нажмите, чтобы увидеть, кто сколько скачал"
-msgstr "%s：↓ %s，↑ %s%s。点击查看各设备下载量"
+msgstr "现在"
 
 msgid "(ваш)"
-msgstr "（你的）"
+msgstr "现在"
 
 msgid "(входящее на WAN:"
-msgstr "（WAN 入站："
+msgstr "现在"
 
 msgid "(данные свежие)"
-msgstr "（数据最新）"
+msgstr "现在"
 
 msgid "(до 25 секунд)…"
-msgstr "（最多 25 秒）…"
+msgstr "现在"
 
 msgid "(до 30 секунд)…"
-msgstr "（最多 30 秒）…"
+msgstr "现在"
 
 msgid "(записей:"
-msgstr "（记录数："
+msgstr "现在"
 
 msgid "(нагрузка"
-msgstr "（负载"
+msgstr "现在"
 
 msgid "(накоплено %s сут из %s)"
-msgstr "（已积累 %s/%s 天）"
+msgstr "现在"
 
 msgid "(обновления, DNS, замер скорости, прокси или VPN на роутере). В список устройств он не входит."
-msgstr "（更新、DNS、测速、代理或 VPN 等路由器自身流量）。不计入设备列表。"
+msgstr "现在"
 
 msgid "(по данным устройств)"
-msgstr "（按设备统计）"
+msgstr "现在"
 
 msgid ") меньше счётчика WAN: часть трафика не приписывается устройствам (аппаратное ускорение пакетов, служебный трафик, устройства вне первой сотни записей)."
-msgstr "）低于 WAN 计数器：部分流量未归属到设备（硬件加速、系统流量、超出前 100 条记录的设备）。"
+msgstr "现在"
 
 msgid "), но сборщик не работает. Перезапустите его: /etc/init.d/nightfall-collector restart, либо перезагрузите роутер."
-msgstr "），但收集器未运行。请重启：/etc/init.d/nightfall-collector restart，或重启路由器。"
+msgstr "现在"
 
 msgid "), но сейчас к нему никто не подключён. Подключите телефон, первые точки появятся примерно через минуту. Проводные устройства здесь не учитываются."
-msgstr "），但当前没有设备连接。连接手机后约 1 分钟出现数据点。有线设备不在此统计。"
+msgstr "现在"
 
 msgid "), сборщик работает"
-msgstr "），收集器运行中"
+msgstr "现在"
 
 msgid "), сигнал читается ("
-msgstr "），信号可读取（"
+msgstr "现在"
 
 msgid "). Если SSH или LuCI доступны из интернета, закройте их или смените пароль."
-msgstr "）。若 SSH 或 LuCI 可从互联网访问，请关闭或更换密码。"
+msgstr "现在"
 
 msgid "). Свободнее канал"
-msgstr "）。更空闲的信道"
+msgstr "现在"
+
+msgid "). Свободнее канал "
+msgstr "现在"
 
 msgid "). Сменить: «Сеть → Беспроводная сеть → Изменить → Канал»."
-msgstr "）。更改：网络 → 无线网络 → 编辑 → 信道。"
+msgstr "现在"
 
 msgid ", до %s КБ за раз"
-msgstr "，每次最多 %s KB"
+msgstr "现在"
 
 msgid ", нагрузка"
-msgstr "，负载"
+msgstr "现在"
+
+msgid ", нагрузка "
+msgstr "现在"
 
 msgid ", не нашлось имён:"
-msgstr "，未解析到名称："
+msgstr "现在"
+
+msgid ", не нашлось имён: "
+msgstr "现在"
 
 msgid ", неизменённые файлы пропускаются"
-msgstr "，未变更文件将跳过"
+msgstr "现在"
 
 msgid ", но записей в истории нет. Подождите 1–2 минуты и обновите страницу. Если не помогло: /etc/init.d/nightfall-collector restart."
-msgstr "，但历史中暂无记录。请等待 1–2 分钟后刷新；无效则执行 /etc/init.d/nightfall-collector restart。"
+msgstr "现在"
 
 msgid ", но он не смонтирован."
-msgstr "，但未挂载。"
+msgstr "现在"
 
 msgid ", но уровень сигнала разобрать не удалось. Пришлите это сообщение разработчику:"
-msgstr "，但无法解析信号强度。请将此消息发送给开发者："
+msgstr "现在"
+
+msgid ", но уровень сигнала разобрать не удалось. Пришлите это сообщение разработчику: "
+msgstr "现在"
 
 msgid ", обычно около"
-msgstr "，通常约"
+msgstr "现在"
+
+msgid ", обычно около "
+msgstr "现在"
 
 msgid ", получено только"
-msgstr "，仅收到"
+msgstr "现在"
+
+msgid ", получено только "
+msgstr "现在"
 
 msgid ", проброшенных портов нет."
-msgstr "，无端口转发。"
+msgstr "现在"
 
 msgid ", свободно"
-msgstr "，空闲"
+msgstr "现在"
+
+msgid ", свободно "
+msgstr "现在"
 
 msgid ", цвет — средний сигнал. Если устройство стабильно красное, поднесите его ближе или добавьте повторитель; красное только в определённые часы — помеха от соседей или бытовой техники. Нажмите имя, чтобы увидеть минутный график."
-msgstr "，颜色表示平均信号。设备持续显示红色时请靠近路由器或加装中继；仅特定时段变红说明有邻居或家电干扰。点击名称查看逐分钟信号图。"
+msgstr "现在"
 
 msgid ". Если он не нужен, выключите службу."
-msgstr "。如不需要请停用该服务。"
+msgstr "现在"
 
 msgid ". Если там «Permission denied» или «Access denied», выйдите из LuCI и войдите снова (нужны новые права)."
-msgstr "。若出现 \"Permission denied\" 或 \"Access denied\"，请退出 LuCI 重新登录（需要刷新权限）。"
+msgstr "现在"
 
 msgid ". Если часть устройств умеет 5 ГГц, переведите их туда: быстрее и меньше помех."
-msgstr "。若部分设备支持 5 GHz，请切换到该频段：速度更快、干扰更少。"
+msgstr "现在"
 
 msgid ". Журнал роутера хранит только последние события с момента загрузки."
-msgstr "。路由器日志仅保留本次启动后的最近事件。"
+msgstr "现在"
 
 msgid ". Итоги считаются только по ним."
-msgstr "。统计仅计入这些记录。"
+msgstr "现在"
 
 msgid ". Нужен пакет etherwake (apk add etherwake)."
-msgstr "。需要安装 etherwake（apk add etherwake）。"
+msgstr "现在"
 
 msgid ". Обновите страницу."
-msgstr "。请刷新页面。"
+msgstr "现在"
 
 msgid ". Обновить: команда /update в Telegram-боте или установщик в терминале роутера (install-update.sh --list покажет версии)."
-msgstr "。更新方式：Telegram 机器人发送 /update，或在路由器终端运行安装脚本（install-update.sh --list 查看版本）。"
+msgstr "现在"
 
 msgid ". Проверьте, что они нужны."
-msgstr "。请确认确实需要。"
+msgstr "现在"
 
 msgid ". Тёмнее — меньше, ярче — больше (максимум"
-msgstr "。颜色越深表示越少，越亮表示越多（最大值"
+msgstr "现在"
+
+msgid ". Тёмнее — меньше, ярче — больше (максимум "
+msgstr "现在"
 
 msgid ". Это может быть облачная копия камеры или телефона, но стоит убедиться."
-msgstr "。这可能是摄像头或手机的云端副本，建议确认一下。"
+msgstr "现在"
 
 msgid "1 час"
-msgstr "1 小时"
+msgstr "现在"
 
 msgid "2,4 ГГц"
-msgstr "2.4 GHz"
+msgstr "现在"
 
 msgid "24 часа"
-msgstr "24 小时"
+msgstr "现在"
 
 msgid "30 дней"
-msgstr "30 天"
+msgstr "现在"
 
 msgid "5 ГГц"
-msgstr "5 GHz"
+msgstr "现在"
 
 msgid "6 ГГц"
-msgstr "6 GHz"
+msgstr "现在"
 
 msgid "60 ГГц"
-msgstr "60 GHz"
+msgstr "现在"
 
 msgid "7 дней"
-msgstr "7 天"
+msgstr "现在"
 
 msgid "90 дней"
-msgstr "90 天"
+msgstr "现在"
 
 msgid ": вход"
-msgstr ": 登录"
+msgstr "现在"
+
+msgid ": вход "
+msgstr "现在"
 
 msgid ": доступ закрыт"
-msgstr ": 访问已关闭"
+msgstr "现在"
 
 msgid ": доступ открыт"
-msgstr ": 访问已开放"
+msgstr "现在"
 
 msgid ": неудачная попытка"
-msgstr ": 失败尝试"
+msgstr "现在"
+
+msgid ": неудачная попытка "
+msgstr "现在"
 
 msgid ": отдано"
-msgstr ": 已发送"
+msgstr "现在"
+
+msgid ": отдано "
+msgstr "现在"
 
 msgid ": сегодня"
-msgstr ": 今天"
+msgstr "现在"
+
+msgid ": сегодня "
+msgstr "现在"
 
 msgid ": сетей на нём"
-msgstr ": 同信道网络数"
+msgstr "现在"
+
+msgid ": сетей на нём "
+msgstr "现在"
 
 msgid ": средний сигнал"
-msgstr ": 平均信号"
+msgstr "现在"
+
+msgid ": средний сигнал "
+msgstr "现在"
 
 msgid "; по прогнозу к концу месяца ≈ %s%%"
-msgstr "；预计月底约 %s%%"
+msgstr "现在"
 
 msgid "API панели"
-msgstr "面板 API"
+msgstr "现在"
+
+msgid "CDN и инфраструктура"
+msgstr "现在"
 
 msgid "Chat id найден:"
-msgstr "已获取 Chat ID："
+msgstr "现在"
+
+msgid "Chat id найден: "
+msgstr "现在"
 
 msgid "Cloudflare (25 МБ на поток)"
-msgstr "Cloudflare（每线程 25 MB）"
+msgstr "现在"
 
 msgid "DHCPv6 и RA"
-msgstr "DHCPv6 与 RA"
+msgstr "现在"
 
 msgid "DNS и DHCP"
-msgstr "DNS 与 DHCP"
+msgstr "现在"
+
+msgid "DNS и инфраструктура"
+msgstr "现在"
 
 msgid "DNS поверх HTTPS"
-msgstr "DNS over HTTPS"
+msgstr "现在"
 
 msgid "DNS-запросы"
-msgstr "DNS 查询"
+msgstr "现在"
 
 msgid "FTP без шифрования"
-msgstr "FTP（未加密）"
+msgstr "现在"
 
 msgid "HTTP (альт.)"
-msgstr "HTTP（备用）"
+msgstr "现在"
 
 msgid "HTTPS (альт.)"
-msgstr "HTTPS（备用）"
+msgstr "现在"
 
 msgid "Hetzner (Германия, 100 МБ на поток)"
-msgstr "Hetzner（德国，每线程 100 MB）"
+msgstr "现在"
+
+msgid "IP без DNS-имени"
+msgstr "现在"
 
 msgid "LAN-мост"
-msgstr "LAN 桥接"
+msgstr "现在"
 
 msgid "Lite для слабых роутеров: опрос раз в минуту, без учёта по приложениям и истории Wi‑Fi. Меняется в настройках ниже (LITE)."
-msgstr "Lite 模式适合低性能路由器：每分钟轮询一次，不统计应用和 Wi-Fi 历史。可在下方设置中更改（LITE）。"
+msgstr "现在"
 
 msgid "Nightfall monitor — диагностика,"
-msgstr "Nightfall monitor — 诊断，"
+msgstr "现在"
+
+msgid "Nightfall monitor — диагностика, "
+msgstr "现在"
 
 msgid "OVH (Франция, 100 МБ на поток)"
-msgstr "OVH（法国，每线程 100 MB）"
+msgstr "现在"
 
 msgid "SSH-доступ"
-msgstr "SSH 访问"
+msgstr "现在"
 
 msgid "TCP %s · UDP %s · прочие %s"
-msgstr "TCP %s · UDP %s · 其他 %s"
+msgstr "现在"
+
+msgid "Telegram — уведомления и управление"
+msgstr "现在"
 
 msgid "Telnet без шифрования"
-msgstr "Telnet（未加密）"
+msgstr "现在"
+
+msgid "VK Видео"
+msgstr "现在"
 
 msgid "VPN и прокси"
-msgstr "VPN 与代理"
+msgstr "现在"
+
+msgid "WAN / интернет"
+msgstr "现在"
 
 msgid "Wi-Fi клиентов"
-msgstr "Wi-Fi 客户端"
+msgstr "现在"
 
 msgid "Wi-Fi клиентов: %s"
-msgstr "Wi-Fi 客户端：%s"
+msgstr "现在"
 
 msgid "Wi-Fi клиенты"
-msgstr "Wi-Fi 客户端"
+msgstr "现在"
 
 msgid "Wi-Fi перезапускается…"
-msgstr "Wi-Fi 正在重启…"
+msgstr "现在"
 
 msgid "Wi-Fi работает ("
-msgstr "Wi-Fi 运行中（"
+msgstr "现在"
 
 msgid "Wi-Fi точка доступа"
-msgstr "Wi-Fi 热点"
+msgstr "现在"
 
 msgid "Wi‑Fi: загруженность каналов"
-msgstr "Wi-Fi：信道占用情况"
+msgstr "现在"
 
 msgid "bufferbloat: на время теста канал загружается скачиванием (нужен curl)"
-msgstr "bufferbloat：测试期间通过下载占满带宽（需要 curl）"
+msgstr "现在"
 
 msgid "nightfall-журнал.csv"
-msgstr "nightfall-日志.csv"
+msgstr "现在"
+
+msgid " Мбит/с"
+msgstr "现在"
 
 msgid "· автозапуск включён"
-msgstr "· 已设开机自启"
+msgstr "现在"
 
 msgid "· автозапуск выключен"
-msgstr "· 未设开机自启"
+msgstr "现在"
 
 msgid "· дальше"
-msgstr "· 继续"
+msgstr "现在"
 
 msgid "· за NAT"
-msgstr "· 位于 NAT 后"
+msgstr "现在"
 
 msgid "· и ещё"
-msgstr "· 等"
+msgstr "现在"
 
 msgid "· канал"
-msgstr "· 信道"
+msgstr "现在"
 
 msgid "· линк"
-msgstr "· 链路"
+msgstr "现在"
 
 msgid "· опрос раз в"
-msgstr "· 轮询间隔"
+msgstr "现在"
 
 msgid "· подключился"
-msgstr "· 已连接"
+msgstr "现在"
 
 msgid "· показаны"
-msgstr "· 已显示"
+msgstr "现在"
 
 msgid "· показаны %s самых активных из %s"
-msgstr "· 显示最活跃的 %s 个，共 %s 个"
+msgstr "现在"
 
 msgid "· работает"
-msgstr "· 运行中"
+msgstr "现在"
 
 msgid "· ушёл"
-msgstr "· 已离线"
+msgstr "现在"
 
 msgid "· частный MAC"
-msgstr "· 随机 MAC"
+msgstr "现在"
 
 msgid "· шлюз"
-msgstr "· 网关"
+msgstr "现在"
 
 msgid "» отключена."
-msgstr "」已停用。"
+msgstr "现在"
 
 msgid "» снова в интернете."
-msgstr "」已重新联网。"
+msgstr "现在"
 
 msgid "» создана. Добавьте в неё устройства в их карточках."
-msgstr "」已创建。请在各设备卡片中将其加入。"
+msgstr "现在"
 
 msgid "»). Обычно здесь должно быть «REJECT»."
-msgstr "」）。此处通常应为 \"REJECT\"。"
+msgstr "现在"
 
 msgid "»: данных пока нет."
-msgstr "」：暂无数据。"
+msgstr "现在"
 
 msgid "»? Устройства останутся без группы."
-msgstr "」？设备将不属于任何组。"
+msgstr "现在"
 
 msgid "Авто"
-msgstr "自动"
+msgstr "现在"
 
 msgid "Автозамер выключен"
-msgstr "自动测速已关闭"
+msgstr "现在"
 
 msgid "Автозапуск: вкл"
-msgstr "开机自启：开"
+msgstr "现在"
 
 msgid "Автозапуск: выкл"
-msgstr "开机自启：关"
+msgstr "现在"
+
+msgid "Автоматически получать новые записи каждые 20 секунд"
+msgstr "现在"
 
 msgid "Автоматически скопировать не удалось. Выделите текст и скопируйте вручную (Ctrl+C)."
-msgstr "自动复制失败。请手动选择文本并复制（Ctrl+C）。"
+msgstr "现在"
 
 msgid "Автоматический замер"
-msgstr "自动测速"
+msgstr "现在"
+
+msgid "Автообновление: вкл"
+msgstr "现在"
+
+msgid "Автообновление: выкл"
+msgstr "现在"
 
 msgid "Адрес WAN и CGNAT"
-msgstr "WAN 地址与 CGNAT"
+msgstr "现在"
 
 msgid "Адрес WAN появится после ближайшего шага сборщика (раз в 5 минут)."
-msgstr "WAN 地址将在收集器下一轮采集后显示（每 5 分钟）。"
+msgstr "现在"
 
 msgid "Адрес на WAN"
-msgstr "WAN 上的地址"
+msgstr "现在"
+
+msgid "Адрес на WAN "
+msgstr "现在"
 
 msgid "Адрес узла"
-msgstr "节点地址"
+msgstr "现在"
 
 msgid "Активные предупреждения:"
-msgstr "活动警告："
+msgstr "现在"
+
+msgid "Активные предупреждения: "
+msgstr "现在"
 
 msgid "Активных соединений нет"
-msgstr "无活动连接"
+msgstr "现在"
 
 msgid "Аптайм: %s · нагрузка %s"
-msgstr "运行时间：%s · 负载 %s"
+msgstr "现在"
 
 msgid "Б"
-msgstr "B"
+msgstr "现在"
+
+msgid "Банки и платежи"
+msgstr "现在"
 
 msgid "Без группы"
-msgstr "未分组"
+msgstr "现在"
 
 msgid "Безопасность"
-msgstr "安全"
+msgstr "现在"
+
+msgid "Безопасность и сертификаты"
+msgstr "现在"
 
 msgid "Беспроводные клиенты ненадолго отключатся."
-msgstr "无线客户端将短暂断开。"
+msgstr "现在"
 
 msgid "Блокировка и расписание доступны на странице «Обзор» (Статус → Обзор), карточка «Доступ в интернет»."
-msgstr "屏蔽与定时规则在「概览」页（状态 → 概览）「互联网访问」卡片中管理。"
+msgstr "现在"
 
 msgid "Блокировки"
-msgstr "屏蔽"
+msgstr "现在"
 
 msgid "Больше всего трафика сегодня"
-msgstr "今日流量最高"
+msgstr "现在"
 
 msgid "Бот с кнопками: меню, блокировка, перезагрузка (0/1)"
-msgstr "带按钮的机器人：菜单、屏蔽、重启（0/1）"
+msgstr "现在"
 
 msgid "Бот убирает за собой: ответ всегда внизу, команды удаляются (0/1)"
-msgstr "机器人自动清理：回复固定在底部，命令消息自动删除（0/1）"
+msgstr "现在"
 
 msgid "Будни"
-msgstr "工作日"
+msgstr "现在"
 
 msgid "В день"
-msgstr "每天"
+msgstr "现在"
 
 msgid "В журнале много неудачных входов ("
-msgstr "日志中存在大量登录失败（"
+msgstr "现在"
 
 msgid "В журнале роутера записей этой службы нет."
-msgstr "路由器日志中没有该服务的记录。"
+msgstr "现在"
 
 msgid "В начале"
-msgstr "开头"
+msgstr "现在"
+
+msgid "В памяти: "
+msgstr "现在"
 
 msgid "В сети"
-msgstr "在线"
+msgstr "现在"
 
 msgid "В среднем"
-msgstr "平均"
+msgstr "现在"
 
 msgid "В среднем за день"
-msgstr "日均"
+msgstr "现在"
+
+msgid "ВКонтакте"
+msgstr "现在"
 
 msgid "Ваш канал"
-msgstr "您的信道"
+msgstr "现在"
+
+msgid "Ваш канал "
+msgstr "现在"
 
 msgid "Введите адрес или имя узла: буквы, цифры, точка, дефис."
-msgstr "请输入地址或主机名：字母、数字、点、连字符。"
+msgstr "现在"
 
 msgid "Веб-сервер LuCI"
-msgstr "LuCI Web 服务器"
+msgstr "现在"
 
 msgid "Веб-терминал"
-msgstr "Web 终端"
+msgstr "现在"
 
 msgid "Вернуть интернет"
-msgstr "恢复联网"
+msgstr "现在"
 
 msgid "Вернуть интернет группе"
-msgstr "为组恢复联网"
+msgstr "现在"
 
 msgid "Вернуть на сегодня"
-msgstr "今日恢复"
+msgstr "现在"
 
 msgid "Вероятная причина: аппаратное ускорение пакетов (Сеть → Межсетевой экран) скрывает трафик от счётчиков порта."
-msgstr "可能原因：硬件加速（网络 → 防火墙）使部分流量不经过端口计数器。"
+msgstr "现在"
 
 msgid "Видео (RTSP)"
-msgstr "视频（RTSP）"
+msgstr "现在"
+
+msgid "Видео и развлечения"
+msgstr "现在"
 
 msgid "Виртуальная машина"
-msgstr "虚拟机"
+msgstr "现在"
 
 msgid "Включать в"
-msgstr "生效时间"
+msgstr "现在"
+
+msgid "Включите его в настройках монитора: История → Настройки → «Учёт трафика по приложениям». После включения потребуется время, чтобы накопить DNS-сопоставления."
+msgstr "现在"
 
 msgid "Включить автозапуск"
-msgstr "启用开机自启"
+msgstr "现在"
+
+msgid "Включить автозапуск "
+msgstr "现在"
 
 msgid "Включён flow offloading: ускоренные соединения не попадают в conntrack-учёт, поэтому цифры по устройствам могут быть занижены. Это ограничение способа подсчёта, настройки файрвола менять не нужно."
-msgstr "已启用流卸载（flow offloading）：被加速的连接不计入 conntrack，因此按设备统计的流量可能偏低。这是统计方式的固有限制，无需更改防火墙设置。"
+msgstr "现在"
+
+msgid "Включён аппаратный flow offloading: часть пакетов обрабатывается аппаратно и может обходить программные счётчики. Поэтому трафик WAN, устройств и приложений может заметно различаться; Nightfall не меняет эту настройку автоматически."
+msgstr "现在"
 
 msgid "Внимание: открыт порт"
-msgstr "警告：开放端口"
+msgstr "现在"
+
+msgid "Внимание: открыт порт "
+msgstr "现在"
+
+msgid "Возможные проблемы"
+msgstr "现在"
 
 msgid "Впервые замечено:"
-msgstr "首次发现："
+msgstr "现在"
+
+msgid "Впервые замечено: "
+msgstr "现在"
 
 msgid "Время"
-msgstr "时间"
+msgstr "现在"
 
 msgid "Время (NTP)"
-msgstr "时间（NTP）"
+msgstr "现在"
 
 msgid "Вс"
-msgstr "周日"
+msgstr "现在"
 
 msgid "Все"
-msgstr "全部"
+msgstr "现在"
 
 msgid "Все службы"
-msgstr "所有服务"
+msgstr "现在"
 
 msgid "Все соединения, включая эту страницу, на время прервутся."
-msgstr "所有连接（包括本页面）将暂时中断。"
+msgstr "现在"
 
 msgid "Все устройства"
-msgstr "所有设备"
+msgstr "现在"
 
 msgid "Всего"
-msgstr "总计"
+msgstr "现在"
 
 msgid "Всего (по устройствам)"
-msgstr "总计（按设备）"
+msgstr "现在"
+
+msgid "Всего трафика"
+msgstr "现在"
 
 msgid "Всего через WAN"
-msgstr "WAN 总流量"
+msgstr "现在"
 
 msgid "Всего, байт"
-msgstr "总计，字节"
+msgstr "现在"
 
 msgid "Всё в порядке"
-msgstr "一切正常"
+msgstr "现在"
 
 msgid "Вт"
-msgstr "周二"
+msgstr "现在"
 
 msgid "Входящие соединения из интернета на роутер разрешены (политика «"
-msgstr "允许来自互联网的入站连接（策略「"
+msgstr "现在"
 
 msgid "Вчера"
-msgstr "昨天"
+msgstr "现在"
 
 msgid "Вчера всего"
-msgstr "昨日总计"
+msgstr "现在"
 
 msgid "Выберите узел и нажмите кнопку."
-msgstr "请选择节点并点击按钮。"
+msgstr "现在"
 
 msgid "Выйдите из LuCI и войдите снова (нужны новые права)."
-msgstr "请退出 LuCI 重新登录（需要刷新权限）。"
+msgstr "现在"
 
 msgid "Выполнить"
-msgstr "执行"
+msgstr "现在"
 
 msgid "Выполняю…"
-msgstr "执行中…"
+msgstr "现在"
 
 msgid "Выходные"
-msgstr "周末"
+msgstr "现在"
 
 msgid "Вышла новая версия v"
-msgstr "新版本 v"
+msgstr "现在"
 
 msgid "ГБ"
-msgstr "GB"
+msgstr "现在"
 
 msgid "Гбит/с"
-msgstr "Gbps"
+msgstr "现在"
+
+msgid "Государственные сервисы"
+msgstr "现在"
+
+msgid "Госуслуги"
+msgstr "现在"
 
 msgid "Готово: история сохраняется в"
-msgstr "完成：历史记录保存在"
+msgstr "现在"
+
+msgid "Готово: история сохраняется в "
+msgstr "现在"
 
 msgid "Графики (выбранный период)"
-msgstr "图表（所选时段）"
+msgstr "现在"
 
 msgid "Графики и события"
-msgstr "图表与事件"
+msgstr "现在"
 
 msgid "Групп пока нет. Создайте группу, например «Дети»: расписание и лимит будут действовать на все её устройства сразу."
-msgstr "暂无分组。创建一个组（如「儿童」），定时规则和限额将同时作用于组内所有设备。"
+msgstr "现在"
 
 msgid "Группа"
-msgstr "分组"
+msgstr "现在"
 
 msgid "Группа «"
-msgstr "分组「"
+msgstr "现在"
 
 msgid "Группа удалена."
-msgstr "分组已删除。"
+msgstr "现在"
 
 msgid "Группы"
-msgstr "分组"
+msgstr "现在"
 
 msgid "Данные о Wi-Fi недоступны"
-msgstr "Wi-Fi 数据不可用"
+msgstr "现在"
 
 msgid "Данных пока мало: история сигнала копится с запуска сборщика (в режиме Lite не ведётся)."
-msgstr "数据不足：信号历史自收集器启动后开始积累（Lite 模式下不记录）。"
+msgstr "现在"
 
 msgid "Данных пока мало: память по программам записывается раз в 15 минут (в режиме Lite не ведётся)."
-msgstr "数据不足：程序内存每 15 分钟记录一次（Lite 模式下不记录）。"
+msgstr "现在"
 
 msgid "Данных пока мало: сборщик накапливает точки, график заполнится через несколько минут."
-msgstr "数据不足：收集器正在积累数据点，图表将在几分钟后填充。"
+msgstr "现在"
+
+msgid "Данных пока мало: сборщик накапливает точки, график заполнится через несколько минут. "
+msgstr "现在"
 
 msgid "Данных пока нет: история сигнала копится раз в минуту с запуска сборщика, только для клиентов Wi-Fi."
-msgstr "暂无数据：信号历史自收集器启动后每分钟记录一次，仅限 Wi-Fi 客户端。"
+msgstr "现在"
 
 msgid "Данных пока нет: сборщик записывает средний сигнал каждого клиента раз в час (первые точки появятся через час после запуска) и хранит их на накопителе, если он подключён."
-msgstr "暂无数据：收集器每小时记录一次各客户端平均信号（启动后约 1 小时出现首批数据点），若已连接存储设备则持久保存。"
+msgstr "现在"
 
 msgid "Дата"
-msgstr "日期"
+msgstr "现在"
+
+msgid "Дзен"
+msgstr "现在"
 
 msgid "Диагностика"
-msgstr "诊断"
+msgstr "现在"
 
 msgid "Диагностика сети"
-msgstr "网络诊断"
+msgstr "现在"
 
 msgid "Диагностика скопирована в буфер обмена. IP- и MAC-адреса устройств в неё не входят."
-msgstr "诊断信息已复制到剪贴板，不包含设备 IP 和 MAC 地址。"
+msgstr "现在"
 
 msgid "Диапазон не определён"
-msgstr "频段未确定"
+msgstr "现在"
 
 msgid "Диапазоны: 2,4 и 5 ГГц"
-msgstr "频段：2.4 与 5 GHz"
+msgstr "现在"
 
 msgid "Динамика"
-msgstr "动态"
+msgstr "现在"
 
 msgid "Длинная история (шаг 30 мин), суток 7–90"
-msgstr "长期历史（30 分钟粒度），7–90 天"
+msgstr "现在"
 
 msgid "Длительность, с"
-msgstr "时长，秒"
+msgstr "现在"
+
+msgid "Для честного разделения трафика укажите известные VPN-серверы в формате IP:порт (через запятую): их внешний трафик будет показан как «VPN». Содержимое внутри зашифрованного туннеля определить нельзя. Пустой адрес 1 отключает проверку интернета. Историю безопаснее хранить на USB/SD. Путь внутри /overlay разрешается только при включённом переключателе внутренней флеш-памяти: это ускоряет износ и может заполнить системный раздел, поэтому оставляйте запас свободного места. Корневой / и /rom всегда запрещены. Резервные копии лежат отдельно в nightfall-backups; если USB отключён, копия временно создаётся в /tmp. После сохранения сборщик перезапускается, накопленная история не теряется."
+msgstr "现在"
+
+msgid "Для экономии ресурсов режим Lite отключает DNS-журнал и разбор трафика по приложениям. Переключите монитор в режим «Мощный», если роутер справляется с нагрузкой."
+msgstr "现在"
 
 msgid "Дней с данными:"
-msgstr "有数据天数："
+msgstr "现在"
+
+msgid "Дней с данными: "
+msgstr "现在"
 
 msgid "Добавить окно"
-msgstr "添加时段"
+msgstr "现在"
 
 msgid "Доступ в интернет"
-msgstr "互联网访问"
+msgstr "现在"
 
 msgid "Доступ закрыт. Снять блокировку можно на этой же вкладке в «Доступ в интернет»."
-msgstr "访问已关闭。可在本页「互联网访问」中解除。"
+msgstr "现在"
 
 msgid "Драйвер USB-накопителей не загружен. Установите kmod-usb-storage (для USB 3.0 ещё kmod-usb-storage-uas) и перезагрузите роутер."
-msgstr "USB 存储驱动未加载。请安装 kmod-usb-storage（USB 3.0 还需 kmod-usb-storage-uas）并重启路由器。"
+msgstr "现在"
 
 msgid "Другие адреса IPv6"
-msgstr "其他 IPv6 地址"
+msgstr "现在"
+
+msgid "Другие приложения"
+msgstr "现在"
 
 msgid "Другое"
-msgstr "其他"
+msgstr "现在"
 
 msgid "Ежедневный отчёт в Telegram, время"
-msgstr "Telegram 每日报告，时间"
+msgstr "现在"
 
 msgid "Есть замечания"
-msgstr "有待改进项"
+msgstr "现在"
 
 msgid "Есть что исправить:"
-msgstr "需要修复："
+msgstr "现在"
+
+msgid "Есть что исправить: "
+msgstr "现在"
 
 msgid "Ещё: разбудить устройство, скопировать диагностику, перезагрузить роутер"
-msgstr "更多：唤醒设备、复制诊断、重启路由器"
+msgstr "现在"
 
 msgid "Жалоб нет: сигнал и стабильность у всех клиентов в норме."
-msgstr "无投诉：所有客户端信号与稳定性正常。"
+msgstr "现在"
 
 msgid "Живые виджеты в боте: «Статус» с кольцами, только личный чат (0/1)"
-msgstr "机器人实况组件：「状态」环形图，仅限私聊（0/1）"
+msgstr "现在"
 
 msgid "Журнал"
-msgstr "日志"
+msgstr "现在"
 
 msgid "Журнал DNS-запросов выключен. Включить: uci set dhcp.@dnsmasq[0].logqueries=1; uci commit dhcp; /etc/init.d/dnsmasq restart"
-msgstr "DNS 查询日志已关闭。开启方法：uci set dhcp.@dnsmasq[0].logqueries=1; uci commit dhcp; /etc/init.d/dnsmasq restart"
+msgstr "现在"
 
 msgid "Журнал выключен (JOURNAL=0 в настройках)."
-msgstr "日志已关闭（设置中 JOURNAL=0）。"
+msgstr "现在"
 
 msgid "Журнал обрывов и перезагрузок"
-msgstr "断网与重启日志"
+msgstr "现在"
 
 msgid "Журнал обрывов и перезагрузок (0/1)"
-msgstr "断网与重启日志（0/1）"
+msgstr "现在"
 
 msgid "Журнал перезагрузок и обрывов связи"
-msgstr "重启与断网日志"
+msgstr "现在"
 
 msgid "Журнал роутера"
-msgstr "路由器日志"
+msgstr "现在"
 
 msgid "Журнал событий"
-msgstr "事件日志"
+msgstr "现在"
 
 msgid "Журнал:"
-msgstr "日志："
+msgstr "现在"
+
+msgid "Журнал: "
+msgstr "现在"
 
 msgid "За"
-msgstr "近"
+msgstr "现在"
+
+msgid "За "
+msgstr "现在"
 
 msgid "За 24 часа"
-msgstr "近 24 小时"
+msgstr "现在"
 
 msgid "За 30 дней"
-msgstr "近 30 天"
+msgstr "现在"
 
 msgid "За 6 часов"
-msgstr "近 6 小时"
+msgstr "现在"
 
 msgid "За 7 дней"
-msgstr "近 7 天"
+msgstr "现在"
 
 msgid "За всё время"
-msgstr "全部时间"
+msgstr "现在"
+
+msgid "За выбранный период трафик ещё не накоплен."
+msgstr "现在"
 
 msgid "За прошлый период данных нет: сборщик ведёт суточные итоги с момента установки, сравнение появится позже."
-msgstr "上期无数据：收集器自安装起按日统计，稍后才会出现对比。"
+msgstr "现在"
+
+msgid "За ретранслятором"
+msgstr "现在"
 
 msgid "За этот период записей нет."
-msgstr "该时段暂无记录。"
+msgstr "现在"
 
 msgid "За этот период суточных итогов ещё нет."
-msgstr "该时段尚无按日汇总。"
+msgstr "现在"
 
 msgid "Заблокировать"
-msgstr "屏蔽"
+msgstr "现在"
 
 msgid "Заблокировать доступ в интернет для «"
-msgstr "屏蔽「"
+msgstr "现在"
+
+msgid "Загружаю журнал роутера…"
+msgstr "现在"
 
 msgid "Загружаю историю сигнала…"
-msgstr "正在加载信号历史…"
+msgstr "现在"
+
+msgid "Загружаю статистику приложений…"
+msgstr "现在"
 
 msgid "Загружаю…"
-msgstr "加载中…"
+msgstr "现在"
 
 msgid "Загрузка"
-msgstr "下载"
+msgstr "现在"
+
+msgid "Загрузка журнала…"
+msgstr "现在"
 
 msgid "Загрузка обычно"
-msgstr "常规下载"
+msgstr "现在"
 
 msgid "Загрузка процессора"
-msgstr "CPU 占用"
+msgstr "现在"
 
 msgid "Загрузка, байт/с"
-msgstr "下载，字节/秒"
+msgstr "现在"
 
 msgid "Задержка под нагрузкой"
-msgstr "负载下延迟"
+msgstr "现在"
 
 msgid "Закрепить: запись останется сверху"
-msgstr "置顶：记录将保持在最上方"
+msgstr "现在"
 
 msgid "Закреплённые"
-msgstr "置顶"
+msgstr "现在"
 
 msgid "Закрытые адреса"
-msgstr "已封禁地址"
+msgstr "现在"
 
 msgid "Закрытых адресов нет. Закрыть адрес можно кнопкой рядом с нарушителем в «Попытках входа»."
-msgstr "暂无封禁地址。可在「登录尝试」中点击违规者旁的按钮进行封禁。"
+msgstr "现在"
 
 msgid "Закрыть"
-msgstr "封禁"
+msgstr "现在"
 
 msgid "Закрыть адрес"
-msgstr "封禁地址"
+msgstr "现在"
+
+msgid "Закрыть адрес "
+msgstr "现在"
 
 msgid "Закрыть на 24 ч"
-msgstr "封禁 24 小时"
+msgstr "现在"
 
 msgid "Замер завершён, но результат не прочитан:"
-msgstr "测速完成，但未能读取结果："
+msgstr "现在"
+
+msgid "Замер завершён, но результат не прочитан: "
+msgstr "现在"
 
 msgid "Замер скорости"
-msgstr "速度测试"
+msgstr "现在"
 
 msgid "Замеров ещё не было. Нажмите «Измерить сейчас»."
-msgstr "尚未测速。请点击「立即测速」。"
+msgstr "现在"
 
 msgid "Записей в истории:"
-msgstr "历史记录数："
+msgstr "现在"
+
+msgid "Записей в истории: "
+msgstr "现在"
 
 msgid "Записей пока нет."
-msgstr "暂无记录。"
+msgstr "现在"
 
 msgid "Записей пока нет: журнал пополняется при обрывах связи (от двух неудачных проверок подряд) и перезагрузках роутера."
-msgstr "暂无记录：仅在断网（连续两次检测失败）和路由器重启时写入日志。"
+msgstr "现在"
 
 msgid "Запись заблокирована."
-msgstr "已封禁。"
+msgstr "现在"
+
+msgid "Запись заблокирована. "
+msgstr "现在"
 
 msgid "Запись истории Wi-Fi выключена в настройках (WIFI_HIST=0)."
-msgstr "设置中已关闭 Wi-Fi 历史记录（WIFI_HIST=0）。"
+msgstr "现在"
 
 msgid "Запись истории Wi-Fi выключена: поставьте WIFI_HIST=1 в настройках сборщика (вкладка «История», внизу) и сохраните."
-msgstr "Wi-Fi 历史记录已关闭：请在收集器设置（「历史」页底部）将 WIFI_HIST 设为 1 并保存。"
+msgstr "现在"
 
 msgid "Запись каждые %s с, недельная история — по 5 минут, длинная (30 и 90 дней) — по 30 минут"
-msgstr "每 %s 秒记录一次；每周历史粒度 5 分钟，长期历史（30/90 天）粒度 30 分钟"
+msgstr "现在"
 
 msgid "Запись на накопитель не ведётся, износ флеш-памяти минимален. Чтобы переживать перезагрузки, укажите папку на USB/SD в настройках ниже."
-msgstr "未启用存储设备记录，闪存磨损可忽略。如需数据在重启后保留，请在下方设置中指定 USB/SD 路径。"
+msgstr "现在"
 
 msgid "Запрос DNS"
-msgstr "DNS 查询"
+msgstr "现在"
+
+msgid "Запрос DNS "
+msgstr "现在"
 
 msgid "Запросов в журнале:"
-msgstr "日志中的查询数："
+msgstr "现在"
+
+msgid "Запросов в журнале: "
+msgstr "现在"
 
 msgid "Запустить"
-msgstr "启动"
+msgstr "现在"
+
+msgid "Запустить "
+msgstr "现在"
 
 msgid "Затем откройте «Система → Точки монтирования», нажмите «Добавить», выберите этот раздел, точка монтирования /mnt/sda1, включите и нажмите «Сохранить и применить». Если там уже есть запись с пометкой «не существует», удалите её и добавьте заново."
-msgstr "然后打开「系统 → 挂载点」，点击「添加」，选择该分区，挂载点填 /mnt/sda1，启用后点「保存并应用」。若已有标记「不存在」的记录，请删除后重新添加。"
+msgstr "现在"
 
 msgid "Звонки (STUN)"
-msgstr "通话（STUN）"
+msgstr "现在"
 
 msgid "Здесь появятся результаты ваших проверок (хранятся в этом браузере)."
-msgstr "诊断结果将显示在这里（保存在本浏览器中）。"
+msgstr "现在"
 
 msgid "Значения по умолчанию"
-msgstr "默认值"
+msgstr "现在"
 
 msgid "Значок"
-msgstr "图标"
+msgstr "现在"
+
+msgid "Игры"
+msgstr "现在"
 
 msgid "Идёт замер…"
-msgstr "测速中…"
+msgstr "现在"
 
 msgid "Из интернета проброшено портов:"
-msgstr "来自互联网的端口转发："
+msgstr "现在"
+
+msgid "Из интернета проброшено портов: "
+msgstr "现在"
 
 msgid "Измерить сейчас"
-msgstr "立即测速"
+msgstr "现在"
 
 msgid "Измеряю задержку без нагрузки и под нагрузкой (около 20 секунд)…"
-msgstr "正在测量空闲与负载下的延迟（约 20 秒）…"
+msgstr "现在"
 
 msgid "Измеряю потери по маршруту до"
-msgstr "正在测量到"
+msgstr "现在"
+
+msgid "Измеряю потери по маршруту до "
+msgstr "现在"
 
 msgid "Или интерфейс VPN для Telegram"
-msgstr "或 Telegram 专用 VPN 接口"
+msgstr "现在"
 
 msgid "Имя"
-msgstr "名称"
+msgstr "现在"
 
 msgid "Имя устройства"
-msgstr "设备名称"
+msgstr "现在"
 
 msgid "Интернет"
-msgstr "互联网"
+msgstr "现在"
 
 msgid "Интернет возвращён."
-msgstr "互联网已恢复。"
+msgstr "现在"
 
 msgid "Интернет обычно"
-msgstr "常规互联网"
+msgstr "现在"
 
 msgid "Интернет отключён."
-msgstr "互联网已断开。"
+msgstr "现在"
 
 msgid "Интернет: задержка"
-msgstr "互联网：延迟"
+msgstr "现在"
 
 msgid "Интерфейс"
-msgstr "接口"
+msgstr "现在"
 
 msgid "Интерфейсы"
-msgstr "接口"
+msgstr "现在"
 
 msgid "Интерфейсы (сейчас):"
-msgstr "接口（当前）："
+msgstr "现在"
+
+msgid "Интерфейсы (сейчас): "
+msgstr "现在"
+
+msgid "Информация"
+msgstr "现在"
+
+msgid "Информация: "
+msgstr "现在"
 
 msgid "Использовано %s%% лимита"
-msgstr "已用限额 %s%%"
+msgstr "现在"
 
 msgid "История"
-msgstr "历史"
+msgstr "现在"
 
 msgid "История (графики, трафик по дням и приложениям, журнал) сохраняется на накопитель раз в час и не пропадает при перезагрузке. Флешка не изнашивает память роутера."
-msgstr "历史记录（图表、按天/应用统计的流量、日志）每小时写入存储设备，重启不丢失。U 盘不会磨损路由器闪存。"
+msgstr "现在"
 
 msgid "История проверок"
-msgstr "检查历史"
+msgstr "现在"
 
 msgid "История сигнала Wi-Fi (0/1)"
-msgstr "Wi-Fi 信号历史（0/1）"
+msgstr "现在"
 
 msgid "История сигнала копится раз в минуту с момента запуска сборщика (она хранится только в памяти). Загляните сюда через несколько минут."
-msgstr "信号历史自收集器启动后每分钟记录一次（仅存于内存）。几分钟后再来查看。"
+msgstr "现在"
 
 msgid "История сохраняется между перезагрузками."
-msgstr "历史记录在重启间保留。"
+msgstr "现在"
+
+msgid "История сохраняется между перезагрузками. "
+msgstr "现在"
 
 msgid "История хранится в памяти и обнуляется при перезагрузке роутера."
-msgstr "历史记录存于内存，路由器重启后清零。"
+msgstr "现在"
+
+msgid "История хранится в памяти и обнуляется при перезагрузке роутера. "
+msgstr "现在"
 
 msgid "Итоги за сутки по данным сборщика."
-msgstr "按收集器数据统计的每日汇总。"
+msgstr "现在"
 
 msgid "Итоги за сутки, сохранённые сборщиком."
-msgstr "收集器保存的每日汇总。"
+msgstr "现在"
 
 msgid "Итоги хранятся в памяти и обнулятся при перезагрузке роутера. Чтобы копить месяцы, укажите папку на флешке в настройках сборщика (PERSIST_DIR)."
-msgstr "汇总存于内存，重启后清零。如需长期积累，请在收集器设置（PERSIST_DIR）中指定 U 盘路径。"
+msgstr "现在"
 
 msgid "Ищу накопители…"
-msgstr "正在查找存储设备…"
+msgstr "现在"
 
 msgid "КБ"
-msgstr "KB"
+msgstr "现在"
 
 msgid "Кабель"
-msgstr "有线"
+msgstr "现在"
 
 msgid "Каждые 12 часов"
-msgstr "每 12 小时"
+msgstr "现在"
 
 msgid "Каждые 3 часа"
-msgstr "每 3 小时"
+msgstr "现在"
 
 msgid "Каждые 6 часов"
-msgstr "每 6 小时"
+msgstr "现在"
 
 msgid "Каждый день"
-msgstr "每天"
+msgstr "现在"
 
 msgid "Каждый час"
-msgstr "每小时"
+msgstr "现在"
 
 msgid "Как настроить: 1) в Telegram найдите @BotFather, создайте бота командой /newbot и вставьте токен выше; 2) откройте своего бота и нажмите Start; 3) нажмите «Определить chat id», затем «Отправить проверку»; 4) включите «Отправлять уведомления» (1) и сохраните. После этого боту можно писать команды: /status, /clients, /traffic, /apps, /speed, /help (отвечает только вам)."
-msgstr "配置方法：1）在 Telegram 中找到 @BotFather，用 /newbot 创建机器人并把令牌填到上方；2）打开你的机器人并点 Start；3）点击「获取 Chat ID」，再点「发送测试」；4）开启「发送通知」（1）并保存。之后可向机器人发送命令：/status、/clients、/traffic、/apps、/speed、/help（仅回复你）。"
+msgstr "现在"
+
+msgid "Как настроить: 1) в Telegram найдите @BotFather, создайте бота командой /newbot и вставьте токен выше; 2) откройте своего бота и нажмите Start; 3) нажмите «Определить chat id», затем «Отправить проверку»; 4) включите переключатель «Отправлять уведомления» и сохраните. После этого боту можно писать команды: /status, /clients, /traffic, /apps, /speed, /help (отвечает только вам)."
+msgstr "现在"
 
 msgid "Камера"
-msgstr "摄像头"
+msgstr "现在"
 
 msgid "Канал"
-msgstr "信道"
+msgstr "现在"
+
+msgid "Канал "
+msgstr "现在"
 
 msgid "Канал роутера определить не удалось."
-msgstr "无法确定路由器信道。"
+msgstr "现在"
 
 msgid "Каналы выше 6 ГГц и ширина канала 80/160 МГц в расчёте упрощены."
-msgstr "6 GHz 以上信道及 80/160 MHz 信道宽度在计算中做了简化。"
+msgstr "现在"
 
 msgid "Карта сети"
-msgstr "网络拓扑"
+msgstr "现在"
+
+msgid "Категории строятся по распознанным именам сервисов. Общие CDN, IP без DNS-имени и неоднозначные домены не приписываются приложениям. VPN / Direct / неизвестный маршрут учитываются независимо от категории."
+msgstr "现在"
 
 msgid "Качество Wi‑Fi по клиентам"
-msgstr "各客户端 Wi-Fi 质量"
+msgstr "现在"
 
 msgid "Качество связи"
-msgstr "连接质量"
+msgstr "现在"
 
 msgid "Кбит/с"
-msgstr "Kbps"
+msgstr "现在"
+
+msgid "Класс: "
+msgstr "现在"
 
 msgid "Клиентов Wi-Fi:"
-msgstr "Wi-Fi 客户端："
+msgstr "现在"
+
+msgid "Клиентов Wi-Fi: "
+msgstr "现在"
 
 msgid "Клиенты Wi-Fi есть ("
-msgstr "存在 Wi-Fi 客户端（"
+msgstr "现在"
 
 msgid "Ключевая служба: автозапуск менять нельзя"
-msgstr "关键服务：不允许更改自启"
+msgstr "现在"
 
 msgid "Ключевая служба: остановка отсюда отключена"
-msgstr "关键服务：此处禁止停止"
+msgstr "现在"
 
 msgid "Когда накопитель смонтируется, нажмите «Обновить»: он появится здесь."
-msgstr "存储设备挂载后点击「刷新」，即可在此显示。"
+msgstr "现在"
 
 msgid "Колонка"
-msgstr "音箱"
+msgstr "现在"
 
 msgid "Компьютер"
-msgstr "电脑"
+msgstr "现在"
 
 msgid "Кому управлять ботом в группе (id через запятую)"
-msgstr "允许在群组中控制机器人的用户（ID 用逗号分隔）"
+msgstr "现在"
+
+msgid "Копировать"
+msgstr "现在"
+
+msgid "Копировать группу"
+msgstr "现在"
+
+msgid "Копировать запись"
+msgstr "现在"
 
 msgid "Красным отмечены службы, которые включены в автозапуск, но сейчас не работают. Ключевые службы (сеть, веб-сервер, SSH, файрвол) нельзя остановить отсюда, чтобы не потерять доступ."
-msgstr "红色标记的服务已设开机自启但当前未运行。关键服务（网络、Web 服务器、SSH、防火墙）不可在此停止，以免失去访问。"
+msgstr "现在"
 
 msgid "Критический перегрев"
-msgstr "严重过热"
+msgstr "现在"
 
 msgid "Критический перегрев процессора"
-msgstr "CPU 严重过热"
+msgstr "现在"
 
 msgid "Кто держит соединения"
-msgstr "连接占用排行"
+msgstr "现在"
 
 msgid "Кто дома"
-msgstr "在线设备"
+msgstr "现在"
 
 msgid "Кто может подключиться"
-msgstr "可连接的设备"
+msgstr "现在"
 
 msgid "Кто сколько занимает"
-msgstr "各设备占用"
+msgstr "现在"
 
 msgid "Кто спрашивает"
-msgstr "查询来源"
+msgstr "现在"
 
 msgid "Куда чаще обращаются"
-msgstr "常访问的域名"
+msgstr "现在"
 
 msgid "Лимит"
-msgstr "限额"
+msgstr "现在"
 
 msgid "Лимит в месяц, ГБ"
-msgstr "每月限额，GB"
+msgstr "现在"
 
 msgid "Лимит в сутки"
-msgstr "每日限额"
+msgstr "现在"
 
 msgid "Лимит в сутки, МБ"
-msgstr "每日限额，MB"
+msgstr "现在"
 
 msgid "Лимит группы сохранён."
-msgstr "组限额已保存。"
+msgstr "现在"
 
 msgid "Лимит исчерпан"
-msgstr "限额已用完"
+msgstr "现在"
 
 msgid "Лимит каждому"
-msgstr "每设备限额"
+msgstr "现在"
 
 msgid "Лимит каждому в сутки, МБ"
-msgstr "每设备每日限额，MB"
+msgstr "现在"
 
 msgid "Лимит сохранён."
-msgstr "限额已保存。"
+msgstr "现在"
 
 msgid "Лимит убран."
-msgstr "限额已解除。"
+msgstr "现在"
 
 msgid "Лимит, ГБ"
-msgstr "限额，GB"
+msgstr "现在"
+
+msgid "Лимит, ГБ "
+msgstr "现在"
 
 msgid "Линии сетки: −40, −50 … −90 дБм сверху вниз. Выше −65 — хороший сигнал, ниже −75 — слабый."
-msgstr "网格刻度：自上而下 −40、−50 … −90 dBm。高于 −65 为好，低于 −75 为弱。"
+msgstr "现在"
 
 msgid "МБ"
-msgstr "MB"
+msgstr "现在"
 
 msgid "МБ в сутки"
-msgstr "MB/天"
+msgstr "现在"
 
 msgid "МБ/сутки"
-msgstr "MB/天"
+msgstr "现在"
+
+msgid "Магазины и маркетплейсы"
+msgstr "现在"
+
+msgid "Магазины приложений"
+msgstr "现在"
 
 msgid "Магический пакет будет отправлен в сеть %s. Устройство должно поддерживать Wake-on-LAN."
-msgstr "魔术包将发送到网络 %s。设备需支持 Wake-on-LAN。"
+msgstr "现在"
 
 msgid "Маршрут"
-msgstr "路由"
+msgstr "现在"
 
 msgid "Маршрут до"
-msgstr "到"
+msgstr "现在"
+
+msgid "Маршрут до "
+msgstr "现在"
 
 msgid "Мбит/с"
-msgstr "Mbps"
+msgstr "现在"
+
+msgid "Мессенджеры и звонки"
+msgstr "现在"
 
 msgid "Месяц к прошлому"
-msgstr "本月较上月"
+msgstr "现在"
 
 msgid "Модель: %s · %s · ядро %s"
-msgstr "型号：%s · %s · 内核 %s"
+msgstr "现在"
 
 msgid "Монитор ресурсов"
-msgstr "资源监控"
+msgstr "现在"
 
 msgid "Мощный"
-msgstr "高性能"
+msgstr "现在"
 
 msgid "Мощный режим: опрос каждые 15 секунд, доступны все функции. Для слабого роутера включите Lite в настройках ниже (LITE)."
-msgstr "高性能模式：每 15 秒轮询，功能齐全。低性能路由器请在下方设置中启用 Lite（LITE）。"
+msgstr "现在"
 
 msgid "НЕ ЗАПУЩЕН (данных нет)"
-msgstr "未运行（无数据）"
+msgstr "现在"
 
 msgid "На 2,4 ГГц"
-msgstr "在 2.4 GHz"
+msgstr "现在"
+
+msgid "На 2,4 ГГц "
+msgstr "现在"
 
 msgid "Нагрузка считается по числу соседних сетей и их силе; на 2,4 ГГц учитывается наложение соседних каналов, поэтому советуются только 1, 6 и 11. На 5 ГГц советуются каналы без радиолокационного режима (DFS). Измерено"
-msgstr "负载按邻近网络数量与信号强度计算；2.4 GHz 计入同信道重叠，因此推荐 1、6、11 信道。5 GHz 推荐无 DFS（雷达）限制的信道。测量于"
+msgstr "现在"
+
+msgid "Нагрузка считается по числу соседних сетей и их силе; на 2,4 ГГц учитывается наложение соседних каналов, поэтому советуются только 1, 6 и 11. На 5 ГГц советуются каналы без радиолокационного режима (DFS). Измерено "
+msgstr "现在"
 
 msgid "Нажмите: карточка устройства"
-msgstr "点击：设备卡片"
+msgstr "现在"
 
 msgid "Название группы"
-msgstr "组名称"
+msgstr "现在"
 
 msgid "Найти службу…"
-msgstr "查找服务…"
+msgstr "现在"
 
 msgid "Накопители"
-msgstr "存储设备"
+msgstr "现在"
+
+msgid "Накопитель роутера"
+msgstr "现在"
+
+msgid "Напрямую"
+msgstr "现在"
 
 msgid "Настройки недоступны: нужна служба сборщика и обновлённый пакет."
-msgstr "设置不可用：需要收集器服务和更新的包。"
+msgstr "现在"
 
 msgid "Настройки предупреждений"
-msgstr "警告设置"
+msgstr "现在"
 
 msgid "Настройки:"
-msgstr "设置："
+msgstr "现在"
+
+msgid "Настройки: "
+msgstr "现在"
 
 msgid "Настройки: /etc/nightfall-monitor.conf."
-msgstr "设置：/etc/nightfall-monitor.conf。"
+msgstr "现在"
 
 msgid "Не в сети"
-msgstr "离线"
+msgstr "现在"
 
 msgid "Не нашлось (NXDOMAIN)"
-msgstr "未找到（NXDOMAIN）"
+msgstr "现在"
+
+msgid "Не определено"
+msgstr "现在"
 
 msgid "Не отправлено:"
-msgstr "未发送："
+msgstr "现在"
+
+msgid "Не отправлено: "
+msgstr "现在"
 
 msgid "Не получилось выполнить команду на роутере."
-msgstr "无法在路由器上执行命令。"
+msgstr "现在"
 
 msgid "Не получилось выполнить команду."
-msgstr "无法执行命令。"
+msgstr "现在"
 
 msgid "Не получилось."
-msgstr "失败。"
+msgstr "现在"
+
+msgid "Не распознано"
+msgstr "现在"
 
 msgid "Не сохранено:"
-msgstr "未保存："
+msgstr "现在"
+
+msgid "Не сохранено: "
+msgstr "现在"
 
 msgid "Не удалось (%s: %s):"
-msgstr "失败（%s：%s）："
+msgstr "现在"
+
+msgid "Не удалось (%s: %s): "
+msgstr "现在"
 
 msgid "Не удалось выполнить"
-msgstr "执行失败"
+msgstr "现在"
 
 msgid "Не удалось выполнить проверку: обновите тему на роутере до последней версии."
-msgstr "无法执行检查：请将路由器上的主题更新到最新版本。"
+msgstr "现在"
 
 msgid "Не удалось выполнить сканирование: обновите тему на роутере до последней версии."
-msgstr "无法执行扫描：请将路由器上的主题更新到最新版本。"
+msgstr "现在"
 
 msgid "Не удалось выполнить:"
-msgstr "执行失败："
+msgstr "现在"
+
+msgid "Не удалось выполнить: "
+msgstr "现在"
 
 msgid "Не удалось запустить замер:"
-msgstr "无法启动测速："
+msgstr "现在"
+
+msgid "Не удалось запустить замер: "
+msgstr "现在"
 
 msgid "Не удалось отправить пакет:"
-msgstr "无法发送数据包："
+msgstr "现在"
+
+msgid "Не удалось отправить пакет: "
+msgstr "现在"
 
 msgid "Не удалось получить данные"
-msgstr "无法获取数据"
+msgstr "现在"
 
 msgid "Не удалось получить данные."
-msgstr "无法获取数据。"
+msgstr "现在"
 
 msgid "Не удалось получить журнал. Выйдите из LuCI и войдите снова после обновления."
-msgstr "无法获取日志。更新后请退出 LuCI 重新登录。"
+msgstr "现在"
 
 msgid "Не удалось получить список накопителей: обновите тему на роутере до последней версии."
-msgstr "无法获取存储设备列表：请将路由器上的主题更新到最新版本。"
+msgstr "现在"
+
+msgid "Не удалось получить статистику. Проверьте, что сборщик Nightfall запущен."
+msgstr "现在"
 
 msgid "Не удалось проверить новую версию (нет связи с GitHub)."
-msgstr "无法检查新版本（无法连接 GitHub）。"
+msgstr "现在"
 
 msgid "Не удалось прочитать журнал."
-msgstr "无法读取日志。"
+msgstr "现在"
+
+msgid "Не удалось скопировать — используйте экспорт CSV"
+msgstr "现在"
+
+msgid "Не удалось создать копию: "
+msgstr "现在"
+
+msgid "Не удалось сохранить историю. "
+msgstr "现在"
 
 msgid "Не хватает драйвера файловой системы: установите"
-msgstr "缺少文件系统驱动：请安装"
+msgstr "现在"
+
+msgid "Не хватает драйвера файловой системы: установите "
+msgstr "现在"
 
 msgid "Не хватило данных для рекомендации."
-msgstr "数据不足，无法给出建议。"
+msgstr "现在"
 
 msgid "Неделя к прошлой"
-msgstr "本周较上周"
+msgstr "现在"
+
+msgid "Неизв."
+msgstr "现在"
+
+msgid "Неизвестное приложение"
+msgstr "现在"
+
+msgid "Неизвестный маршрут"
+msgstr "现在"
+
+msgid "Некорректный ответ"
+msgstr "现在"
 
 msgid "Необычная активность"
-msgstr "异常活动"
+msgstr "现在"
+
+msgid "Нераспознанных записей пока нет."
+msgstr "现在"
+
+msgid "Несколько доменов"
+msgstr "现在"
+
+msgid "Нет DNS-имени"
+msgstr "现在"
 
 msgid "Нет данных"
-msgstr "无数据"
+msgstr "现在"
+
+msgid "Нет данных по категориям."
+msgstr "现在"
 
 msgid "Нет данных: обновите тему на роутере."
-msgstr "无数据：请更新路由器上的主题。"
+msgstr "现在"
+
+msgid "Нет записей для копирования"
+msgstr "现在"
+
+msgid "Нет ответа от архиватора."
+msgstr "现在"
 
 msgid "Нет ответа от роутера. Выйдите и войдите в LuCI снова (права обновляются при входе)."
-msgstr "路由器无响应。请退出 LuCI 重新登录（权限在登录时刷新）。"
+msgstr "现在"
 
 msgid "Нет ответа от роутера. Выйдите и войдите в LuCI снова: права доступа обновляются при входе."
-msgstr "路由器无响应。请退出 LuCI 重新登录：权限在登录时刷新。"
+msgstr "现在"
 
 msgid "Нет ответа от роутера. Обновите тему на роутере до последней версии."
-msgstr "路由器无响应。请将路由器上的主题更新到最新版本。"
+msgstr "现在"
 
 msgid "Нет ответа."
-msgstr "无响应。"
+msgstr "现在"
 
 msgid "Нет свежих данных. Нужен включённый учёт байтов в conntrack (см. подсказку выше) и работающий сборщик."
-msgstr "无最新数据。需要启用 conntrack 字节统计（见上方提示）且收集器运行中。"
+msgstr "现在"
 
 msgid "Неудачных попыток в журнале: SSH"
-msgstr "日志中的失败登录尝试：SSH"
+msgstr "现在"
+
+msgid "Неудачных попыток в журнале: SSH "
+msgstr "现在"
 
 msgid "Ничего не найдено"
-msgstr "未找到"
+msgstr "现在"
+
+msgid "Ничего не найдено по выбранным условиям."
+msgstr "现在"
 
 msgid "Ничего не найдено."
-msgstr "未找到。"
+msgstr "现在"
 
 msgid "Ничего не найдено. Измените фильтр или запрос."
-msgstr "未找到。请调整筛选或查询。"
+msgstr "现在"
 
 msgid "Ничего необычного: трафик устройств в пределах их обычного."
-msgstr "无异常：设备流量在正常范围内。"
+msgstr "现在"
 
 msgid "Новая группа: Дети, Гости, Умный дом…"
-msgstr "新建组：儿童、访客、智能家居…"
+msgstr "现在"
 
 msgid "Новые устройства"
-msgstr "新设备"
+msgstr "现在"
 
 msgid "Ноутбук"
-msgstr "笔记本"
+msgstr "现在"
 
 msgid "Обзор"
-msgstr "概览"
+msgstr "现在"
+
+msgid "Облака и хранилища"
+msgstr "现在"
 
 msgid "Обновите тему на роутере до последней версии."
-msgstr "请将路由器上的主题更新到最新版本。"
+msgstr "现在"
 
 msgid "Обновить"
-msgstr "刷新"
+msgstr "现在"
+
+msgid "Обновление данных раз в 30 секунд"
+msgstr "现在"
 
 msgid "Обновления"
-msgstr "更新"
+msgstr "现在"
 
 msgid "Обновления пакетов и прошивки проверяйте в «Система → Программное обеспечение» и «Система → Резервное копирование / обновление»."
-msgstr "软件包与固件更新请在「系统 → 软件包」和「系统 → 备份/升级」中检查。"
+msgstr "现在"
+
+msgid "Обновляю журнал…"
+msgstr "现在"
 
 msgid "Обрыв связи:"
-msgstr "断网："
+msgstr "现在"
+
+msgid "Обрыв связи: "
+msgstr "现在"
 
 msgid "Обрывов интернета"
-msgstr "互联网中断"
+msgstr "现在"
 
 msgid "Обрывы и перезагрузки"
-msgstr "断网与重启"
+msgstr "现在"
+
+msgid "Общий IP (CDN)"
+msgstr "现在"
+
+msgid "Общий IP / CDN"
+msgstr "现在"
+
+msgid "Объединять одинаковые сообщения"
+msgstr "现在"
+
+msgid "Одноклассники"
+msgstr "现在"
 
 msgid "Окно добавлено."
-msgstr "时段已添加。"
+msgstr "现在"
 
 msgid "Окно убрано."
-msgstr "时段已移除。"
+msgstr "现在"
 
 msgid "Определить chat id"
-msgstr "获取 Chat ID"
+msgstr "现在"
 
 msgid "Остальные программы"
-msgstr "其他程序"
+msgstr "现在"
 
 msgid "Остановить"
-msgstr "停止"
+msgstr "现在"
+
+msgid "Остановить "
+msgstr "现在"
 
 msgid "Отдача"
-msgstr "上传"
+msgstr "现在"
 
 msgid "Отдача, байт/с"
-msgstr "上传，字节/秒"
+msgstr "现在"
 
 msgid "Отключать интернет по расписанию"
-msgstr "按计划断网"
+msgstr "现在"
 
 msgid "Отключать с"
-msgstr "断网起始"
+msgstr "现在"
 
 msgid "Отключений"
-msgstr "断开次数"
+msgstr "现在"
 
 msgid "Отключено"
-msgstr "已断开"
+msgstr "现在"
 
 msgid "Отключено вручную"
-msgstr "手动断开"
+msgstr "现在"
 
 msgid "Отключено группой"
-msgstr "组断开"
+msgstr "现在"
 
 msgid "Отключено по расписанию"
-msgstr "计划断开"
+msgstr "现在"
 
 msgid "Отключилось"
-msgstr "已断开"
+msgstr "现在"
 
 msgid "Отключить автозапуск"
-msgstr "禁用开机自启"
+msgstr "现在"
+
+msgid "Отключить автозапуск "
+msgstr "现在"
 
 msgid "Отключить всю группу"
-msgstr "断开整个组"
+msgstr "现在"
 
 msgid "Отключить интернет"
-msgstr "断开互联网"
+msgstr "现在"
 
 msgid "Открепить"
-msgstr "取消置顶"
+msgstr "现在"
 
 msgid "Открытые порты роутера"
-msgstr "路由器开放端口"
+msgstr "现在"
 
 msgid "Открыть"
-msgstr "打开"
+msgstr "现在"
 
 msgid "Откуда качать тестовый файл"
-msgstr "测速文件下载源"
+msgstr "现在"
+
+msgid "Отладка"
+msgstr "现在"
 
 msgid "Отмена"
-msgstr "取消"
+msgstr "现在"
 
 msgid "Отметьте хотя бы один день недели."
-msgstr "请至少勾选一个星期。"
+msgstr "现在"
 
 msgid "Отправить «магический пакет», если устройство поддерживает Wake-on-LAN"
-msgstr "若设备支持 Wake-on-LAN 则发送魔术包"
+msgstr "现在"
 
 msgid "Отправить проверку"
-msgstr "发送测试"
+msgstr "现在"
 
 msgid "Отправлено"
-msgstr "已发送"
+msgstr "现在"
 
 msgid "Отправлено, байт"
-msgstr "已发送，字节"
+msgstr "现在"
 
 msgid "Отправлять уведомления в Telegram (0/1)"
-msgstr "向 Telegram 发送通知（0/1）"
+msgstr "现在"
 
 msgid "Оценка"
-msgstr "评估"
+msgstr "现在"
 
 msgid "Оценка записи на накопитель: около %s %s в сутки."
-msgstr "存储写入量估算：约每天 %s %s。"
+msgstr "现在"
+
+msgid "Ошибка"
+msgstr "现在"
 
 msgid "Ошибки"
-msgstr "错误"
+msgstr "现在"
+
+msgid "Ошибки DNS-службы или её конфигурации"
+msgstr "现在"
+
+msgid "Ошибки подключения, маршрута или handshake"
+msgstr "现在"
+
+msgid "Ошибки: "
+msgstr "现在"
 
 msgid "Пакет отправлен."
-msgstr "数据包已发送。"
+msgstr "现在"
 
 msgid "Пакет пробуждения отправлен: %s"
-msgstr "唤醒包已发送：%s"
+msgstr "现在"
 
 msgid "Память"
-msgstr "内存"
+msgstr "现在"
 
 msgid "Память по программам за период"
-msgstr "该时段各程序内存"
+msgstr "现在"
 
 msgid "Память растёт почти непрерывно: возможна утечка. Перезапустите службу и понаблюдайте."
-msgstr "内存持续增长：可能存在泄漏。请重启服务并观察。"
+msgstr "现在"
 
 msgid "Память ↓"
-msgstr "内存 ↓"
+msgstr "现在"
 
 msgid "Память, %"
-msgstr "内存，%"
+msgstr "现在"
 
 msgid "Память: занято %s из %s, кеш %s, swap %s из %s"
-msgstr "内存：已用 %s / 共 %s，缓存 %s，swap 已用 %s / 共 %s"
+msgstr "现在"
 
 msgid "Панель и LuCI"
-msgstr "面板与 LuCI"
+msgstr "现在"
 
 msgid "Папка %s находится на встроенной флеш-памяти роутера, её нельзя изнашивать. Укажите папку на USB или SD-карте. Если это eMMC, SSD или SD-карта, которую можно писать, поставьте «Разрешить сохранение на встроенный накопитель» в 1."
-msgstr "目录 %s 位于路由器内置闪存上，不可用于磨损写入。请指定 USB 或 SD 卡上的目录。若为可写的 eMMC、SSD 或 SD 卡，请将「允许写入内置存储」设为 1。"
+msgstr "现在"
 
 msgid "Папка для сохранения истории"
-msgstr "历史记录保存目录"
+msgstr "现在"
 
 msgid "Пауза"
-msgstr "暂停"
+msgstr "现在"
+
+msgid "Первое событие: "
+msgstr "现在"
+
+msgid "Первые 12 записей · без ложной атрибуции"
+msgstr "现在"
 
 msgid "Перезагрузить роутер"
-msgstr "重启路由器"
+msgstr "现在"
 
 msgid "Перезагрузить роутер?"
-msgstr "重启路由器？"
+msgstr "现在"
 
 msgid "Перезагрузка:"
-msgstr "重启："
+msgstr "现在"
+
+msgid "Перезагрузка: "
+msgstr "现在"
+
+msgid "Перезапуски, аварийные завершения или нехватка памяти"
+msgstr "现在"
 
 msgid "Перезапустить"
-msgstr "重启"
+msgstr "现在"
+
+msgid "Перезапустить "
+msgstr "现在"
 
 msgid "Перезапустить Wi-Fi"
-msgstr "重启 Wi-Fi"
+msgstr "现在"
 
 msgid "Перезапустить Wi-Fi?"
-msgstr "重启 Wi-Fi？"
+msgstr "现在"
 
 msgid "Перезапустить сеть"
-msgstr "重启网络"
+msgstr "现在"
 
 msgid "Перезапустить сеть?"
-msgstr "重启网络？"
+msgstr "现在"
 
 msgid "Переподключений не было с момента запуска сборщика."
-msgstr "自收集器启动以来无重连。"
+msgstr "现在"
 
 msgid "Период"
-msgstr "周期"
+msgstr "现在"
 
 msgid "Период памяти"
-msgstr "内存时段"
+msgstr "现在"
+
+msgid "Период статистики приложений"
+msgstr "现在"
 
 msgid "Пик"
-msgstr "峰值"
+msgstr "现在"
 
 msgid "Пик загрузки"
-msgstr "下载峰值"
+msgstr "现在"
 
 msgid "Пик памяти"
-msgstr "内存峰值"
+msgstr "现在"
 
 msgid "Пик процессора"
-msgstr "CPU 峰值"
+msgstr "现在"
 
 msgid "Пик температуры"
-msgstr "温度峰值"
+msgstr "现在"
 
 msgid "Пик трафика"
-msgstr "流量峰值"
+msgstr "现在"
 
 msgid "Пинг"
-msgstr "Ping"
+msgstr "现在"
+
+msgid "Пинг "
+msgstr "现在"
 
 msgid "Пинг в среднем"
-msgstr "平均 Ping"
+msgstr "现在"
 
 msgid "Пинг до интернета, мс"
-msgstr "到互联网的 Ping，毫秒"
+msgstr "现在"
 
 msgid "Пинг до шлюза, мс"
-msgstr "到网关的 Ping，毫秒"
+msgstr "现在"
 
 msgid "Планировщик задач"
-msgstr "任务计划"
+msgstr "现在"
 
 msgid "Планшет"
-msgstr "平板"
+msgstr "现在"
+
+msgid "Платежи в приложениях"
+msgstr "现在"
 
 msgid "Пн"
-msgstr "周一"
+msgstr "现在"
 
 msgid "По адресам в интернете"
-msgstr "按互联网地址"
+msgstr "现在"
 
 msgid "По службам и портам"
-msgstr "按服务与端口"
+msgstr "现在"
+
+msgid "По текущим записям явных повторяющихся проблем не обнаружено."
+msgstr "现在"
 
 msgid "По устройствам за этот день данных нет. Подробные итоги по устройствам копятся с версии 1.15 (в архив уходят сутки, закончившиеся после обновления), а почасовых данных хватает примерно на две недели. Чтобы они переживали перезагрузку, подключите накопитель (История → «Накопители»)."
-msgstr "按设备统计：该日暂无数据。设备明细自 v1.15 起积累（归档的是更新后完整结束的自然日），小时级数据约可回溯两周。如需重启后保留，请连接存储设备（历史 → 「存储设备」）。"
+msgstr "现在"
+
+msgid "Повторов в буфере: "
+msgstr "现在"
+
+msgid "Повторы: отдельно"
+msgstr "现在"
+
+msgid "Повторы: сгруппированы"
+msgstr "现在"
+
+msgid "Повторяющиеся неудачные попытки входа"
+msgstr "现在"
 
 msgid "Подключение"
-msgstr "连接"
+msgstr "现在"
+
+msgid "Подключение и инструменты"
+msgstr "现在"
 
 msgid "Подключений и отключений пока не было."
-msgstr "暂无连接与断开记录。"
+msgstr "现在"
 
 msgid "Подключения и отключения"
-msgstr "连接与断开"
+msgstr "现在"
 
 msgid "Подключилось"
-msgstr "已连接"
+msgstr "现在"
 
 msgid "Подключённых Wi-Fi клиентов нет"
-msgstr "无已连接的 Wi-Fi 客户端"
+msgstr "现在"
 
 msgid "Подробнее во вкладке «Сеть» →"
-msgstr "详见「网络」页 →"
+msgstr "现在"
 
 msgid "Подробности ▾"
-msgstr "详情 ▾"
+msgstr "现在"
+
+msgid "Подсказки по шаблонам журнала, не окончательный диагноз"
+msgstr "现在"
+
+msgid "Поиск и сервисы"
+msgstr "现在"
 
 msgid "Поиск по журналу"
-msgstr "搜索日志"
+msgstr "现在"
 
 msgid "Поиск по журналу роутера"
-msgstr "搜索路由器日志"
+msgstr "现在"
 
 msgid "Поиск по журналу роутера…"
-msgstr "正在搜索路由器日志…"
+msgstr "现在"
 
 msgid "Поиск по журналу…"
-msgstr "正在搜索日志…"
+msgstr "现在"
 
 msgid "Поиск…"
-msgstr "搜索…"
+msgstr "现在"
 
 msgid "Пока нет данных о подключениях по Wi‑Fi."
-msgstr "暂无 Wi-Fi 连接数据。"
+msgstr "现在"
 
 msgid "Пока нет данных: учёт начинается после запуска сборщика, цифры накапливаются в течение дня."
-msgstr "暂无数据：统计自收集器启动后开始，数值在一天内逐步积累。"
+msgstr "现在"
 
 msgid "Пока пусто"
-msgstr "暂无内容"
+msgstr "现在"
 
 msgid "Покажет, какие соседние сети мешают вашему Wi‑Fi и какой канал свободнее. Сканирование на несколько секунд отвлекает радиомодуль, поэтому запускается только по кнопке: лучше не во время видеозвонка."
-msgstr "显示哪些邻近网络干扰您的 Wi-Fi、哪个信道更空闲。扫描会占用射频数秒，因此仅在点击后进行：请勿在视频通话期间扫描。"
+msgstr "现在"
+
+msgid "Показано "
+msgstr "现在"
 
 msgid "Показаны 40 самых активных из"
-msgstr "显示最活跃的 40 个，共"
+msgstr "现在"
+
+msgid "Показаны 40 самых активных из "
+msgstr "现在"
 
 msgid "Показаны десять самых «толстых» программ. «Возможна утечка» ставится, если память почти все замеры только росла и выросла больше чем на 30% и 5 МБ."
-msgstr "显示占用内存最多的 10 个程序。若内存在几乎所有采样点只增不减，且增长超过 30% 和 5 MB，则标记「可能泄漏」。"
+msgstr "现在"
 
 msgid "Показать"
-msgstr "显示"
+msgstr "现在"
+
+msgid "Показать ещё"
+msgstr "现在"
+
+msgid "Показать ещё ("
+msgstr "现在"
 
 msgid "Показать результат"
-msgstr "显示结果"
+msgstr "现在"
 
 msgid "Показать сигнал в динамике"
-msgstr "显示信号趋势"
+msgstr "现在"
 
 msgid "Показать сигнал в динамике ·"
-msgstr "显示信号趋势 ·"
+msgstr "现在"
+
+msgid "Показать сигнал в динамике · "
+msgstr "现在"
+
+msgid "Получить журнал сейчас"
+msgstr "现在"
+
+msgid "Понятно"
+msgstr "现在"
 
 msgid "Попытки входа (LuCI и SSH)"
-msgstr "登录尝试（LuCI 与 SSH）"
+msgstr "现在"
 
 msgid "Попыток входа в журнале нет."
-msgstr "日志中无登录尝试。"
+msgstr "现在"
 
 msgid "Пороги:"
-msgstr "阈值："
+msgstr "现在"
+
+msgid "Пороги: "
+msgstr "现在"
 
 msgid "Порт"
-msgstr "端口"
+msgstr "现在"
 
 msgid "Порты, которые слушает сам роутер. «Для сети» — доступен с других устройств; из интернета его закрывает межсетевой экран"
-msgstr "路由器自身监听的端口。「局域网」表示可从其他设备访问；来自互联网的访问由防火墙拦截"
+msgstr "现在"
+
+msgid "Последнее событие: "
+msgstr "现在"
 
 msgid "Последние 5 минут"
-msgstr "最近 5 分钟"
+msgstr "现在"
 
 msgid "Последние 7 дней"
-msgstr "最近 7 天"
+msgstr "现在"
 
 msgid "Последние записи журнала роутера по этой службе"
-msgstr "路由器日志中该服务的最近记录"
+msgstr "现在"
 
 msgid "Последние события:"
-msgstr "最近事件："
+msgstr "现在"
+
+msgid "Последние события:\n"
+msgstr "现在"
 
 msgid "Последний замер: CPU %s%%, память %s%%, температура %s, задержка шлюз %s / интернет %s"
-msgstr "最近一次采样：CPU %s%%，内存 %s%%，温度 %s，延迟 网关 %s / 互联网 %s"
+msgstr "现在"
 
 msgid "Потери и задержка на каждом узле маршрута"
-msgstr "路由上每一跳的丢包与延迟"
+msgstr "现在"
 
 msgid "Потери пакетов"
-msgstr "丢包"
+msgstr "现在"
 
 msgid "Потери по маршруту"
-msgstr "路由丢包"
+msgstr "现在"
 
 msgid "Потоков при замере скорости (1–8)"
-msgstr "测速线程数（1–8）"
+msgstr "现在"
 
 msgid "Почему пусто? Проверить"
-msgstr "为什么是空的？检查"
+msgstr "现在"
 
 msgid "Почта (IMAP)"
-msgstr "邮件（IMAP）"
+msgstr "现在"
 
 msgid "Почта (POP3)"
-msgstr "邮件（POP3）"
+msgstr "现在"
 
 msgid "Почта (SMTP)"
-msgstr "邮件（SMTP）"
+msgstr "现在"
+
+msgid "Почта и коммуникации"
+msgstr "现在"
+
+msgid "Предупреждение"
+msgstr "现在"
+
+msgid "Предупреждение без описания"
+msgstr "现在"
 
 msgid "Предупреждение о перегреве"
-msgstr "过热警告"
+msgstr "现在"
 
 msgid "Предупреждения и ошибки"
-msgstr "警告与错误"
+msgstr "现在"
+
+msgid "Предупреждения: "
+msgstr "现在"
 
 msgid "Предыдущие 7 дней"
-msgstr "前 7 天"
+msgstr "现在"
 
 msgid "Предыдущий месяц"
-msgstr "上个月"
+msgstr "现在"
 
 msgid "Приложение"
-msgstr "应用"
+msgstr "现在"
 
 msgid "Приложения"
-msgstr "应用"
+msgstr "现在"
 
 msgid "Применяю…"
-msgstr "应用中…"
+msgstr "现在"
 
 msgid "Принтер"
-msgstr "打印机"
+msgstr "现在"
 
 msgid "Принято"
-msgstr "接收"
+msgstr "现在"
 
 msgid "Принято, байт"
-msgstr "已接收，字节"
+msgstr "现在"
+
+msgid "Приоритет syslog: "
+msgstr "现在"
 
 msgid "Приставка"
-msgstr "游戏机"
+msgstr "现在"
 
 msgid "Причина: на роутере включено аппаратное ускорение пакетов (Сеть → Межсетевой экран), оно скрывает часть трафика от счётчиков порта."
-msgstr "原因：路由器启用了硬件加速（网络 → 防火墙），部分流量不经过端口计数器。"
+msgstr "现在"
 
 msgid "Проброс портов из интернета"
-msgstr "来自互联网的端口转发"
+msgstr "现在"
 
 msgid "Проверить всё: шлюз, интернет, DNS"
-msgstr "全面检查：网关、互联网、DNS"
+msgstr "现在"
 
 msgid "Проверка всего"
-msgstr "全面检查"
+msgstr "现在"
 
 msgid "Проверка интернета"
-msgstr "互联网连通性检查"
+msgstr "现在"
 
 msgid "Проверка интернета: адрес 1"
-msgstr "互联网检查：地址 1"
+msgstr "现在"
 
 msgid "Проверка интернета: адрес 2"
-msgstr "互联网检查：地址 2"
+msgstr "现在"
+
+msgid "Проверка неизвестного трафика"
+msgstr "现在"
 
 msgid "Проверки настроек"
-msgstr "设置检查"
+msgstr "现在"
+
+msgid "Проверьте, подключён ли накопитель, существует ли папка и есть ли права на запись. После исправления сборщик повторит сохранение автоматически."
+msgstr "现在"
 
 msgid "Проверяю шлюз, интернет и DNS (до 20 секунд)…"
-msgstr "正在检查网关、互联网和 DNS（最多 20 秒）…"
+msgstr "现在"
 
 msgid "Проверяю…"
-msgstr "检查中…"
+msgstr "现在"
 
 msgid "Прогноз на месяц"
-msgstr "本月预测"
+msgstr "现在"
 
 msgid "Программа"
-msgstr "程序"
+msgstr "现在"
 
 msgid "Программы"
-msgstr "程序"
+msgstr "现在"
 
 msgid "Программы по памяти"
-msgstr "按内存排序的程序"
+msgstr "现在"
 
 msgid "Программы по памяти:"
-msgstr "程序内存占用："
+msgstr "现在"
+
+msgid "Программы по памяти: "
+msgstr "现在"
 
 msgid "Продолжить"
-msgstr "继续"
+msgstr "现在"
+
+msgid "Продукты и магазины"
+msgstr "现在"
 
 msgid "Производитель по MAC:"
-msgstr "按 MAC 识别的厂商："
+msgstr "现在"
+
+msgid "Производитель по MAC: "
+msgstr "现在"
 
 msgid "Прокси для Telegram (если он закрыт)"
-msgstr "Telegram 代理（如被封锁）"
+msgstr "现在"
 
 msgid "Пропуски на графике — моменты, когда ответа не было."
-msgstr "图表中的空隙表示当时无响应。"
+msgstr "现在"
 
 msgid "Процессов"
-msgstr "进程数"
+msgstr "现在"
 
 msgid "Процессор"
-msgstr "CPU"
+msgstr "现在"
 
 msgid "Процессор в среднем"
-msgstr "平均 CPU"
+msgstr "现在"
 
 msgid "Процессор и соединения"
-msgstr "CPU 与连接"
+msgstr "现在"
 
 msgid "Процессор обычно"
-msgstr "常规 CPU"
+msgstr "现在"
 
 msgid "Процессор перегрет"
-msgstr "CPU 过热"
+msgstr "现在"
 
 msgid "Процессор ↓"
-msgstr "CPU ↓"
+msgstr "现在"
 
 msgid "Процессор, %"
-msgstr "CPU，%"
+msgstr "现在"
 
 msgid "Процессор, память, температура"
-msgstr "CPU、内存、温度"
+msgstr "现在"
 
 msgid "Процессор: %s яд., %s%% (программы %s%%, система %s%%, прерывания %s%%, ожидание диска %s%%)"
-msgstr "CPU：%s 核，%s%%（程序 %s%%，系统 %s%%，中断 %s%%，磁盘等待 %s%%）"
+msgstr "现在"
+
+msgid "Прочие ("
+msgstr "现在"
 
 msgid "Пт"
-msgstr "周五"
+msgstr "现在"
 
 msgid "Пустой адрес 1 отключает проверку интернета. Папка для истории — на USB/SD (не во внутренней флеш-памяти). После сохранения сборщик перезапускается, накопленная история не теряется."
-msgstr "地址 1 留空则关闭互联网检查。历史目录需在 USB/SD 上（勿用内置闪存）。保存后收集器会重启，已积累的历史不会丢失。"
+msgstr "现在"
 
 msgid "Пустые клетки — время, за которое истории ещё нет: подробные данные хранятся 7 суток, а длинная история (до"
-msgstr "空白格表示尚无历史数据：详细数据保留 7 天，长期历史（最长"
+msgstr "现在"
 
 msgid "Работающих служб не найдено"
-msgstr "未找到运行中的服务"
+msgstr "现在"
 
 msgid "Радиомодули не найдены: включите Wi‑Fi в «Сеть → Беспроводная сеть»."
-msgstr "未找到无线模块：请在「网络 → 无线网络」中启用 Wi-Fi。"
+msgstr "现在"
 
 msgid "Радиомодули не найдены: ни один Wi-Fi интерфейс сейчас не включён. Включите Wi-Fi в «Сеть → Беспроводная сеть»."
-msgstr "未找到无线模块：当前没有启用的 Wi-Fi 接口。请在「网络 → 无线网络」中启用 Wi-Fi。"
+msgstr "现在"
 
 msgid "Раз в сутки"
-msgstr "每天一次"
+msgstr "现在"
 
 msgid "Разбудить"
-msgstr "唤醒"
+msgstr "现在"
 
 msgid "Разбудить устройство"
-msgstr "唤醒设备"
+msgstr "现在"
 
 msgid "Разница"
-msgstr "差值"
+msgstr "现在"
+
+msgid "Разработка"
+msgstr "现在"
+
+msgid "Разрешить запись во внутреннюю флеш-память (износ и свободное место)"
+msgstr "现在"
 
 msgid "Разрешить сохранение на встроенный накопитель (0/1)"
-msgstr "允许写入内置存储（0/1）"
+msgstr "现在"
+
+msgid "Раскрыть подробности записи"
+msgstr "现在"
 
 msgid "Расписание не задано"
-msgstr "未设置定时规则"
+msgstr "现在"
 
 msgid "Расписание убрано."
-msgstr "定时规则已移除。"
+msgstr "现在"
+
+msgid "Распределение по категориям"
+msgstr "现在"
 
 msgid "Распределение прерываний"
-msgstr "中断均衡"
+msgstr "现在"
 
 msgid "Режим Lite для слабого роутера: опрос раз в 60 с, без учёта по приложениям и истории Wi‑Fi (0/1)"
-msgstr "Lite 模式适合低性能路由器：每 60 秒轮询，不统计应用和 Wi-Fi 历史（0/1）"
+msgstr "现在"
+
+msgid "Режим и функции мониторинга"
+msgstr "现在"
 
 msgid "Режим работы"
-msgstr "工作模式"
+msgstr "现在"
 
 msgid "Режим:"
-msgstr "模式："
+msgstr "现在"
+
+msgid "Режим: "
+msgstr "现在"
 
 msgid "Резервная копия в Telegram"
-msgstr "备份到 Telegram"
+msgstr "现在"
 
 msgid "Резервная копия отправлена в Telegram файлом (без токена бота)."
-msgstr "备份已作为文件发送到 Telegram（不含机器人令牌）。"
+msgstr "现在"
+
+msgid "Реклама и аналитика"
+msgstr "现在"
 
 msgid "Рекомендации"
-msgstr "建议"
+msgstr "现在"
 
 msgid "Роутер"
-msgstr "路由器"
+msgstr "现在"
 
 msgid "Роутер будет недоступен около минуты."
-msgstr "路由器将不可用约 1 分钟。"
+msgstr "现在"
 
 msgid "Роутер видит раздел:"
-msgstr "路由器识别到分区："
+msgstr "现在"
+
+msgid "Роутер видит раздел: "
+msgstr "现在"
 
 msgid "Роутер не видит флешку как диск. Проверьте, что она вставлена до конца, попробуйте другой порт или другую флешку (некоторым не хватает питания). Запись в «Точках монтирования» с пометкой «не существует» значит то же самое: раздел с таким UUID сейчас не найден. Подробности на роутере: dmesg | grep -i usb."
-msgstr "路由器未将 U 盘识别为磁盘。请确认插到底、换 USB 口或换一只 U 盘（有些供电不足）。「挂载点」中标记「不存在」的记录含义相同：当前找不到该 UUID 分区。路由器上查看详情：dmesg | grep -i usb。"
+msgstr "现在"
 
 msgid "Роутер не отдаёт данные радиомодулей (нет ubus iwinfo). Проверьте, что Wi-Fi включён, и установите пакет rpcd-mod-iwinfo."
-msgstr "路由器未提供无线模块数据（缺少 ubus iwinfo）。请确认 Wi-Fi 已启用，并安装 rpcd-mod-iwinfo 包。"
+msgstr "现在"
 
 msgid "Роутер перезагружается… страница обновится сама."
-msgstr "路由器正在重启…页面将自动刷新。"
+msgstr "现在"
 
 msgid "Роутер перестанет принимать пакеты с этого адреса на 24 часа (до перезагрузки роутера)"
-msgstr "路由器将停止接受来自该地址的数据包 24 小时（直至重启）"
+msgstr "现在"
 
 msgid "Роутер скачивает тестовый файл в несколько потоков (каждый поток качает весь файл; по умолчанию 4, число меняется параметром SPEED_STREAMS в /etc/nightfall-monitor.conf) и считает скорость сам, без браузера. Это скорость загрузки до выбранного сервера; адрес меняется в настройках ниже. Если в это время идёт другой трафик, результат занижен."
-msgstr "路由器通过多个线程下载测试文件（每线程下载整个文件；默认 4，可用 /etc/nightfall-monitor.conf 中 SPEED_STREAMS 调整）并自行计算速度，不依赖浏览器。这是到所选服务器的下载速度；服务器地址可在下方设置中更改。测速期间有其他流量会导致结果偏低。"
+msgstr "现在"
 
 msgid "Роутер/точка"
-msgstr "路由器/热点"
+msgstr "现在"
 
 msgid "Сам роутер (VPN, DNS, обновления)"
-msgstr "路由器自身（VPN、DNS、更新）"
+msgstr "现在"
 
 msgid "Самое «тяжёлое» устройство"
-msgstr "最占资源的设备"
+msgstr "现在"
 
 msgid "Самый тяжёлый день"
-msgstr "流量最高的一天"
+msgstr "现在"
 
 msgid "Сб"
-msgstr "周六"
+msgstr "现在"
+
+msgid "Сбербанк"
+msgstr "现在"
 
 msgid "Сборщик ещё не видел новых устройств."
-msgstr "收集器尚未发现新设备。"
+msgstr "现在"
 
 msgid "Сборщик истории монитора"
-msgstr "监控历史收集器"
+msgstr "现在"
 
 msgid "Сборщик истории не запущен или ещё ничего не записал. Проверьте на роутере: /etc/init.d/nightfall-collector status; ls /tmp/nightfall"
-msgstr "历史收集器未运行或尚无记录。请在路由器上检查：/etc/init.d/nightfall-collector status; ls /tmp/nightfall"
+msgstr "现在"
 
 msgid "Сборщик истории не запущен — сводки нет."
-msgstr "历史收集器未运行 — 无汇总数据。"
+msgstr "现在"
 
 msgid "Сборщик истории не запущен. На роутере выполните: /etc/init.d/nightfall-collector enable && /etc/init.d/nightfall-collector start"
-msgstr "历史收集器未运行。请在路由器上执行：/etc/init.d/nightfall-collector enable && /etc/init.d/nightfall-collector start"
+msgstr "现在"
 
 msgid "Сборщик: %s · WAN %s · шлюз %s · проверка %s · conntrack_acct=%s · flow offloading=%s · история сохраняется: %s"
-msgstr "收集器：%s · WAN %s · 网关 %s · 检查目标 %s · conntrack_acct=%s · 流卸载=%s · 历史保存：%s"
+msgstr "现在"
+
+msgid "Сбросить диагностику"
+msgstr "现在"
 
 msgid "Свободно"
-msgstr "空闲"
+msgstr "现在"
+
+msgid "Свободно: %s"
+msgstr "现在"
 
 msgid "Свободной памяти меньше"
-msgstr "可用内存低于"
+msgstr "现在"
 
 msgid "Сводка безопасности"
-msgstr "安全摘要"
+msgstr "现在"
 
 msgid "Сводка за день"
-msgstr "每日摘要"
+msgstr "现在"
 
 msgid "Сводка недели"
-msgstr "每周摘要"
+msgstr "现在"
 
 msgid "Свой адрес (в настройках)"
-msgstr "自定义地址（在设置中）"
+msgstr "现在"
 
 msgid "Свой адрес впишите в поле «Файл для замера скорости» в настройках ниже."
-msgstr "自定义地址请填入下方设置的「测速文件」。"
+msgstr "现在"
 
 msgid "Сегодня"
-msgstr "今天"
+msgstr "现在"
 
 msgid "Сегодняшний день ещё не закончен: цифры растут."
-msgstr "今天尚未结束：数字仍在增长。"
+msgstr "现在"
 
 msgid "Сейчас"
-msgstr "当前"
+msgstr "现在"
 
 msgid "Сейчас больше всех"
-msgstr "当前最多"
+msgstr "现在"
 
 msgid "Сейчас в этой группе нет устройств в сети."
-msgstr "该组当前没有在线设备。"
+msgstr "现在"
 
 msgid "Сейчас запись истории Wi-Fi выключена в настройках (WIFI_HIST=0)."
-msgstr "当前设置中已关闭 Wi-Fi 历史记录（WIFI_HIST=0）。"
+msgstr "现在"
 
 msgid "Сейчас нет заметного трафика"
-msgstr "当前无明显流量"
+msgstr "现在"
 
 msgid "Сейчас стоит «auto»: роутер выбирает сам, но не всегда удачно."
-msgstr "当前为「auto」：由路由器自行选择，但不一定最优。"
+msgstr "现在"
+
+msgid "Семья и геолокация"
+msgstr "现在"
 
 msgid "Сетевые интерфейсы"
-msgstr "网络接口"
+msgstr "现在"
 
 msgid "Сетевые службы"
-msgstr "网络服务"
+msgstr "现在"
 
 msgid "Сеть"
-msgstr "网络"
+msgstr "现在"
+
+msgid "Сеть и инфраструктура"
+msgstr "现在"
 
 msgid "Сеть перезапускается…"
-msgstr "网络正在重启…"
+msgstr "现在"
 
 msgid "Сеть сейчас"
-msgstr "当前网络"
+msgstr "现在"
 
 msgid "Сигнал"
-msgstr "信号"
+msgstr "现在"
 
 msgid "Сигнал Wi‑Fi по часам"
-msgstr "Wi-Fi 信号按小时"
+msgstr "现在"
 
 msgid "Сигнал в основном уверенный."
-msgstr "信号总体良好。"
+msgstr "现在"
 
 msgid "Сигнал сейчас"
-msgstr "当前信号"
+msgstr "现在"
 
 msgid "Синхронизация времени"
-msgstr "时间同步"
+msgstr "现在"
+
+msgid "Системные службы"
+msgstr "现在"
 
 msgid "Системный журнал"
-msgstr "系统日志"
+msgstr "现在"
 
 msgid "Сканировать заново"
-msgstr "重新扫描"
+msgstr "现在"
 
 msgid "Сканировать эфир"
-msgstr "扫描频谱"
+msgstr "现在"
 
 msgid "Сканирую эфир… это занимает 5–15 секунд."
-msgstr "正在扫描频谱…约需 5–15 秒。"
+msgstr "现在"
 
 msgid "Сканирую…"
-msgstr "扫描中…"
+msgstr "现在"
 
 msgid "Скачано"
-msgstr "已下载"
+msgstr "现在"
 
 msgid "Скачано и отдано: по счётчикам порта WAN."
-msgstr "下载与上传：按 WAN 端口计数器。"
+msgstr "现在"
 
 msgid "Скачать CSV"
-msgstr "下载 CSV"
+msgstr "现在"
+
+msgid "Скачать отфильтрованные записи в CSV"
+msgstr "现在"
 
 msgid "Скачать показанные записи в файл CSV"
-msgstr "将显示的记录下载为 CSV 文件"
+msgstr "现在"
+
+msgid "Скопировано: "
+msgstr "现在"
 
 msgid "Скопировать диагностику"
-msgstr "复制诊断信息"
+msgstr "现在"
+
+msgid "Скопировать отфильтрованные записи"
+msgstr "现在"
 
 msgid "Скорее всего, команда не уложилась в лимит времени ответа роутера; попробуйте узел поближе."
-msgstr "命令可能超出路由器响应时限；请尝试离得更近的节点。"
+msgstr "现在"
 
 msgid "Скорость"
-msgstr "速度"
+msgstr "现在"
 
 msgid "Скорость за последние секунды по данным conntrack: по службам (портам) и по адресам в интернете."
-msgstr "最近几秒的速度（conntrack 数据）：按服务（端口）和互联网地址。"
+msgstr "现在"
 
 msgid "Скорость интернета (WAN)"
-msgstr "互联网速度（WAN）"
+msgstr "现在"
 
 msgid "Скорость интернета (замеры роутера)"
-msgstr "互联网速度（路由器测速）"
+msgstr "现在"
 
 msgid "Скорость по интерфейсу"
-msgstr "按接口的速度"
+msgstr "现在"
 
 msgid "Скрипты без отдельного процесса (%s)"
-msgstr "无独立进程的脚本（%s）"
+msgstr "现在"
+
+msgid "Скрыть после просмотра"
+msgstr "现在"
 
 msgid "Скрыть ▴"
-msgstr "收起 ▴"
+msgstr "现在"
 
 msgid "Слабый"
-msgstr "弱"
+msgstr "现在"
 
 msgid "Слабый сигнал (−75 дБм и ниже) около %s%% времени: поднесите устройство ближе к роутеру или подумайте о повторителе."
-msgstr "弱信号（≤ −75 dBm）约占 %s%% 时间：请将设备靠近路由器或考虑加装中继。"
+msgstr "现在"
 
 msgid "Слабый — доля времени с сигналом −75 дБм и ниже. «Плохо»: средний сигнал слабый или частые отключения; обычно помогает поднести устройство ближе или сменить канал. Нажмите строку, чтобы увидеть график."
-msgstr "弱 = 信号 ≤ −75 dBm 的时间占比。「差」：平均信号弱或频繁断连；通常靠近设备或更换信道可改善。点击行查看图表。"
+msgstr "现在"
 
 msgid "Слать предупреждения и перезагрузки (0/1)"
-msgstr "发送警告与重启通知（0/1）"
+msgstr "现在"
 
 msgid "Следующий месяц"
-msgstr "下个月"
+msgstr "现在"
 
 msgid "Служба"
-msgstr "服务"
+msgstr "现在"
 
 msgid "Служба «%s» важна для работы роутера. Соединение с панелью может прерваться на несколько секунд."
-msgstr "服务「%s」对路由器运行很重要。与面板的连接可能中断数秒。"
+msgstr "现在"
+
+msgid "Служба: "
+msgstr "现在"
 
 msgid "Службы"
-msgstr "服务"
+msgstr "现在"
+
+msgid "Службы роутера"
+msgstr "现在"
 
 msgid "Смены адреса ("
-msgstr "地址变更（"
+msgstr "现在"
 
 msgid "Собираю данные…"
-msgstr "正在收集数据…"
+msgstr "现在"
 
 msgid "Собираю отчёт…"
-msgstr "正在生成报告…"
+msgstr "现在"
+
+msgid "Собираю статистику приложений…"
+msgstr "现在"
 
 msgid "Собрано из почасовых итогов: точность до часа."
-msgstr "由每小时汇总生成：精度到小时。"
+msgstr "现在"
 
 msgid "Собственный трафик роутера:"
-msgstr "路由器自身流量："
+msgstr "现在"
 
 msgid "Событие"
-msgstr "事件"
+msgstr "现在"
 
 msgid "Событий пока нет — это хорошо."
-msgstr "暂无事件 — 这是好事。"
+msgstr "现在"
 
 msgid "События"
-msgstr "事件"
+msgstr "现在"
+
+msgid "События потери или восстановления WAN-соединения"
+msgstr "现在"
 
 msgid "Соединений"
-msgstr "连接数"
+msgstr "现在"
 
 msgid "Соединения"
-msgstr "连接"
+msgstr "现在"
 
 msgid "Соединения: %s из %s"
-msgstr "连接：%s / %s"
+msgstr "现在"
 
 msgid "Создать группу"
-msgstr "创建分组"
+msgstr "现在"
+
+msgid "Создать резервную копию сейчас"
+msgstr "现在"
+
+msgid "Создаю и проверяю резервную копию…"
+msgstr "现在"
 
 msgid "Сообщать в Telegram о всплеске неудачных входов (0/1)"
-msgstr "向 Telegram 报告登录失败激增（0/1）"
+msgstr "现在"
 
 msgid "Сообщать в Telegram о новых версиях темы (0/1)"
-msgstr "向 Telegram 报告主题新版本（0/1）"
+msgstr "现在"
 
 msgid "Сообщать о новых устройствах (0/1)"
-msgstr "报告新设备（0/1）"
+msgstr "现在"
 
 msgid "Сообщение отправлено, проверьте Telegram."
-msgstr "消息已发送，请查看 Telegram。"
+msgstr "现在"
 
 msgid "Соседних сетей не найдено."
-msgstr "未发现邻近网络。"
+msgstr "现在"
 
 msgid "Соседняя сеть"
-msgstr "邻近网络"
+msgstr "现在"
 
 msgid "Состояние служб"
-msgstr "服务状态"
+msgstr "现在"
 
 msgid "Сохранение истории на накопитель выключено, история снова только в памяти."
-msgstr "存储设备历史保存已关闭，历史再次仅存于内存。"
+msgstr "现在"
 
 msgid "Сохранение между перезагрузками"
-msgstr "重启间保存"
+msgstr "现在"
 
 msgid "Сохранено, сборщик перезапущен."
-msgstr "已保存，收集器已重启。"
+msgstr "现在"
 
 msgid "Сохранено."
-msgstr "已保存。"
+msgstr "现在"
 
 msgid "Сохранить"
-msgstr "保存"
+msgstr "现在"
 
 msgid "Сохранить и применить"
-msgstr "保存并应用"
+msgstr "现在"
 
 msgid "Сохранять историю на накопитель"
-msgstr "将历史保存到存储设备"
+msgstr "现在"
 
 msgid "Сохранён файл"
-msgstr "已保存文件"
+msgstr "现在"
+
+msgid "Сохранён файл "
+msgstr "现在"
+
+msgid "Социальные сети"
+msgstr "现在"
 
 msgid "Список служб недоступен: нет прав или не поддерживается этой версией LuCI."
-msgstr "服务列表不可用：权限不足或当前 LuCI 版本不支持。"
+msgstr "现在"
+
+msgid "Справка по настройкам"
+msgstr "现在"
 
 msgid "Ср"
-msgstr "周三"
+msgstr "现在"
 
 msgid "Сравнение периодов"
-msgstr "周期对比"
+msgstr "现在"
 
 msgid "Среднее по часам за"
-msgstr "按小时平均（"
+msgstr "现在"
+
+msgid "Среднее по часам за "
+msgstr "现在"
 
 msgid "Средний за период"
-msgstr "周期平均"
+msgstr "现在"
 
 msgid "Средний пинг"
-msgstr "平均 Ping"
+msgstr "现在"
 
 msgid "Стриминг (RTMP)"
-msgstr "流媒体（RTMP）"
+msgstr "现在"
 
 msgid "Строка «Сам роутер» (адрес вашего роутера у провайдера) — это трафик самого роутера: прокси или VPN на нём, обновления, DNS. Трафик устройств через такой прокси считается дважды: у устройства и у роутера. Поэтому в «Всего» и в календаре строка не входит."
-msgstr "「路由器自身」一行（路由器在运营商处的地址）表示路由器自己的流量：其上的代理/VPN、更新、DNS。设备经此类代理的流量会被重复计算：既算在设备上也算在路由器上，因此该行不计入「总计」和日历。"
+msgstr "现在"
 
 msgid "Строки — клиенты Wi‑Fi, сверху самые слабые. Столбец —"
-msgstr "行是 Wi-Fi 客户端，最弱的在顶部。列是"
+msgstr "现在"
+
+msgid "Строки — клиенты Wi‑Fi, сверху самые слабые. Столбец — "
+msgstr "现在"
 
 msgid "Сумма по устройствам ("
-msgstr "按设备合计（"
+msgstr "现在"
 
 msgid "Счётчики порта WAN показывают заметно меньше, чем прошло через устройства, поэтому «Скачано» и «Отдано» взяты по данным устройств."
-msgstr "WAN 端口计数器明显低于设备实际流量，因此「已下载」「已上传」按设备数据统计。"
+msgstr "现在"
 
 msgid "Счётчики порта WAN показывают заметно меньше, чем прошло через устройства, поэтому все итоги по трафику (здесь, в календаре и в сравнении периодов) берутся по данным устройств."
-msgstr "WAN 端口计数器明显低于设备实际流量，因此所有流量汇总（此处、日历和周期对比）均按设备数据统计。"
+msgstr "现在"
+
+msgid "Т-Банк"
+msgstr "现在"
 
 msgid "ТБ"
-msgstr "TB"
+msgstr "现在"
 
 msgid "Таблица соединений заполнена"
-msgstr "连接跟踪表已满"
+msgstr "现在"
 
 msgid "Таблица соединений недоступна (нужен nf_conntrack)."
-msgstr "连接跟踪表不可用（需要 nf_conntrack）。"
+msgstr "现在"
 
 msgid "Телевизор"
-msgstr "电视"
+msgstr "现在"
 
 msgid "Телефон"
-msgstr "手机"
+msgstr "现在"
 
 msgid "Температура"
-msgstr "温度"
+msgstr "现在"
 
 msgid "Температура %s держится выше %s °C уже более %s мин. Проверьте вентиляцию и не накрывайте роутер."
-msgstr "温度 %s 已持续超过 %s °C 达 %s 分钟以上。请检查散热，勿遮挡路由器。"
+msgstr "现在"
 
 msgid "Температура в среднем"
-msgstr "平均温度"
+msgstr "现在"
 
 msgid "Температура и память"
-msgstr "温度与内存"
+msgstr "现在"
 
 msgid "Температура, °C"
-msgstr "温度，°C"
+msgstr "现在"
 
 msgid "Температуры (как отдаёт система):"
-msgstr "温度（系统上报值）："
+msgstr "现在"
+
+msgid "Температуры (как отдаёт система): "
+msgstr "现在"
 
 msgid "Тепловая карта по часам"
-msgstr "按小时热力图"
+msgstr "现在"
 
 msgid "Терминал"
-msgstr "终端"
+msgstr "现在"
 
 msgid "Тест задержки под нагрузкой"
-msgstr "负载下延迟测试"
+msgstr "现在"
 
 msgid "Токен бота (от @BotFather)"
-msgstr "机器人令牌（来自 @BotFather）"
+msgstr "现在"
 
 msgid "Только ошибки"
-msgstr "仅错误"
+msgstr "现在"
+
+msgid "Топ приложений и доменов"
+msgstr "现在"
 
 msgid "Торренты"
-msgstr "BT 下载"
+msgstr "现在"
 
 msgid "Трафик"
-msgstr "流量"
+msgstr "现在"
 
 msgid "Трафик за"
-msgstr "流量（"
+msgstr "现在"
+
+msgid "Трафик за "
+msgstr "现在"
 
 msgid "Трафик за 14 дней"
-msgstr "14 天流量"
+msgstr "现在"
 
 msgid "Трафик по дням"
-msgstr "按天流量"
+msgstr "现在"
+
+msgid "Трафик по категориям"
+msgstr "现在"
 
 msgid "Трафик по месяцам"
-msgstr "按月流量"
+msgstr "现在"
 
 msgid "Трафик по устройствам"
-msgstr "按设备流量"
+msgstr "现在"
+
+msgid "Трафик приложений"
+msgstr "现在"
 
 msgid "Трафик через WAN: принято и отправлено провайдеру. ↑ больше, чем раньше, ↓ меньше."
-msgstr "经 WAN 的流量：发给运营商的接收与发送。↑ 比之前多，↓ 比之前少。"
+msgstr "现在"
 
 msgid "Требует внимания"
-msgstr "需要关注"
+msgstr "现在"
 
 msgid "Убрать"
-msgstr "移除"
+msgstr "现在"
 
 msgid "Убрать всё расписание"
-msgstr "清除所有定时规则"
+msgstr "现在"
+
+msgid "Уведомление"
+msgstr "现在"
+
+msgid "Уведомления"
+msgstr "现在"
 
 msgid "Уведомления в Telegram"
-msgstr "Telegram 通知"
+msgstr "现在"
 
 msgid "Удалить группу"
-msgstr "删除分组"
+msgstr "现在"
 
 msgid "Удалить группу «"
-msgstr "删除分组「"
+msgstr "现在"
 
 msgid "Укажите корректный MAC-адрес."
-msgstr "请输入正确的 MAC 地址。"
+msgstr "现在"
 
 msgid "Умный дом"
-msgstr "智能家居"
+msgstr "现在"
+
+msgid "Управление ботом"
+msgstr "现在"
 
 msgid "Установлена последняя версия."
-msgstr "已是最新版本。"
+msgstr "现在"
 
 msgid "Устройств нет."
-msgstr "暂无设备。"
+msgstr "现在"
 
 msgid "Устройства"
-msgstr "设备"
+msgstr "现在"
 
 msgid "Устройства по трафику сегодня"
-msgstr "今日设备流量"
+msgstr "现在"
 
 msgid "Устройство"
-msgstr "设备"
+msgstr "现在"
 
 msgid "Устройство (IP)"
-msgstr "设备（IP）"
+msgstr "现在"
+
+msgid "Устройство для статистики приложений"
+msgstr "现在"
 
 msgid "Учёт байтов в conntrack выключен, цифр не будет. Включите: sysctl -w net.netfilter.nf_conntrack_acct=1 (и добавьте net.netfilter.nf_conntrack_acct=1 в /etc/sysctl.conf)."
-msgstr "conntrack 字节统计已关闭，将无数据。开启方法：sysctl -w net.netfilter.nf_conntrack_acct=1（并把 net.netfilter.nf_conntrack_acct=1 写入 /etc/sysctl.conf）。"
+msgstr "现在"
+
+msgid "Учёт приложений недоступен в режиме Lite"
+msgstr "现在"
+
+msgid "Учёт трафика по приложениям (0/1)"
+msgstr "现在"
+
+msgid "Учёт трафика по приложениям выключен"
+msgstr "现在"
 
 msgid "Файл для замера скорости"
-msgstr "测速文件"
+msgstr "现在"
 
 msgid "Файрвол"
-msgstr "防火墙"
+msgstr "现在"
 
 msgid "Флеш"
-msgstr "闪存"
+msgstr "现在"
 
 msgid "Флеш занят больше"
-msgstr "闪存占用超过"
+msgstr "现在"
+
+msgid "Флеш-память"
+msgstr "现在"
 
 msgid "Флеш: %s из %s · /tmp %s"
-msgstr "闪存：%s / %s · /tmp %s"
+msgstr "现在"
 
 msgid "Хранение истории"
-msgstr "历史存储"
+msgstr "现在"
 
 msgid "Хранение истории и износ флеш-памяти"
-msgstr "历史存储与闪存磨损"
+msgstr "现在"
+
+msgid "Хранение истории и резервные копии"
+msgstr "现在"
 
 msgid "Хранить историю здесь"
-msgstr "在此保存历史"
+msgstr "现在"
+
+msgid "Хранить резервных копий на USB/SD (1–20)"
+msgstr "现在"
 
 msgid "Частный (случайный) MAC: у устройства включён «частный адрес Wi‑Fi», производителя по нему узнать нельзя"
-msgstr "随机 MAC：设备启用了「私有 Wi-Fi 地址」，无法据此识别厂商"
+msgstr "现在"
+
+msgid "Частые отключения или ошибки аутентификации клиентов"
+msgstr "现在"
 
 msgid "Часы"
-msgstr "手表"
+msgstr "现在"
 
 msgid "Чаще всего ломятся с адресов"
-msgstr "尝试最多的来源地址"
+msgstr "现在"
 
 msgid "Читаю журнал…"
-msgstr "正在读取日志…"
+msgstr "现在"
 
 msgid "Чт"
-msgstr "周四"
+msgstr "现在"
 
 msgid "Что грузит канал сейчас"
-msgstr "当前占用信道的设备"
+msgstr "现在"
 
 msgid "Что качает (приложения)"
-msgstr "各应用下载量"
+msgstr "现在"
 
 msgid "Шина ubus"
-msgstr "ubus 总线"
+msgstr "现在"
 
 msgid "Шлюз"
-msgstr "网关"
+msgstr "现在"
+
+msgid "Экспорт CSV"
+msgstr "现在"
 
 msgid "Экспорт данных в CSV"
-msgstr "导出 CSV 数据"
+msgstr "现在"
+
+msgid "Экспортировано: "
+msgstr "现在"
 
 msgid "Эти адреса не могут обращаться к самому роутеру. Закрытие снимается само по сроку или после перезагрузки роутера."
-msgstr "这些地址将无法访问路由器本身。封禁到期或路由器重启后自动解除。"
+msgstr "现在"
 
 msgid "Явных проблем не видно: входящие из интернета закрыты"
-msgstr "未见明显问题：来自互联网的入站连接已关闭"
+msgstr "现在"
 
 msgid "Ядра процессора"
-msgstr "CPU 核心数"
+msgstr "现在"
 
 msgid "Ядро"
-msgstr "内核"
+msgstr "现在"
 
 msgid "Ядро %s"
-msgstr "内核 %s"
+msgstr "现在"
 
 msgid "Ядро, буферы и /tmp"
-msgstr "内核、缓冲与 /tmp"
+msgstr "现在"
+
+msgid "Яндекс"
+msgstr "现在"
 
 msgid "Яндекс.Зеркало (Россия)"
-msgstr "Yandex 镜像（俄罗斯）"
+msgstr "现在"
+
+msgid "авг."
+msgstr "现在"
+
+msgid "апр."
+msgstr "现在"
 
 msgid "без имени"
-msgstr "未命名"
+msgstr "现在"
 
 msgid "без правил"
-msgstr "无规则"
+msgstr "现在"
 
 msgid "без связи"
-msgstr "无连接"
+msgstr "现在"
+
+msgid "без связи "
+msgstr "现在"
 
 msgid "без связи суммарно"
-msgstr "累计断连"
+msgstr "现在"
 
 msgid "бит/с"
-msgstr "bps"
+msgstr "现在"
 
 msgid "блокировка"
-msgstr "屏蔽"
+msgstr "现在"
 
 msgid "будни"
-msgstr "工作日"
+msgstr "现在"
 
 msgid "в %s раз в %s ч"
-msgstr "在 %s 内每 %s 小时"
+msgstr "现在"
 
 msgid "в день."
-msgstr "每天。"
+msgstr "现在"
 
 msgid "в памяти роутера (/tmp), на флеш-память не пишутся"
-msgstr "保存在路由器内存（/tmp），不写入闪存"
+msgstr "现在"
 
 msgid "в среднем"
-msgstr "平均"
+msgstr "现在"
+
+msgid "в среднем "
+msgstr "现在"
 
 msgid "в это время шёл другой трафик"
-msgstr "当时有其他流量"
+msgstr "现在"
 
 msgid "включена при загрузке"
-msgstr "开机自启已启用"
+msgstr "现在"
+
+msgid "время неизвестно"
+msgstr "现在"
 
 msgid "время;тип;событие"
-msgstr "时间;类型;事件"
+msgstr "现在"
+
+msgid "время;тип;событие\n"
+msgstr "现在"
 
 msgid "всего отправлено"
-msgstr "总发送"
+msgstr "现在"
+
+msgid "всего отправлено "
+msgstr "现在"
 
 msgid "всего принято"
-msgstr "总接收"
+msgstr "现在"
+
+msgid "всего принято "
+msgstr "现在"
 
 msgid "всего ↓ %s · ↑ %s"
-msgstr "总计 ↓ %s · ↑ %s"
+msgstr "现在"
 
 msgid "всё стабильно"
-msgstr "一切稳定"
+msgstr "现在"
 
 msgid "выключен"
-msgstr "已关闭"
+msgstr "现在"
 
 msgid "выключена"
-msgstr "已关闭"
+msgstr "现在"
 
 msgid "выключено, история обнуляется при перезагрузке"
-msgstr "已关闭，重启后历史清零"
+msgstr "现在"
 
 msgid "выходные"
-msgstr "周末"
+msgstr "现在"
 
 msgid "д"
-msgstr "天"
+msgstr "现在"
 
 msgid "дБм"
-msgstr "dBm"
+msgstr "现在"
 
 msgid "дБм. Поднесите ближе к роутеру или добавьте точку доступа; если устройство на 2,4 ГГц, проверьте, нет ли помех на канале (карточка ниже)."
-msgstr "dBm。请将设备靠近路由器或加装热点；若设备在 2.4 GHz，请检查信道是否有干扰（见下方卡片）。"
+msgstr "现在"
 
 msgid "да"
-msgstr "是"
+msgstr "现在"
 
 msgid "датчики Wi-Fi не найдены"
-msgstr "未找到 Wi-Fi 接口"
+msgstr "现在"
 
 msgid "датчиков нет"
-msgstr "无传感器"
+msgstr "现在"
+
+msgid "дек."
+msgstr "现在"
 
 msgid "день"
-msgstr "天"
+msgstr "现在"
 
 msgid "для роутера на 24 часа?"
-msgstr "对路由器断网 24 小时？"
+msgstr "现在"
 
 msgid "для сети"
-msgstr "局域网"
+msgstr "现在"
 
 msgid "дн."
-msgstr "天"
+msgstr "现在"
 
 msgid "дней"
-msgstr "天"
+msgstr "现在"
 
 msgid "дня"
-msgstr "天"
+msgstr "现在"
 
 msgid "до"
-msgstr "到"
+msgstr "现在"
 
 msgid "до интернета"
-msgstr "到互联网"
+msgstr "现在"
 
 msgid "до шлюза"
-msgstr "到网关"
+msgstr "现在"
 
 msgid "дома"
-msgstr "在家"
+msgstr "现在"
 
 msgid "доступность"
-msgstr "可用性"
+msgstr "现在"
 
 msgid "есть"
-msgstr "有"
+msgstr "现在"
+
+msgid "ещё не обновлялся"
+msgstr "现在"
 
 msgid "за неделю"
-msgstr "近一周"
+msgstr "现在"
+
+msgid "за точкой доступа"
+msgstr "现在"
 
 msgid "загружен (сетей на нём:"
-msgstr "已占用（同信道网络："
+msgstr "现在"
 
 msgid "занят не сильнее других: менять канал нет смысла."
-msgstr "占用并不比其他信道高：换信道没有意义。"
+msgstr "现在"
 
 msgid "и"
-msgstr "和"
+msgstr "现在"
 
 msgid "и перезагрузите роутер."
-msgstr "并重启路由器。"
+msgstr "现在"
 
 msgid "из"
-msgstr "自"
+msgstr "现在"
+
+msgid "из "
+msgstr "现在"
 
 msgid "из диапазона провайдерского NAT (CGNAT или двойной NAT): входящие соединения из интернета и проброс портов, скорее всего, не заработают. Выход: запросить у провайдера «белый» IP."
-msgstr "属于运营商 NAT 段（CGNAT 或双重 NAT）：来自互联网的入站连接和端口转发大概率无法工作。解决办法：向运营商申请「公网 IP」。"
+msgstr "现在"
 
 msgid "или введите MAC-адрес: AA:BB:CC:DD:EE:FF"
-msgstr "或输入 MAC 地址：AA:BB:CC:DD:EE:FF"
+msgstr "现在"
 
 msgid "интернет:"
-msgstr "互联网："
+msgstr "现在"
+
+msgid "интернет: "
+msgstr "现在"
 
 msgid "история не собирается"
-msgstr "历史未采集"
+msgstr "现在"
+
+msgid "июл."
+msgstr "现在"
+
+msgid "июн."
+msgstr "现在"
 
 msgid "кабель"
-msgstr "有线"
+msgstr "现在"
 
 msgid "каждый день"
-msgstr "每天"
+msgstr "现在"
 
 msgid "как обычно"
-msgstr "正常"
+msgstr "现在"
 
 msgid "кеш %s · /tmp %s"
-msgstr "缓存 %s · /tmp %s"
+msgstr "现在"
 
 msgid "код возврата %s"
-msgstr "返回码 %s"
+msgstr "现在"
 
 msgid "лимит"
-msgstr "限额"
+msgstr "现在"
+
+msgid "лимит "
+msgstr "现在"
 
 msgid "лучший"
-msgstr "最佳"
+msgstr "现在"
 
 msgid "максимум"
-msgstr "最大"
+msgstr "现在"
+
+msgid "мар."
+msgstr "现在"
+
+msgid "мая"
+msgstr "现在"
 
 msgid "мин"
-msgstr "分"
+msgstr "现在"
 
 msgid "минимум"
-msgstr "最小"
+msgstr "现在"
 
 msgid "мс"
-msgstr "毫秒"
+msgstr "现在"
 
 msgid "н/д"
-msgstr "N/A"
+msgstr "现在"
 
 msgid "на флеш, одна короткая запись на событие, не больше 200 строк"
-msgstr "写入闪存，每事件一条短记录，最多 200 行"
+msgstr "现在"
 
 msgid "нагрузка"
-msgstr "负载"
+msgstr "现在"
+
+msgid "нагрузка "
+msgstr "现在"
 
 msgid "нажмите на строку — график сигнала · скорость — согласованная, не текущий трафик"
-msgstr "点击行查看信号图 · 速率为协商速率，非当前流量"
+msgstr "现在"
+
+msgid "например /mnt/sda1/nightfall; /overlay — только с разрешением"
+msgstr "现在"
 
 msgid "например 21:00, пусто = выкл"
-msgstr "例如 21:00，留空 = 关闭"
+msgstr "现在"
 
 msgid "например socks5h://127.0.0.1:1080"
-msgstr "例如 socks5h://127.0.0.1:1080"
+msgstr "现在"
 
 msgid "например wg0"
-msgstr "例如 wg0"
+msgstr "现在"
 
 msgid "не в сети"
-msgstr "离线"
+msgstr "现在"
 
 msgid "не задан"
-msgstr "未设置"
+msgstr "现在"
 
 msgid "не определена"
-msgstr "未确定"
+msgstr "现在"
 
 msgid "не похож на NAT провайдера: проброс портов и входящие соединения возможны."
-msgstr "不像运营商 NAT：端口转发和入站连接可用。"
+msgstr "现在"
 
 msgid "не работает, хотя включена"
-msgstr "已启用但未运行"
+msgstr "现在"
 
 msgid "не собирается"
-msgstr "未采集"
+msgstr "现在"
 
 msgid "не удалось скачать файл"
-msgstr "文件下载失败"
+msgstr "现在"
+
+msgid "не указан"
+msgstr "现在"
+
+msgid "не указано"
+msgstr "现在"
+
+msgid "неизвестно"
+msgstr "现在"
 
 msgid "нет"
-msgstr "无"
+msgstr "现在"
 
 msgid "нет в сети"
-msgstr "不在线"
+msgstr "现在"
 
 msgid "нет данных"
-msgstr "无数据"
+msgstr "现在"
 
 msgid "нет данных о задержке"
-msgstr "无延迟数据"
+msgstr "现在"
 
 msgid "нет данных о трафике"
-msgstr "无流量数据"
+msgstr "现在"
 
 msgid "нет данных:"
-msgstr "无数据："
+msgstr "现在"
+
+msgid "нет данных: "
+msgstr "现在"
 
 msgid "нет датчика"
-msgstr "无传感器"
+msgstr "现在"
 
 msgid "нет ответа"
-msgstr "无响应"
+msgstr "现在"
 
 msgid "нет ответа от nightfall-config"
-msgstr "nightfall-config 无响应"
+msgstr "现在"
 
 msgid "нет ответа от роутера"
-msgstr "路由器无响应"
+msgstr "现在"
 
 msgid "нет прав на запуск (выйдите из LuCI и войдите снова; права обновляются при входе) или не найден /usr/libexec/nightfall-notify"
-msgstr "无运行权限（请退出 LuCI 重新登录；权限在登录时刷新）或未找到 /usr/libexec/nightfall-notify"
+msgstr "现在"
 
 msgid "неудачных входов"
-msgstr "失败登录"
+msgstr "现在"
 
 msgid "новых за неделю"
-msgstr "本周新增"
+msgstr "现在"
+
+msgid "нояб."
+msgstr "现在"
 
 msgid "нужен сборщик"
-msgstr "需要收集器"
+msgstr "现在"
 
 msgid "нужно, только если chat id группы"
-msgstr "仅群组 chat id 需要"
+msgstr "现在"
 
 msgid "обновляется каждые %s с"
-msgstr "每 %s 秒刷新"
+msgstr "现在"
 
 msgid "обрыв интернета"
-msgstr "互联网中断"
+msgstr "现在"
 
 msgid "обрыв/перезагрузка"
-msgstr "断网/重启"
+msgstr "现在"
 
 msgid "обрывов за 7 дней"
-msgstr "7 天内断网"
+msgstr "现在"
 
 msgid "обрывов связи"
-msgstr "连接中断"
+msgstr "现在"
 
 msgid "ожидание диска"
-msgstr "磁盘等待"
+msgstr "现在"
+
+msgid "окт."
+msgstr "现在"
 
 msgid "осталось"
-msgstr "剩余"
+msgstr "现在"
+
+msgid "осталось "
+msgstr "现在"
 
 msgid "остановлена"
-msgstr "已停止"
+msgstr "现在"
 
 msgid "ответ скрипта не разобран"
-msgstr "无法解析脚本响应"
+msgstr "现在"
 
 msgid "отдано"
-msgstr "已发送"
+msgstr "现在"
+
+msgid "отдано "
+msgstr "现在"
 
 msgid "отключена"
-msgstr "已断开"
+msgstr "现在"
 
 msgid "отключений за период. Часто виновато энергосбережение Wi‑Fi на устройстве; попробуйте отключить его или включить «Фиксированный MAC» вместо частного."
-msgstr "期间断连次数。常见原因是设备的 Wi-Fi 省电；请尝试关闭省电，或改用固定 MAC 而非随机 MAC。"
+msgstr "现在"
 
 msgid "отключено"
-msgstr "已断开"
+msgstr "现在"
 
 msgid "отключился"
-msgstr "已断开"
+msgstr "现在"
 
 msgid "открывается в Excel и Google Таблицах"
-msgstr "可用 Excel 和 Google 表格打开"
+msgstr "现在"
 
 msgid "отличный (−60 и выше)"
-msgstr "极好（≥ −60）"
+msgstr "现在"
 
 msgid "память программ — примерно: общие библиотеки входят в каждую"
-msgstr "程序内存为近似值：共享库计入每个进程"
+msgstr "现在"
 
 msgid "перезагрузка"
-msgstr "重启"
+msgstr "现在"
 
 msgid "пик"
-msgstr "峰值"
+msgstr "现在"
+
+msgid "пик "
+msgstr "现在"
 
 msgid "пинг до 1.1.1.1"
-msgstr "到 1.1.1.1 的 Ping"
+msgstr "现在"
 
 msgid "пинг до шлюза и 1.1.1.1, разрешение имён через DNS роутера"
-msgstr "到网关和 1.1.1.1 的 Ping，经路由器 DNS 解析"
+msgstr "现在"
 
 msgid "плохо"
-msgstr "差"
+msgstr "现在"
 
 msgid "плохой (ниже −75)"
-msgstr "差（< −75）"
+msgstr "现在"
 
 msgid "по данным устройств"
-msgstr "按设备数据"
+msgstr "现在"
 
 msgid "по подключениям к Wi‑Fi"
-msgstr "按 Wi-Fi 连接"
+msgstr "现在"
 
 msgid "по счётчикам порта WAN"
-msgstr "按 WAN 端口计数器"
+msgstr "现在"
 
 msgid "подключился"
-msgstr "已连接"
+msgstr "现在"
 
 msgid "подробности недоступны"
-msgstr "详情不可用"
+msgstr "现在"
 
 msgid "портов открыто для сети"
-msgstr "对局域网开放的端口"
+msgstr "现在"
 
 msgid "последние"
-msgstr "最近"
+msgstr "现在"
+
+msgid "последние "
+msgstr "现在"
 
 msgid "последние 7 дней"
-msgstr "最近 7 天"
+msgstr "现在"
 
 msgid "последний замер"
-msgstr "最近一次采样"
+msgstr "现在"
 
 msgid "последняя загрузка"
-msgstr "最近开机"
+msgstr "现在"
 
 msgid "потери ответов"
-msgstr "响应丢失"
+msgstr "现在"
 
 msgid "прерывания"
-msgstr "中断"
+msgstr "现在"
 
 msgid "пример недоступен"
-msgstr "示例不可用"
+msgstr "现在"
 
 msgid "приостановлено"
-msgstr "已暂停"
+msgstr "现在"
 
 msgid "пробросов из интернета"
-msgstr "来自互联网的端口转发"
+msgstr "现在"
 
 msgid "программы"
-msgstr "程序"
+msgstr "现在"
 
 msgid "процессор"
-msgstr "处理器"
+msgstr "现在"
+
+msgid "процессор "
+msgstr "现在"
 
 msgid "работает"
-msgstr "运行中"
+msgstr "现在"
 
 msgid "раз в час и переживёт перезагрузку роутера."
-msgstr "每小时一次并可在路由器重启后保留。"
+msgstr "现在"
 
 msgid "растёт · возможна утечка"
-msgstr "持续增长 · 可能泄漏"
+msgstr "现在"
 
 msgid "с"
-msgstr "自"
+msgstr "现在"
+
+msgid "с "
+msgstr "现在"
 
 msgid "с 00:00 по данным сборщика"
-msgstr "自 00:00 起（收集器数据）"
+msgstr "现在"
 
 msgid "свободен: менять ничего не нужно."
-msgstr "空闲：无需更改。"
+msgstr "现在"
 
 msgid "свободно %s"
-msgstr "空闲 %s"
+msgstr "现在"
 
 msgid "сегодня"
-msgstr "今天"
+msgstr "现在"
+
+msgid "сегодня "
+msgstr "现在"
 
 msgid "сейчас"
-msgstr "当前"
+msgstr "现在"
+
+msgid "сент."
+msgstr "现在"
 
 msgid "система"
-msgstr "系统"
+msgstr "现在"
 
 msgid "система не сообщает температуру"
-msgstr "系统未上报温度"
+msgstr "现在"
 
 msgid "скрытая сеть"
-msgstr "隐藏网络"
+msgstr "现在"
 
 msgid "слабоват (−67…−75)"
-msgstr "偏弱（−67…−75）"
+msgstr "现在"
 
 msgid "событие"
-msgstr "事件"
+msgstr "现在"
 
 msgid "среднее за 7 дней"
-msgstr "7 天平均"
+msgstr "现在"
 
 msgid "средний сигнал"
-msgstr "平均信号"
+msgstr "现在"
+
+msgid "средний сигнал "
+msgstr "现在"
 
 msgid "средняя задержка"
-msgstr "平均延迟"
+msgstr "现在"
 
 msgid "сут"
-msgstr "天"
+msgstr "现在"
 
 msgid "суток) копится с момента обновления до v1.14.0 и со временем заполнит карту."
-msgstr "天）自升级到 v1.14.0 起积累，随时间填满热力图。"
+msgstr "现在"
 
 msgid "счётчики порта WAN показывали заметно меньше, чем прошло через устройства (аппаратное ускорение пакетов скрывает трафик от порта), поэтому итог взят по данным устройств, без трафика самого роутера. Они совпадают с отчётом по дню (нажмите на день)."
-msgstr "WAN 端口计数器明显低于设备实际流量（硬件加速使流量不经过端口），因此总计按设备数据统计，不含路由器自身流量。与按日报告一致（点击某一天查看）。"
+msgstr "现在"
 
 msgid "температура"
-msgstr "温度"
+msgstr "现在"
+
+msgid "температура "
+msgstr "现在"
 
 msgid "терпимо"
-msgstr "尚可"
+msgstr "现在"
 
 msgid "только сам роутер"
-msgstr "仅路由器自身"
+msgstr "现在"
+
+msgid "точка доступа / мост"
+msgstr "现在"
 
 msgid "удалённый рабочий стол"
-msgstr "远程桌面"
+msgstr "现在"
 
 msgid "устр. ·"
-msgstr "设备 ·"
+msgstr "现在"
 
 msgid "устройств"
-msgstr "台设备"
+msgstr "现在"
 
 msgid "устройств, на 5 ГГц"
-msgstr "台设备，5 GHz"
+msgstr "现在"
 
 msgid "устройство"
-msgstr "设备"
+msgstr "现在"
 
 msgid "учёт по приложениям не включён или данных ещё нет"
-msgstr "未启用应用统计或暂无数据"
+msgstr "现在"
+
+msgid "февр."
+msgstr "现在"
 
 msgid "хороший (−60…−67)"
-msgstr "良好（−60…−67）"
+msgstr "现在"
 
 msgid "хорошо"
-msgstr "良好"
+msgstr "现在"
 
 msgid "худший"
-msgstr "最差"
+msgstr "现在"
 
 msgid "хуже всего"
-msgstr "最差"
+msgstr "现在"
+
+msgid "хуже всего "
+msgstr "现在"
 
 msgid "ч"
-msgstr "小时"
+msgstr "现在"
 
 msgid "час"
-msgstr "小时"
+msgstr "现在"
 
 msgid "частный MAC"
-msgstr "随机 MAC"
+msgstr "现在"
+
+msgid "через ретранслятор · доступен"
+msgstr "现在"
+
+msgid "через ретранслятор · не подтверждён"
+msgstr "现在"
 
 msgid "число"
-msgstr "数字"
+msgstr "现在"
 
 msgid "число, определяется кнопкой"
-msgstr "数字，点击按钮获取"
+msgstr "现在"
 
 msgid "шесть часов"
-msgstr "六小时"
+msgstr "现在"
 
 msgid "шлюз"
-msgstr "网关"
+msgstr "现在"
+
+msgid "шлюз "
+msgstr "现在"
+
+msgid "шт"
+msgstr "现在"
 
 msgid "ядер"
-msgstr "核"
+msgstr "现在"
 
 msgid "ядра"
-msgstr "核"
+msgstr "现在"
 
 msgid "ядро"
-msgstr "内核"
+msgstr "现在"
+
+msgid "янв."
+msgstr "现在"
 
 msgid "— выберите устройство —"
-msgstr "— 请选择设备 —"
+msgstr "现在"
 
 msgid "— лимит будет превышен"
-msgstr "— 将超出限额"
+msgstr "现在"
 
 msgid "— не было в сети"
-msgstr "— 曾离线"
+msgstr "现在"
 
 msgid "— только в памяти —"
-msgstr "— 仅存于内存 —"
+msgstr "现在"
 
 msgid "…и держится дольше"
-msgstr "…且持续更久"
+msgstr "现在"
 
 msgid "↑ всего"
-msgstr "↑ 总计"
+msgstr "现在"
 
 msgid "↑ за день"
-msgstr "↑ 当日"
+msgstr "现在"
 
 msgid "↑ линк"
-msgstr "↑ 链路"
+msgstr "现在"
 
 msgid "↑ отдано"
-msgstr "↑ 已发送"
+msgstr "现在"
 
 msgid "↑ отправлено"
-msgstr "↑ 已发送"
+msgstr "现在"
 
 msgid "↑ сейчас"
-msgstr "↑ 当前"
+msgstr "现在"
 
 msgid "↓ всего"
-msgstr "↓ 总计"
+msgstr "现在"
 
 msgid "↓ за день"
-msgstr "↓ 当日"
+msgstr "现在"
 
 msgid "↓ линк"
-msgstr "↓ 链路"
+msgstr "现在"
 
 msgid "↓ принято"
-msgstr "↓ 已接收"
+msgstr "现在"
 
 msgid "↓ сейчас"
-msgstr "↓ 当前"
+msgstr "现在"
 
 msgid "↓ скачано"
-msgstr "↓ 已下载"
+msgstr "现在"
 
 msgid "−1 мин"
-msgstr "−1 分"
+msgstr "现在"
 
 msgid "−2 мин"
-msgstr "−2 分"
+msgstr "现在"
 
 msgid "−3 мин"
-msgstr "−3 分"
+msgstr "现在"
 
 msgid "−4 мин"
-msgstr "−4 分"
+msgstr "现在"
 
 msgid "−5 мин"
-msgstr "−5 分"
+msgstr "现在"
 
 msgid "✓ История здесь · отключить"
-msgstr "✓ 历史在此 · 关闭"
+msgstr "现在"
+
+msgid "✓ Сохранить и применить"
+msgstr "现在"
+
+msgid "﻿время;приоритет;служба;сообщение\n"
+msgstr "现在"
+

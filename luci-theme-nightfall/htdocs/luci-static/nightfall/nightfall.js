@@ -11,7 +11,7 @@
 
 	var KEY = 'nightfall-prefs-v1';
 	var root = document.documentElement;
-	var DEFAULTS = { fontFam: '', icStyle: 'line', ovThrCpu: '60,85', ovThrTemp: '70,85', ovThrMem: '70,88', ovOrder: 'net,wan,cpu,temp,mem,ct,up,cli,loss,sig,day,stor', ovHide: 'ct,up,cli,loss,sig,day,stor', ovTv: 2, ovLay: 'std', swipe: true, mode: 'auto', accent: '', motion: true, liteAuto: true, loginCells: [ 'net', 'up', 'fw' ], loginLogo: false, ovWide: false, ovCols: '0', bg: 'mica', bgScale: 100,
+	var DEFAULTS = { navOpenMode: 'click', fontFam: '', icStyle: 'line', ovThrCpu: '60,85', ovThrTemp: '70,85', ovThrMem: '70,88', ovOrder: 'net,wan,cpu,temp,mem,ct,up,cli,loss,sig,day,stor', ovHide: 'ct,up,cli,loss,sig,day,stor', ovTv: 2, ovLay: 'std', swipe: true, mode: 'auto', accent: '', motion: true, liteAuto: true, loginCells: [ 'net', 'up', 'fw' ], loginLogo: false, ovWide: false, ovCols: '0', bg: 'mica', bgScale: 100,
 		density: 'normal', font: 'md', radius: 'md', glass: 'on', loginClock: true, loginInfo: true, loginBg: 'mica', ovLive: true, ovBadges: true,
 		style: '', preset: 'win11', navMini: false, schedule: false, nightFrom: '20:00', dayFrom: '07:00', netBar: true, constLogin: true, constApp: false, constKind: 'net',
 		updCheck: true, ovSize: 'md', glassTone: 'auto', glassBlur: 28, glassAlpha: 100, hints: true, chart: 'area', chartSmooth: true, chartPal: 'accent', chartW: '2', chartGrid: true, chartThr: false, chartShine: true, ovRing: true, wxLat: '', wxLon: '', cusOn: false, cusBg: '', cusCard: '', cusText: '', cusRadius: 0, cusFont: '', cusShadow: '', loginPhoto: false, ovTop: true, ovApps: true, ovBlock: true, ovWifi: true, ovEvents: true, ovHealth: true, ovQuick: true };
@@ -1280,7 +1280,7 @@
 		img.src = url;
 	}
 
-	function applyAll() { applyMode(); applyMotion(); applyBg(); applyLook(); applyCustom(); applyFont(); applyPhoto(); syncConst(); try { document.dispatchEvent(new CustomEvent('nf-prefs')); } catch (e) { /* старый браузер */ } }
+	function applyAll() { root.setAttribute('data-nf-nav-open', prefs.navOpenMode === 'hover' ? 'hover' : 'click'); applyMode(); applyMotion(); applyBg(); applyLook(); applyCustom(); applyFont(); applyPhoto(); syncConst(); try { document.dispatchEvent(new CustomEvent('nf-prefs')); } catch (e) { /* старый браузер */ } }
 
 	var txTimer;
 	function themeFade() {
@@ -1295,7 +1295,7 @@
 		prefs[key] = value;
 		if (key === 'radius') prefs.cusRadius = 0;
 		if (key === 'ovOrder' || key === 'ovHide') prefs.ovLay = '';
-		if (key !== 'preset' && key !== 'schedule' && key !== 'nightFrom' && key !== 'dayFrom' && key !== 'mode' && key !== 'navMini' && key !== 'netBar' && key !== 'swipe' && key !== 'fontFam' && key !== 'icStyle' && key.indexOf('login') !== 0 && key.indexOf('const') !== 0 && key.indexOf('ov') !== 0) prefs.preset = '';
+		if (key !== 'preset' && key !== 'schedule' && key !== 'nightFrom' && key !== 'dayFrom' && key !== 'mode' && key !== 'navMini' && key !== 'navOpenMode' && key !== 'netBar' && key !== 'swipe' && key !== 'fontFam' && key !== 'icStyle' && key.indexOf('login') !== 0 && key.indexOf('const') !== 0 && key.indexOf('ov') !== 0) prefs.preset = '';
 		save();
 		applyAll();
 		refreshPanel();
@@ -1525,7 +1525,7 @@
 		var ovLay = h('div', { 'class': 'nf-pop-sec nf-desk' }, [ h('div', { 'class': 'nf-pop-l', text: tr('Раскладка карточек') }), sw('ovWide', tr('Один столбец (карточки на всю ширину)')) ]
 			.concat(seg2('ovCols', tr('Столбцов (без пустых мест)'), [ [ '0', tr('Авто') ], [ '1', '1' ], [ '2', '2' ], [ '3', '3' ] ], true))
 			.concat(seg2('ovSize', tr('Размер карточек'), [ [ 'sm', tr('Компактные') ], [ 'md', tr('Обычные') ], [ 'lg', tr('Крупные') ] ], true)));
-		var ui = h('div', { 'class': 'nf-pop-sec' }, [ h('div', { 'class': 'nf-pop-l', text: tr('Интерфейс') }) ].concat(desk(sw('navMini', tr('Свёрнутое меню (значки)'))), [ sw('constApp', tr('Анимация на фоне страниц')), sw('netBar', tr('Полоса состояния интернета')), sw('swipe', tr('Свайп между вкладками страницы')) ], desk(sw('hints', tr('Подсказки по терминам'))), [ refs.install,
+		var ui = h('div', { 'class': 'nf-pop-sec' }, [ h('div', { 'class': 'nf-pop-l', text: tr('Интерфейс') }) ].concat(desk(sw('navMini', tr('Свёрнутое меню (значки)'))), seg2('navOpenMode', tr('Раскрытие меню'), [ [ 'click', tr('По клику') ], [ 'hover', tr('По наведению') ] ], true), [ sw('constApp', tr('Анимация на фоне страниц')), sw('netBar', tr('Полоса состояния интернета')), sw('swipe', tr('Свайп между вкладками страницы')) ], desk(sw('hints', tr('Подсказки по терминам'))), [ refs.install,
 			h('div', { 'class': 'nf-pop-note', text: tr('Приложение: в Chrome и Edge установка работает по HTTPS, на iPhone — «Поделиться → На экран Домой».') })
 		]));
 
@@ -1608,11 +1608,23 @@
 					]),
 					refs.ioNote = h('div', { 'class': 'nf-pop-ionote', role: 'status' })
 				]),
+				h('div', { 'class': 'nf-pop-sec nf-backup-sec' }, [
+					h('div', { 'class': 'nf-pop-l', text: tr('Резервная копия настроек роутера') }),
+					h('div', { 'class': 'nf-pop-note', text: tr('Создаёт архив настроек Nightfall на роутере и сразу скачивает его на устройство. Для восстановления выберите ранее сохранённый архив. Секреты Telegram и сетевые настройки OpenWrt в архив не входят.') }),
+					h('div', { 'class': 'nf-pop-io' }, [
+						h('button', { type: 'button', text: tr('Создать и скачать'), onclick: createAndDownloadBackup }),
+						h('button', { type: 'button', text: tr('Выбрать архив'), onclick: function () { refs.backupFile.click(); } }),
+						refs.backupFile = h('input', { type: 'file', accept: '.tar.gz,application/gzip,application/x-gzip', hidden: true, onchange: function (ev) { uploadAndPreviewBackup(ev.target.files && ev.target.files[0]); ev.target.value = ''; } })
+					]),
+					h('div', { 'class': 'nf-pop-io' }, [ refs.backupApply = h('button', { type: 'button', text: tr('Восстановить настройки'), hidden: true, onclick: applyUploadedBackup }) ]),
+					refs.backupNote = h('div', { 'class': 'nf-pop-ionote', role: 'status', 'aria-live': 'polite' })
+				]),
 				h('div', { 'class': 'nf-pop-sec nf-pop-about' }, [
 					h('div', { 'class': 'nf-pop-l', text: tr('О теме') }),
 					refs.ver = h('div', { 'class': 'nf-ver' }),
 					h('label', { 'class': 'nf-pop-row' }, [ h('span', { text: tr('Проверять обновления раз в неделю') }), h('span', { 'class': 'cbi-checkbox' }, [ refs.upd = h('input', { type: 'checkbox', onchange: function (ev) { set('updCheck', ev.target.checked); } }) ]) ]),
 					h('div', { 'class': 'nf-pop-io' }, [
+						h('button', { type: 'button', text: tr('Что нового'), onclick: showWhatsNew }),
 						h('button', { type: 'button', text: tr('Проверить'), onclick: function () { checkUpdate(true); } }),
 						h('a', { 'class': 'nf-pop-btn', href: 'https://github.com/' + REPO + '/releases', target: '_blank', rel: 'noopener', text: tr('Страница релизов') })
 					]),
@@ -1734,6 +1746,137 @@
 		document.body.appendChild(ed);
 	}
 
+	/* ---------- резервная копия настроек Nightfall на роутере ---------- */
+	var backupRestorePath = '', backupBusy = false;
+	function backupNote(text, bad) {
+		if (!refs.backupNote) return;
+		refs.backupNote.textContent = text;
+		refs.backupNote.classList.toggle('bad', !!bad);
+	}
+	function backupExec(args) {
+		var env = sid();
+		if (!env || !window.fetch) return Promise.reject(new Error(tr('Сначала войдите в LuCI.')));
+		return window.fetch(env.ubuspath || '/ubus/', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'call', params: [ env.sessionid, 'file', 'exec', { command: '/usr/libexec/nightfall-backup', params: args } ] })
+		}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+			var res = j && j.result;
+			if (!res || res[0] !== 0) throw new Error(res && res[0] === 6 ? tr('Нет прав на резервное копирование. Выйдите и войдите в LuCI заново.') : (j && j.error && j.error.message) || tr('Ошибка вызова роутера.'));
+			var data = res[1] || {};
+			if (data.code !== undefined && +data.code !== 0) throw new Error(String(data.stderr || data.stdout || tr('Команда завершилась с ошибкой.')).trim());
+			return String(data.stdout || '').replace(/\s+$/, '');
+		});
+	}
+	function backupBusyState(on) {
+		backupBusy = !!on;
+		if (!pop) return;
+		Array.prototype.forEach.call(pop.querySelectorAll('.nf-backup-sec button'), function (b) { b.disabled = backupBusy; });
+	}
+	function decodeBackupChunk(b64) {
+		var raw = window.atob(b64), bytes = new Uint8Array(raw.length);
+		for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+		return bytes;
+	}
+	function saveBackupBlob(parts, name) {
+		var blob = new Blob(parts, { type: 'application/gzip' }), url = URL.createObjectURL(blob), a = h('a', { href: url, download: name });
+		a.addEventListener('click', function (ev) { ev.stopPropagation(); });
+		document.body.appendChild(a); a.click();
+		window.setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+	}
+	function createAndDownloadBackup() {
+		if (backupBusy) return;
+		backupBusyState(true); backupNote(tr('Создаю резервную копию…'));
+		backupExec([ 'create' ]).then(function (out) {
+			var m = out.match(/Резервная копия создана:\s*(\/[^\s]+\.tar\.gz)/);
+			if (!m) throw new Error(out || tr('Роутер не сообщил путь к архиву.'));
+			var name = m[1].split('/').pop(), parts = [], offset = 0, chunkSize = 24576;
+			return backupExec([ 'download-info', name ]).then(function (info) {
+				var sm = info.match(/(?:^|\s)size=(\d+)(?:\s|$)/), hm = info.match(/(?:^|\s)sha256=([a-f0-9]{64})(?:\s|$)/i);
+				if (!sm || !hm) throw new Error(tr('Роутер не сообщил размер и контрольную сумму архива.'));
+				var expectedSize = Number(sm[1]), expectedHash = hm[1].toLowerCase();
+				if (!isFinite(expectedSize) || expectedSize < 1 || expectedSize > 5 * 1024 * 1024) throw new Error(tr('Недопустимый размер архива: ') + expectedSize + tr(' байт.'));
+				backupNote(tr('Архив создан (') + expectedSize + tr(' байт). Скачиваю на устройство…'));
+				function next() {
+					if (offset >= expectedSize) return Promise.resolve();
+					return backupExec([ 'download', name, String(offset), String(chunkSize) ]).then(function (b64) {
+						if (!b64) throw new Error(tr('Роутер вернул пустой блок на смещении ') + offset + tr(' из ') + expectedSize + tr(' байт.'));
+						var bytes = decodeBackupChunk(b64), expectedChunk = Math.min(chunkSize, expectedSize - offset);
+						if (bytes.length !== expectedChunk) throw new Error(tr('Получен неполный блок: ') + bytes.length + tr(' из ') + expectedChunk + tr(' байт.'));
+						parts.push(bytes); offset += bytes.length;
+						backupNote(tr('Скачано ') + Math.round(offset / expectedSize * 100) + '%…');
+						return next();
+					});
+				}
+				return next().then(function () {
+					var blob = new Blob(parts, { type: 'application/gzip' });
+					if (blob.size !== expectedSize) throw new Error(tr('Размер скачанного файла не совпадает: ') + blob.size + tr(' из ') + expectedSize + tr(' байт.'));
+					if (!parts.length || parts[0].length < 2 || parts[0][0] !== 31 || parts[0][1] !== 139) throw new Error(tr('Полученный файл не имеет заголовка gzip.'));
+					/* SHA-256 сверяем там, где браузер разрешает Web Crypto (обычно HTTPS/localhost). */
+					var verifyHash = Promise.resolve(false);
+					if (window.crypto && window.crypto.subtle && blob.arrayBuffer) {
+						verifyHash = blob.arrayBuffer().then(function (buffer) {
+							return window.crypto.subtle.digest('SHA-256', buffer);
+						}).then(function (digest) {
+							var actualHash = Array.prototype.map.call(new Uint8Array(digest), function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+							if (actualHash !== expectedHash) throw new Error(tr('SHA-256 скачанного файла не совпадает с роутером.'));
+							return true;
+						});
+					}
+					return verifyHash.then(function (hashChecked) {
+						/* В браузерах с DecompressionStream дополнительно проверяем gzip CRC и длину потока. */
+						if (window.DecompressionStream && blob.stream && window.Response) {
+							return new window.Response(blob.stream().pipeThrough(new window.DecompressionStream('gzip'))).arrayBuffer().then(function () {
+								saveBackupBlob(parts, name);
+								backupNote(tr('Резервная копия скачана и проверена: ') + name + ' (' + expectedSize + tr(' байт). ') + (hashChecked ? tr('SHA-256 подтверждён.') : tr('SHA-256 роутера: ') + expectedHash));
+							}).catch(function () { throw new Error(tr('Проверка gzip не пройдена: архив повреждён или скачан не полностью.')); });
+						}
+						saveBackupBlob(parts, name);
+						backupNote(tr('Резервная копия скачана: ') + name + ' (' + expectedSize + tr(' байт). ') + (hashChecked ? tr('SHA-256 подтверждён.') : tr('SHA-256 роутера: ') + expectedHash));
+					});
+				});
+			});
+		}).catch(function (e) { backupNote(tr('Не удалось создать или скачать архив: ') + e.message, true); }).then(function () { backupBusyState(false); }, function (e) { backupNote(tr('Ошибка: ') + e.message, true); backupBusyState(false); });
+	}
+	function readFileChunk(file, start, end) {
+		return new Promise(function (resolve, reject) {
+			var rd = new FileReader();
+			rd.onload = function () { var s = String(rd.result || ''), i = s.indexOf(','); resolve(i >= 0 ? s.slice(i + 1) : ''); };
+			rd.onerror = function () { reject(new Error(tr('Не удалось прочитать выбранный файл.'))); };
+			rd.readAsDataURL(file.slice(start, end));
+		});
+	}
+	function uploadAndPreviewBackup(file) {
+		if (!file || backupBusy) return;
+		if (!/\.tar\.gz$/i.test(file.name) || file.size < 1 || file.size > 5 * 1024 * 1024) { backupNote(tr('Выберите архив .tar.gz размером до 5 МБ.'), true); return; }
+		var id = (Date.now().toString(16) + Math.floor(Math.random() * 0xffffffff).toString(16)).slice(-8).toLowerCase();
+		backupRestorePath = ''; refs.backupApply.hidden = true;
+		backupBusyState(true); backupNote(tr('Подготавливаю загрузку архива…'));
+		var chunkSize = 24576, offset = 0;
+		backupExec([ 'upload-start', id ]).then(function sendNext() {
+			if (offset >= file.size) return backupExec([ 'upload-finish', id ]);
+			var start = offset, end = Math.min(file.size, start + chunkSize);
+			return readFileChunk(file, start, end).then(function (b64) {
+				return backupExec([ 'upload-chunk', id, b64 ]).then(function () { offset = end; backupNote(tr('Загружено ') + Math.round(offset / file.size * 100) + '%…'); return sendNext(); });
+			});
+		}).then(function (out) {
+			var m = out.match(/Архив загружен:\s*(\/[^\s]+\.tar\.gz)/);
+			if (!m) throw new Error(out || tr('Не удалось проверить загруженный архив.'));
+			backupRestorePath = m[1]; refs.backupApply.hidden = false;
+			backupNote(out + tr('\nАрхив проверен. Нажмите «Восстановить настройки», когда будете готовы.'));
+		}).catch(function (e) {
+			backupExec([ 'upload-abort', id ]).catch(function () {});
+			backupNote(tr('Загрузка или проверка не удалась: ') + e.message, true);
+		}).then(function () { backupBusyState(false); });
+	}
+	function applyUploadedBackup() {
+		if (!backupRestorePath || backupBusy) return;
+		if (!window.confirm(tr('Восстановить настройки Nightfall из выбранного архива? Текущие настройки Nightfall будут заменены. Сетевые настройки OpenWrt не меняются; текущий TG_TOKEN сохраняется.'))) return;
+		backupBusyState(true); backupNote(tr('Восстанавливаю настройки…'));
+		backupExec([ 'restore', backupRestorePath, 'apply' ]).then(function (out) {
+			backupNote(out + tr('\nПерезагрузите страницу LuCI, чтобы применить настройки персонализации.'));
+			backupRestorePath = ''; refs.backupApply.hidden = true;
+		}).catch(function (e) { backupNote(tr('Восстановление не выполнено: ') + e.message, true); }).then(function () { backupBusyState(false); });
+	}
+
 	/* ---------- экспорт и импорт настроек вида одним файлом ---------- */
 	function ioNote(text, bad) {
 		if (!refs.ioNote) return;
@@ -1789,10 +1932,26 @@
 	 * Версия лежит в version.json рядом с темой (её пишет сборка релиза). Раз в неделю браузер (не роутер) спрашивает у GitHub,
 	 * какой релиз последний, и сравнивает номера. Ставить ничего не будет: только подсказка. Отключается в панели. */
 	var REPO = 'Nikolai752/nightfall-openwrt', UKEY = 'nightfall-upd-v', verInfo = null;
-	function vnum(s) { return String(s || '').replace(/^v/i, '').split('.').map(function (n) { return parseInt(n, 10) || 0; }); }
-	function isNewer(a, b) {   /* b новее a? */
-		var x = vnum(a), y = vnum(b);
-		for (var i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) > (x[i] || 0); }
+	function versionParts(s) {
+		var m = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/i.exec(String(s || '').trim());
+		if (!m) return null;
+		return { core: [ +m[1] || 0, +m[2] || 0, +m[3] || 0 ], pre: m[4] ? m[4].split('.') : null };
+	}
+	function isNewer(a, b) {   /* b новее a? Стабильный релиз новее prerelease той же версии. */
+		var x = versionParts(a), y = versionParts(b);
+		if (!x || !y) return false;
+		for (var i = 0; i < 3; i++) if (x.core[i] !== y.core[i]) return y.core[i] > x.core[i];
+		if (!x.pre && y.pre) return false;
+		if (x.pre && !y.pre) return true;
+		if (!x.pre && !y.pre) return false;
+		for (var j = 0; j < Math.max(x.pre.length, y.pre.length); j++) {
+			if (j >= x.pre.length) return true;
+			if (j >= y.pre.length) return false;
+			var xi = x.pre[j], yi = y.pre[j], xn = /^\d+$/.test(xi), yn = /^\d+$/.test(yi);
+			if (xn && yn) { if (+xi !== +yi) return +yi > +xi; }
+			else if (xn !== yn) return xn;
+			else if (xi !== yi) return yi > xi;
+		}
 		return false;
 	}
 	function updCache() { try { return JSON.parse(window.localStorage.getItem(UKEY) || 'null'); } catch (e) { return null; } }
@@ -1839,7 +1998,7 @@
 	 * Окно «Доступна новая версия» -> роутер сам скачивает релиз и ставит его (/usr/libexec/nightfall-update,
 	 * проверка sha256, откат при ошибке) -> окно «Установлено» и выход из сессии (права обновляются при входе) ->
 	 * после входа окно «Что нового» из CHANGELOG.md. Для скачивания на роутере нужен curl (apk add curl). */
-	var SKIPKEY = 'nightfall-upd-skip', SEENKEY = 'nightfall-seen-ver', updModal = null, updBusy = false;
+	var SKIPKEY = 'nightfall-upd-skip', SEENKEY = 'nightfall-seen-ver', ACKKEY = 'nightfall-whatsnew-ack-v1', updModal = null, updBusy = false;
 	function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
 	function lsSet(k, v) { try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
 	function fullTag(t) { return /^v/i.test(t) ? t : 'v' + t; }
@@ -1888,7 +2047,7 @@
 	/* тип пункта по первым словам: новое / исправлено / важно / улучшено */
 	function lineKind(t) {
 		var m = /^\[(Новое|Улучшено|Исправлено|Важно)\]\s*/i.exec(t), x;
-		if (m) return { [tr('новое')]: [ 'new', tr('Новое') ], [tr('улучшено')]: [ 'imp', tr('Улучшено') ], [tr('исправлено')]: [ 'fix', tr('Исправлено') ], [tr('важно')]: [ 'warn', tr('Важно') ] }[m[1].toLowerCase()];
+		if (m) return { 'новое': [ 'new', tr('Новое') ], 'улучшено': [ 'imp', tr('Улучшено') ], 'исправлено': [ 'fix', tr('Исправлено') ], 'важно': [ 'warn', tr('Важно') ] }[m[1].toLowerCase()];
 		x = t.replace(/^\*\*/, '');
 		if (/^(Нужно|Важно|После обновления|Обновите)/i.test(x)) return [ 'warn', tr('Важно') ];
 		if (/^(Исправ|Починил|Устранен)|больше не |не (дёргаются|обрывается|растягиваются|показывается)|пропал[аио]? |убран[аоы]? |без обрыва/i.test(x)) return [ 'fix', tr('Исправлено') ];
@@ -1930,18 +2089,55 @@
 	function loadChangelog(url) {
 		return window.fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('nolog'); return r.text(); }).then(parseChangelog);
 	}
-	/* после входа: если версия изменилась, показываем, что нового */
+	function showWhatsNew() {
+		if (!verInfo || !window.fetch) return;
+		loadChangelog(BASE + 'CHANGELOG.md?' + Date.now()).then(function (all) {
+			var list = all.filter(function (s) { return !isNewer(verInfo.version, s.v); }).slice(0, 4);
+			if (!list.length) {
+				openCard(tr('Что нового'), tr('История изменений'), null, verInfo.version, [
+					h('p', { 'class': 'nf-upd-note', text: tr('Для установленной версии пока нет опубликованного раздела в CHANGELOG.md.') })
+				], [ h('button', { type: 'button', 'class': 'nf-upd-go', text: tr('Закрыть'), onclick: closeUpd }) ]);
+				return;
+			}
+			openCard(tr('Что нового'), tr('Панель обновлена'), list[list.length - 1].v, verInfo.version, [ renderChanges(list) ], [
+				h('button', { type: 'button', 'class': 'nf-upd-go', text: tr('Понятно'), onclick: function () {
+					lsSet(ACKKEY, verInfo.version); lsSet(SEENKEY, verInfo.version); closeUpd();
+				} })
+			]);
+		}).catch(function () {
+			openCard(tr('Что нового'), tr('Не удалось загрузить журнал'), null, verInfo.version, [
+				h('p', { 'class': 'nf-upd-note', text: tr('CHANGELOG.md временно недоступен. Попробуйте ещё раз позже.') })
+			], [ h('button', { type: 'button', 'class': 'nf-upd-go', text: tr('Закрыть'), onclick: closeUpd }) ]);
+		});
+	}
+	/* После обновления показываем CHANGELOG. Версия считается просмотренной
+	 * только после нажатия «Понятно», а не до сетевой загрузки файла.
+	 * Это позволяет повторить попытку, если CHANGELOG временно недоступен.
+	 */
 	function checkWhatsNew() {
 		if (!verInfo || document.body.classList.contains('nf-blank') || !window.fetch) return;
-		var seen = lsGet(SEENKEY), cur = verInfo.version;
-		if (seen === cur) return;
-		lsSet(SEENKEY, cur);
-		if (!seen || !isNewer(seen, cur)) return;       /* первый запуск или откат на старую: молча */
+		var seen = lsGet(SEENKEY), ack = lsGet(ACKKEY), cur = verInfo.version;
+		var legacy = !ack && !!seen;
+		/* Первый запуск новой установки — без окна. Для существующих установок
+		 * мигрируем старый маркер: прежний код мог отметить версию просмотренной
+		 * ещё до загрузки CHANGELOG и навсегда потерять уведомление.
+		 */
+		if (!ack && !seen) { lsSet(SEENKEY, cur); lsSet(ACKKEY, cur); return; }
+		if (ack && (ack === cur || !isNewer(ack, cur))) return;
 		loadChangelog(BASE + 'CHANGELOG.md?' + Date.now()).then(function (all) {
-			var list = all.filter(function (s) { return isNewer(seen, s.v) && !isNewer(cur, s.v); }).slice(0, 4);
-			if (!list.length) return;
-			openCard(tr('Что нового'), tr('Панель обновлена'), seen, cur, [ renderChanges(list) ], [ h('button', { type: 'button', 'class': 'nf-upd-go', text: tr('Понятно'), onclick: closeUpd }) ]);
-		}).catch(function () { /* нет файла — без окна */ });
+			var list = legacy
+				? all.filter(function (s) { return !isNewer(cur, s.v); }).slice(0, 4)
+				: all.filter(function (s) { return isNewer(ack, s.v) && !isNewer(cur, s.v); }).slice(0, 4);
+			if (!list.length) {
+				/* Не подтверждаем просмотр: возможно, CHANGELOG ещё не опубликован вместе с релизом. */
+				return;
+			}
+			openCard(tr('Что нового'), tr('Панель обновлена'), legacy ? list[list.length - 1].v : ack, cur, [ renderChanges(list) ], [
+				h('button', { type: 'button', 'class': 'nf-upd-go', text: tr('Понятно'), onclick: function () {
+					lsSet(ACKKEY, cur); lsSet(SEENKEY, cur); closeUpd();
+				} })
+			]);
+		}).catch(function () { /* не отмечаем просмотренным: повторим после следующего входа */ });
 	}
 	function restartSession() {
 		var env = window.L && window.L.env;
@@ -2060,6 +2256,7 @@
 		[ [ 'density', 'normal' ], [ 'font', 'md' ], [ 'fontFam', '' ], [ 'icStyle', 'line' ], [ 'radius', 'md' ], [ 'glass', 'on' ], [ 'chart', 'area' ], [ 'chartPal', 'accent' ], [ 'chartW', '2' ], [ 'loginBg', 'mica' ], [ 'constKind', 'net' ], [ 'glassTone', 'auto' ], [ 'ovSize', 'md' ] ].forEach(function (k) {
 			Object.keys(refs[k[0]]).forEach(function (v) { refs[k[0]][v].setAttribute('aria-pressed', String((prefs[k[0]] || k[1]) === v)); });
 		});
+		Object.keys(refs.navOpenMode).forEach(function (k) { refs.navOpenMode[k].setAttribute('aria-pressed', String((prefs.navOpenMode || 'click') === k)); });
 		Object.keys(refs.preset).forEach(function (k) { refs.preset[k].setAttribute('aria-pressed', String(prefs.preset === k)); });
 		refs.schedule.checked = !!prefs.schedule;
 		if (refs.upd) refs.upd.checked = prefs.updCheck !== false;

@@ -18,6 +18,15 @@ const APPSBIN = '/usr/libexec/nightfall-apps';
 const ORDER_KEY = 'nightfall-overview-order-v1';
 const SIZE_KEY = 'nightfall-overview-size-v1';
 const HEIGHT_KEY = 'nightfall-overview-h-v1';
+const PORT_LABEL_KEY = 'nightfall-port-labels-v1';
+function portLabelsLoad() {
+	try { return JSON.parse(localStorage.getItem(PORT_LABEL_KEY) || '{}') || {}; }
+	catch (e) { return {}; }
+}
+function portLabelsSave(v) {
+	try { localStorage.setItem(PORT_LABEL_KEY, JSON.stringify(v)); return true; }
+	catch (e) { return false; }
+}
 const WIN = 600;            /* seconds shown in mini graphs */
 const EVERY = 3000;         /* ms between samples */
 const ALERTS_EVERY = 5;     /* ping / alerts every N samples */
@@ -30,6 +39,7 @@ const callIwInfo = rpc.declare({ object: 'iwinfo', method: 'info', params: [ 'de
 const callAssoc = rpc.declare({ object: 'iwinfo', method: 'assoclist', params: [ 'device' ], expect: { results: [] } });
 const callUci = rpc.declare({ object: 'uci', method: 'get', params: [ 'config' ], expect: { values: {} } });
 const callReboot = rpc.declare({ object: 'system', method: 'reboot' });
+const callBoard = rpc.declare({ object: 'system', method: 'board' });
 
 function tr(s) { var t = window._; return t ? t(s) : s; }
 
@@ -377,7 +387,22 @@ function liveStrip() {
 	R.netBadge = E('span', {}, badge('off', '—'));
 	R.tempBadge = E('span');
 	R.vdT = E('b', {}, tr('Загружаю…')); R.vdS = E('small');
-	R.verdict = E('div', { class: 'nf-verdict', 'data-k': 'ok' }, [ E('i', { class: 'nf-vd' }), E('div', { class: 'nf-vd-t' }, [ R.vdT, R.vdS ]) ]);
+	R.verdict = E('div', { class: 'nf-verdict', 'data-k': 'ok' }, [
+		E('i', { class: 'nf-vd' }),
+		E('div', { class: 'nf-vd-t' }, [ R.vdT, R.vdS ]),
+		R.vdDismiss = E('button', { type: 'button', class: 'nf-vd-dismiss', title: tr('Скрыть это замечание до изменения состояния'), 'aria-label': tr('Скрыть замечание') }, '×')
+	]);
+	const verdictDismissKey = 'nightfall-overview-verdict-dismissed';
+	let dismissedVerdictSignature = '';
+	R.vdDismiss.textContent = tr('Понятно');
+	R.vdDismiss.setAttribute('aria-label', tr('Понятно'));
+	R.vdDismiss.addEventListener('click', ev => {
+		ev.preventDefault();
+		ev.stopPropagation();
+		dismissedVerdictSignature = R.verdict.dataset.signature || '';
+		try { localStorage.setItem(verdictDismissKey, dismissedVerdictSignature); } catch (e) {}
+		R.verdict.hidden = true;
+	});
 	const strip = E('div', { class: 'nf-live' }, [
 		R.verdict,
 		E('div', { class: 'nf-editnote' }, tr('Режим раскладки: потяните ⋮⋮ за заголовок карточки, чтобы переместить её; значки рядом закрепляют карточку и меняют её размер; уголок растягивает. Закончив, нажмите «Вид → Готово».')),
@@ -633,7 +658,8 @@ function liveStrip() {
 		const t = lastOf(S.temp);
 		if (t != null) {
 			setNum(R.tempV, nf1.format(t) + ' °C');
-			R.tempBadge.replaceChildren(t >= 85 ? badge('bad', tr('Жарко')) : t >= 70 ? badge('warn', tr('Тепло')) : badge('ok', tr('Норма')));
+			const [ tempMid, tempBad ] = thr('temp', 70, 85);
+			R.tempBadge.replaceChildren(t >= tempBad ? badge('bad', tr('Жарко')) : t >= tempMid ? badge('warn', tr('Тепло')) : badge('ok', tr('Норма')));
 			R.tempS.textContent = tr('процессор');
 		}
 		else { R.tempV.textContent = '–'; R.tempS.textContent = tr('нет датчика'); R.tempBadge.replaceChildren(); }
@@ -651,12 +677,28 @@ function liveStrip() {
 		{
 			const bad = [], warn = [], memP = 100 * used / m.total, loss = S.loss != null ? S.loss : null;
 			if (S.online === false) bad.push(tr('нет связи с интернетом'));
-			if (t != null && t >= 85) bad.push(tr('перегрев ') + nf0.format(t) + ' °C'); else if (t != null && t >= 70) warn.push(tr('температура ') + nf0.format(t) + ' °C');
-			if (memP >= 90) bad.push(tr('память заполнена на ') + nf0.format(memP) + '%'); else if (memP >= 80) warn.push(tr('память ') + nf0.format(memP) + '%');
-			if (cpu != null && cpu >= 90) warn.push(tr('процессор ') + nf0.format(cpu) + '%');
+			const [ tempMid, tempBad ] = thr('temp', 70, 85), [ memMid, memBad ] = thr('mem', 70, 88), [ cpuMid, cpuBad ] = thr('cpu', 60, 85);
+			if (t != null && t >= tempBad) bad.push(tr('перегрев ') + nf0.format(t) + ' °C'); else if (t != null && t >= tempMid) warn.push(tr('температура ') + nf0.format(t) + ' °C');
+			if (memP >= memBad) bad.push(tr('память заполнена на ') + nf0.format(memP) + '%'); else if (memP >= memMid) warn.push(tr('память ') + nf0.format(memP) + '%');
+			if (cpu != null && cpu >= cpuBad) bad.push(tr('высокая нагрузка процессора ') + nf0.format(cpu) + '%'); else if (cpu != null && cpu >= cpuMid) warn.push(tr('процессор ') + nf0.format(cpu) + '%');
 			if (loss != null && loss >= 5) warn.push(tr('потери пакетов ') + nf1.format(loss) + '%');
 			const k = bad.length ? 'bad' : warn.length ? 'warn' : 'ok', all = bad.concat(warn);
+			const signature = k + '|' + all.join('|');
 			R.verdict.setAttribute('data-k', k);
+			R.verdict.dataset.signature = signature;
+			let dismissed = '';
+			try { dismissed = localStorage.getItem(verdictDismissKey) || ''; } catch (e) {}
+			if (dismissedVerdictSignature === signature) dismissed = signature;
+			if (dismissed && dismissed !== signature) {
+				try { localStorage.removeItem(verdictDismissKey); } catch (e) {}
+				dismissed = '';
+			}
+			if (dismissed !== signature) dismissedVerdictSignature = '';
+			R.verdict.hidden = k !== 'ok' && dismissed === signature;
+			R.vdDismiss.hidden = k === 'ok';
+			if (k === 'ok') {
+				try { localStorage.removeItem(verdictDismissKey); } catch (e) {}
+			}
 			R.vdT.textContent = k === 'ok' ? tr('Всё в порядке') : k === 'bad' ? tr('Требует внимания') : tr('Есть замечания');
 			R.vdS.textContent = k === 'ok' ? [ S.online === true ? tr('интернет работает') : '', t != null ? tr('температура ') + nf0.format(t) + ' °C' : '', tr('память ') + nf0.format(memP) + '%' ].filter(Boolean).join(' · ') : all.join(' · ');
 		}
@@ -1127,6 +1169,12 @@ function stabilizeTables(view) {
 	view.querySelectorAll('.table').forEach(tb => {
 		if (!tb.querySelector('.td[data-title], td')) return;
 		const st = tb.id ? (STAB_MEM[tb.id] = STAB_MEM[tb.id] || {}) : (tb.__nfSt = tb.__nfSt || {});
+		/* У Wi-Fi association list ширину колонок задаёт CSS: фиксирование
+		 * измеренных min-width при каждом опросе раздвигает таблицу и ломает
+		 * пропорции после изменения имени/скорости клиента. Высоту строк
+		 * продолжаем стабилизировать, но ширины ячеек этой таблицы не запоминаем.
+		 */
+		const lockColumns = !tb.matches('#wifi_assoclist_table, .assoclist');
 		if (st.gen !== STAB_GEN) { st.gen = STAB_GEN; st.col = []; st.row = []; st.h = 0; }
 		if (tb.__nfGen !== STAB_GEN) { tb.__nfGen = STAB_GEN; tb.querySelectorAll('.tr, tr').forEach(r => { r.style.minHeight = ''; r.querySelectorAll('.td, .th, td, th').forEach(c => { c.style.minWidth = ''; }); }); tb.style.minHeight = ''; }
 		const rows = Array.from(tb.querySelectorAll(':scope > .tr, :scope > tbody > tr, :scope > thead > tr'));
@@ -1146,6 +1194,10 @@ function stabilizeTables(view) {
 		rows.forEach((r, ri) => {
 			const cells = Array.from(r.querySelectorAll(':scope > .td, :scope > .th, :scope > td, :scope > th'));
 			cells.forEach((c, ci) => {
+				if (!lockColumns) {
+					if (c.style.minWidth) c.style.minWidth = '';
+					return;
+				}
 				const w = Math.ceil(c.getBoundingClientRect().width);
 				if (!keepW) return;
 				if (w > (st.col[ci] || 0)) st.col[ci] = w;
@@ -1354,6 +1406,48 @@ function enhanceBadges(view) {
 	view.querySelectorAll('.ifacebox').forEach(box => {
 		const img = box.querySelector('.ifacebox-body > img[src*="port_"], .ifacebox-body > img[src*="/pse_"]');
 		if (!img) return;
+		const head = box.querySelector('.ifacebox-head');
+		if (head) {
+			let titleEl = head.querySelector('strong, h3, h4, .nf-port-title');
+			if (!titleEl) {
+				/* LuCI 25.12 renders the port name as a bare text node, not as strong/h3.
+				   Wrap that node so the edit control has a stable target and survives observer passes. */
+				const textNode = Array.from(head.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+				if (textNode) {
+					titleEl = document.createElement('span');
+					titleEl.className = 'nf-port-title';
+					titleEl.textContent = textNode.textContent.trim();
+					head.replaceChild(titleEl, textNode);
+				}
+				else titleEl = head.firstElementChild;
+			}
+			if (titleEl) {
+				if (!box.hasAttribute('data-nf-port-key')) box.setAttribute('data-nf-port-key', titleEl.textContent.trim());
+				const key = box.getAttribute('data-nf-port-key');
+				if (key) {
+					const custom = portLabelsLoad()[key] || '';
+					if (titleEl.textContent !== (custom || key)) titleEl.textContent = custom || key;
+					let edit = head.querySelector(':scope > .nf-port-edit');
+					if (!edit) {
+						edit = document.createElement('button');
+						edit.type = 'button'; edit.className = 'nf-port-edit'; edit.textContent = '✎'; edit.style.cssText = 'margin-left:6px;border:0;background:transparent;color:inherit;cursor:pointer;opacity:.7;padding:2px 5px;border-radius:6px;font:inherit';
+						edit.title = tr('Изменить подпись карточки (только в этом браузере)');
+						edit.setAttribute('aria-label', tr('Изменить подпись порта') + ' ' + key);
+						edit.addEventListener('click', ev => {
+							ev.preventDefault(); ev.stopPropagation();
+							const current = portLabelsLoad()[key] || '';
+							const value = window.prompt(tr('Подпись для карточки') + ' ' + key + tr('. Пустое поле вернёт исходное название:'), current);
+							if (value === null) return;
+							const next = portLabelsLoad(), label = value.trim().slice(0, 40);
+							if (label) next[key] = label; else delete next[key];
+							if (!portLabelsSave(next)) { window.alert(tr('Не удалось сохранить подпись в браузере.')); return; }
+							titleEl.textContent = label || key;
+						});
+						head.appendChild(edit);
+					}
+				}
+			}
+		}
 		const up = /_up\.svg/.test(img.getAttribute('src'));
 		const state = up ? 'up' : 'down';
 		if (box.getAttribute('data-nf-port') !== state) box.setAttribute('data-nf-port', state);
@@ -1647,14 +1741,14 @@ const APP_SHAPES = {
 	globe: [ [ 'circle', { cx: 12, cy: 12, r: 9 } ], [ 'path', { d: 'M3 12h18M12 3c2.6 2.4 4 5.4 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.4-4-9s1.4-6.6 4-9z' } ] ]
 };
 const APP_GLYPH = { 'YouTube': 'play', 'Netflix': 'play', 'Twitch': 'play', 'Telegram': 'chat', 'WhatsApp': 'chat', 'Discord': 'chat', 'ВКонтакте': 'people', 'Facebook': 'people', 'X (Twitter)': 'chat',
-	'Instagram': 'camera', 'TikTok': 'music', 'Spotify': 'music', 'Zoom': 'video', 'Steam': 'game', 'Яндекс': 'search', 'Google': 'search', 'Cloudflare': 'cloud', 'Amazon': 'cloud', 'Apple': 'apps', 'Microsoft': 'apps' };
+	'Instagram': 'camera', 'TikTok': 'music', 'Spotify': 'music', 'Zoom': 'video', 'Steam': 'game', 'Яндекс': 'search', 'Google': 'search', 'Cloudflare': 'cloud', 'Amazon': 'cloud', 'Apple': 'apps', 'Microsoft': 'apps', 'RuTube': 'play', 'VK Видео': 'play', 'Одноклассники': 'people', 'MAX': 'chat', 'Дзен': 'play', 'RuStore': 'apps', 'Wildberries': 'apps', 'Wibes': 'play', 'Ozon': 'apps', 'Avito': 'search', 'Госуслуги': 'apps', 'Т-Банк': 'apps', 'Kaspersky': 'apps', 'Lesta': 'game', 'GitHub': 'apps', 'Dropbox': 'cloud', 'OneDrive': 'cloud', 'PlayStation': 'game', 'Xbox': 'game', 'Epic Games': 'game' };
 function appGlyph(name) {
 	const el = SVG('svg', { viewBox: '0 0 24 24', width: 18, height: 18, class: 'nf-ic', 'aria-hidden': 'true' }, (APP_SHAPES[APP_GLYPH[name] || 'globe']).map(sh => SVG(sh[0], sh[1])));
 	return el;
 }
 const APP_COLORS = { 'YouTube': '#ff3b30', 'Telegram': '#2aabee', 'WhatsApp': '#25d366', 'Instagram': '#e1306c', 'Facebook': '#1877f2', 'TikTok': '#25c8c8',
 	'Netflix': '#e50914', 'Twitch': '#9146ff', 'Spotify': '#1db954', 'Discord': '#5865f2', 'Zoom': '#2d8cff', 'Steam': '#66c0f4', 'ВКонтакте': '#0077ff',
-	'Яндекс': '#fc3f1d', 'Google': '#4285f4', 'Apple': '#a2aaad', 'Microsoft': '#00a4ef', 'Amazon': '#ff9900', 'X (Twitter)': '#8899a6', 'Cloudflare': '#f38020' };
+	'Яндекс': '#fc3f1d', 'Google': '#4285f4', 'Apple': '#a2aaad', 'Microsoft': '#00a4ef', 'Amazon': '#ff9900', 'X (Twitter)': '#8899a6', 'Cloudflare': '#f38020', 'VPN': '#8b5cf6', 'RuTube': '#e53935', 'VK Видео': '#0077ff', 'Одноклассники': '#ee8208', 'MAX': '#1685f8', 'Дзен': '#6b5ce7', 'RuStore': '#00a5e8', 'Wildberries': '#cb11ab', 'Wibes': '#8b5cf6', 'Ozon': '#005bff', 'Avito': '#00aaff', 'Госуслуги': '#0b65c2', 'Т-Банк': '#ffdd2d', 'Kaspersky': '#009c5a', 'Lesta': '#e65a28', 'GitHub': '#6e5494', 'Dropbox': '#0061ff', 'OneDrive': '#0078d4', 'PlayStation': '#003791', 'Xbox': '#107c10', 'Epic Games': '#2f2d2e' };
 const PERIODS = [ [ 'day', 'Сегодня', 1 ], [ 'week', '7 дней', 7 ], [ 'month', '30 дней', 30 ] ];
 
 function ymd(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
@@ -1662,32 +1756,36 @@ function ymd(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.
 /* суммы по приложениям за период: today — строки «ip, приложение, вниз, вверх», hist — то же с датой первой колонкой.
    «Прочее · домен» сворачивается в «Прочее», а домены уходят в подробности (other). */
 function sumApps(data, days, ip) {
-	const tot = {}, other = {};
-	const add = (a, d, u) => {
+	const tot = {}, other = {}, routes = { VPN: 0, Direct: 0, Unknown: 0 };
+	const add = (a, route, d, u) => {
+		route = [ 'VPN', 'Direct', 'Unknown' ].includes(route) ? route : 'Unknown';
 		const m = /^Прочее(?: · (.+))?$/.exec(a);
 		if (m) {
-			const t = other[m[1] || ''] || (other[m[1] || ''] = [ 0, 0 ]);
+			const k = (m[1] || '') + '\u001f' + route;
+			const t = other[k] || (other[k] = [ 0, 0 ]);
 			t[0] += d; t[1] += u;
 			a = 'Прочее';
 		}
-		const t = tot[a] || (tot[a] = [ 0, 0 ]);
+		const k = a + '\u001f' + route;
+		const t = tot[k] || (tot[k] = [ 0, 0, a, route ]);
 		t[0] += d; t[1] += u;
+		routes[route] += d + u;
 	};
-	for (const [ i, a, d, u ] of data.day || []) if (!ip || i === ip) add(a, d, u);
+	for (const r of data.day || []) if (!ip || r[0] === ip) add(r[1], r.length >= 5 ? r[2] : 'Unknown', r.length >= 5 ? r[3] : r[2], r.length >= 5 ? r[4] : r[3]);
 	if (days > 1) {
 		const t = String(data.today || '');
 		const base = /^\d{8}$/.test(t) ? new Date(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8)) : new Date();
 		base.setDate(base.getDate() - (days - 1));
 		const from = ymd(base);
-		for (const [ dt, i, a, d, u ] of data.hist || []) if (+dt >= from && (!ip || i === ip)) add(a, d, u);
+		for (const r of data.hist || []) if (+r[0] >= from && (!ip || r[1] === ip)) add(r[2], r.length >= 6 ? r[3] : 'Unknown', r.length >= 6 ? r[4] : r[3], r.length >= 6 ? r[5] : r[4]);
 	}
-	return { tot, other };
+	return { tot, other, routes };
 }
 
 function appsCard() {
 	const body = E('div', { class: 'nf-apps-b' }, E('div', { class: 'nf-empty' }, tr('Собираю данные…')));
 	const el = xcard('nf-apps', tr('Трафик по приложениям'), body);
-	let names = null, timer = null, data = null, period = 'day', dev = '', busy = false;
+	let names = null, timer = null, data = null, period = 'day', dev = '', busy = false, showOther = false;
 
 	const run = cmd => fs.exec(APPSBIN, [ cmd ]).then(r => { try { return JSON.parse(r.stdout); } catch (e) { return null; } });
 
@@ -1740,33 +1838,83 @@ function appsCard() {
 		const seg = E('div', { class: 'nf-apps-seg', role: 'group', 'aria-label': tr('Период') }, PERIODS.map(x =>
 			E('button', { type: 'button', 'aria-pressed': String(x[0] === period), click: () => { period = x[0]; render(); } }, tr(x[1]))));
 
-		const { tot, other } = sumApps(data, p[2], dev);
-		const rows = Object.keys(tot).map(a => ({ a, d: tot[a][0], u: tot[a][1], t: tot[a][0] + tot[a][1] })).filter(r => r.t > 0).sort((x, y) => (x.a === 'Прочее') - (y.a === 'Прочее') || y.t - x.t);
+		const { tot, other, routes } = sumApps(data, p[2], dev);
+		const byApp = {};
+		for (const k of Object.keys(tot)) {
+			const v = tot[k], a = v[2], route = v[3], d = v[0], u = v[1], t = d + u;
+			const r = byApp[a] || (byApp[a] = { a, d: 0, u: 0, t: 0, routes: {} });
+			r.d += d; r.u += u; r.t += t;
+			r.routes[route] = (r.routes[route] || 0) + t;
+		}
+		const rows = Object.values(byApp).filter(r => r.t > 0).sort((x, y) => (x.a === 'Прочее') - (y.a === 'Прочее') || y.t - x.t);
 		const sum = rows.reduce((n, r) => n + r.t, 0);
-		const list = rows.slice(0, 9);
+		const list = rows.filter(r => r.a !== 'Прочее').slice(0, 8).concat(rows.filter(r => r.a === 'Прочее').slice(0, 1));
 		const content = [];
+		if (sum > 0) {
+			const routeCards = [ [ 'VPN', routes.VPN, 'vpn' ], [ tr('Напрямую'), routes.Direct, 'direct' ], [ tr('Не определено'), routes.Unknown, 'unknown' ] ];
+			content.push(E('div', { class: 'nf-apps-summary' }, routeCards.map(x => E('div', { class: 'nf-apps-summary-item ' + x[2] }, [ E('span', {}, x[0]), E('b', {}, fmtBytes(x[1])), E('small', {}, nf1.format(x[1] / sum * 100) + '%') ]))));
+		}
 		if (!list.length) {
 			content.push(E('div', { class: 'nf-empty' }, [ E('b', {}, tr('Пока пусто')), E('span', {}, data.dnsmap > 0 ? tr('Данных за этот период ещё нет.') : tr('Журнал DNS пока пуст. Подождите несколько минут, пока устройства сделают запросы. Если ничего не появляется, проверьте, что устройства используют DNS роутера (а не DoH/DoT в браузере или телефоне).')) ]));
 		}
 		else {
 			const mx = Math.max(1, ...list.map(r => r.t));
 			list.forEach(r => {
+				const routeBadges = [ 'VPN', 'Direct', 'Unknown' ].filter(route => r.routes[route] > 0).map(route => E('small', {
+						class: 'nf-apps-route nf-apps-route-' + route.toLowerCase(),
+						title: (route === 'VPN' ? 'VPN' : route === 'Direct' ? tr('Напрямую') : tr('Неизвестно')) + ': ' + fmtBytes(r.routes[route])
+					}, (route === 'VPN' ? 'VPN' : route === 'Direct' ? tr('Прямо') : tr('Неизв.')) + ' · ' + fmtBytes(r.routes[route])));
 				content.push(E('div', { class: 'nf-apps-r', style: '--c:' + (APP_COLORS[r.a] || 'var(--nf-text-dim)') }, [
-					E('div', { class: 'nf-apps-n' }, [ r.a === 'Прочее' ? E('i') : appGlyph(r.a), E('b', {}, tr(r.a)) ]),
-					E('div', { class: 'nf-top-bar' }, E('i', { style: 'width:' + Math.max(2, Math.round(r.t / mx * 100)) + '%' })),
+					E('div', { class: 'nf-apps-n' }, [
+						E('div', { class: 'nf-apps-title' }, [ r.a === 'Прочее' ? E('i') : appGlyph(r.a), E('b', {}, tr(r.a)) ]),
+						E('div', { class: 'nf-apps-routes' }, routeBadges)
+					]),
+					E('div', { class: 'nf-top-bar nf-apps-track' }, [ 'VPN', 'Direct', 'Unknown' ].filter(route => r.routes[route] > 0).map(route =>
+						E('i', { class: 'nf-apps-segment nf-apps-segment-' + route.toLowerCase(), title: route + ': ' + fmtBytes(r.routes[route]), style: 'width:' + (r.routes[route] / r.t * 100).toFixed(2) + '%' }))),
 					E('div', { class: 'nf-apps-v' }, [ E('b', {}, fmtBytes(r.t)), E('span', {}, '↓ ' + fmtBytes(r.d) + ' · ↑ ' + fmtBytes(r.u)) ]),
 					E('div', { class: 'nf-apps-p' }, sum ? nf0.format(r.t / sum * 100) + '%' : '')
 				]));
 				/* из чего состоит «Прочее»: самые тяжёлые домены (по ним можно добавить правило в /etc/nightfall-apps.list) */
 				if (r.a === 'Прочее') {
-					const top = Object.keys(other).map(k => ({ k: k || tr('прямые адреса без имени'), t: other[k][0] + other[k][1] })).filter(x => x.t > 0).sort((x, y) => y.t - x.t).slice(0, 6);
-					if (top.length) content.push(E('div', { class: 'nf-apps-sub' }, [ E('span', {}, tr('Крупнее всего:')) ].concat(top.map(x => E('span', { class: 'nf-apps-chip', title: x.k }, [ x.k + ' ', E('b', {}, fmtBytes(x.t)) ])))));
+					const top = Object.keys(other).map(k => {
+						const a = k.split(String.fromCharCode(31));
+						const route = a[1] === 'VPN' ? 'VPN' : a[1] === 'Direct' ? 'Direct' : 'Unknown';
+						const raw = a[0] || 'Нет DNS-имени';
+						const reasons = {
+							'Нет DNS-имени': tr('Для IP не найдено актуального DNS-имени. Возможны прямое IP-подключение, DoH/DoT, внешний DNS, истёкшая запись или отсутствие DNS-журнала.'),
+							'Общий IP (CDN)': tr('Один IP встретился у нескольких известных приложений. Трафик оставлен нераспознанным, чтобы не приписывать его неверному сервису.'),
+							'Несколько доменов': tr('У IP обнаружено несколько разных неизвестных доменов. Нельзя безопасно выбрать один из них.')
+						};
+						const names = { 'Нет DNS-имени': tr('IP без DNS-имени'), 'Общий IP (CDN)': tr('Общий IP / CDN'), 'Несколько доменов': tr('Несколько доменов') };
+						return { domain: names[raw] || raw, reason: reasons[raw] || '', route, t: other[k][0] + other[k][1] };
+					}).filter(x => x.t > 0).sort((x, y) => y.t - x.t);
+					if (top.length) {
+						const otherTotal = top.reduce((n, x) => n + x.t, 0);
+						const shown = showOther ? top : top.slice(0, 6);
+						content.push(E('section', { class: 'nf-apps-other-panel', 'aria-label': tr('Состав нераспознанного трафика') }, [
+							E('div', { class: 'nf-apps-other-head' }, [
+								E('div', { class: 'nf-apps-other-heading' }, [
+									E('b', {}, tr('Не распознано')),
+									E('span', {}, top.length + tr(' сочетаний домена и маршрута'))
+								]),
+								E('strong', {}, fmtBytes(otherTotal))
+							]),
+							E('p', { class: 'nf-apps-other-note' }, tr('IP без DNS-имени может означать прямое подключение, DoH/DoT, внешний DNS или истёкшую запись. Общие CDN и конфликтующие домены остаются здесь, пока приложение нельзя определить надёжно.')),
+							E('div', { class: 'nf-apps-other-list' }, shown.map(x => E('div', { class: 'nf-apps-other-row' }, [
+								E('span', { class: 'nf-apps-other-domain', title: x.reason || x.domain }, x.domain),
+								E('small', { class: 'nf-apps-other-route nf-apps-route-' + x.route.toLowerCase() }, x.route === 'VPN' ? 'VPN' : x.route === 'Direct' ? tr('Напрямую') : tr('Неизв.')),
+								E('b', { class: 'nf-apps-other-size' }, fmtBytes(x.t)),
+								E('span', { class: 'nf-apps-other-share' }, nf1.format(x.t / otherTotal * 100) + '%')
+							]))),
+							top.length > 6 ? E('button', { type: 'button', class: 'nf-apps-more', 'aria-expanded': String(showOther), click: () => { showOther = !showOther; render(); } }, showOther ? tr('Свернуть список') : tr('Показать все (') + top.length + ')') : null
+						]));
+					}
 				}
 			});
 		}
 		body.replaceChildren(E('div', { class: 'nf-apps-bar' }, [ seg, sel ]), ...content,
 			E('div', { class: 'nf-apps-f' }, [
-				E('span', {}, tr('Всего ') + fmtBytes(sum) + tr('. Данные приблизительные: трафик через VPN и шифрованный DNS определить нельзя.')),
+				E('span', {}, tr('Маршрут определяется по доступным правилам маршрутизации. «Не определено» означает, что данных недостаточно; DoH/DoT и сторонний DNS могут ограничивать распознавание приложений.')),
 				E('button', { type: 'button', class: 'nf-apps-stop', click: () => toggle('disable', tr('Выключить учёт трафика по приложениям?\n\nЖурнал DNS в dnsmasq будет возвращён к прежним настройкам.')) }, tr('Выключить учёт'))
 			]));
 	}
@@ -1814,7 +1962,9 @@ function blockCard() {
 			.concat(groups.map(g => [ 'g:' + g, g, all.filter(d => d.group === g).length ]));
 		const shown = defs.filter(x => x[0] === 'all' || x[0] === tab || x[2] > 0);
 		tabsEl.replaceChildren(...shown.map(x => E('button', { type: 'button', class: 'nf-linkbtn' + (tab === x[0] ? ' on' : ''), 'aria-pressed': String(tab === x[0]),
-			click: () => { tab = x[0]; more = false; try { localStorage.setItem('nightfall-blk-tab', tab); } catch (e) { /* ignore */ } render(); } }, [ x[1], E('i', {}, String(x[2])) ])));
+			click: () => { tab = x[0]; more = false; try { localStorage.setItem('nightfall-blk-tab', tab); } catch (e) { /* ignore */ } render(); } }, [
+			E('span', { class: 'nf-blk-tab-label' }, x[1]), E('i', { class: 'nf-blk-tab-count' }, String(x[2]))
+		])));
 		search.hidden = all.length < 8 && !qs;
 		chkBtn.disabled = checking; chkBtn.classList.toggle('spin', checking); chkBtn.textContent = checking ? tr('Проверяю…') : tr('Проверить сейчас');
 		chkNote.textContent = checkedAt ? tr('проверено в ') + new Date(checkedAt).toLocaleTimeString(NFLOC, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
@@ -1894,7 +2044,7 @@ function blockCard() {
 			const { id, nm } = nmOf(d);
 			const q = d.quota ? ' · 📉 ' + fmtBytes(d.used) + tr(' из ') + fmtBytes(d.quota * 1048576) : '';
 			const st = d.active ? E('span', { class: 'nf-blk-st bad' }, (d.reason === 'quota' ? tr('лимит исчерпан') : d.reason === 'sched' ? tr('по расписанию') : tr('отключено')) + q)
-				: E('span', { class: 'nf-blk-st ' + (d.online && !d.from && !d.quota ? 'ok' : '') }, (d.from ? '⏰ ' + winsLine(d) + (d.snoozed ? tr(' (пропуск до завтра)') : '') + ' · ' : '') + (d.online ? (d.wifi ? tr('в сети · Wi-Fi') : tr('в сети')) : tr('не в сети')) + q);
+				: E('span', { class: 'nf-blk-st ' + (d.online && !d.from && !d.quota ? 'ok' : '') }, (d.from ? '⏰ ' + winsLine(d) + (d.snoozed ? tr(' (пропуск до завтра)') : '') + ' · ' : '') + (d.online ? (d.wifi ? tr('в сети · Wi-Fi') : (d.connection ? tr('в сети · ') + d.connection : tr('в сети'))) : tr('не в сети')) + q);
 			const line = E('div', { class: 'nf-blk-r' + (d.active ? ' off' : '') }, [
 				E('div', { class: 'nf-blk-n' }, [ E('b', { title: id && id.hint ? id.hint : '' }, [ id ? (() => { const ic = E('i', { class: 'nf-dv-i' + (id.priv ? ' priv' : '') }); ic.innerHTML = DEVID.icon(id.kind); return ic; })() : '', E('span', { class: 'nf-dv-t' }, nm) ]),
 					E('span', {}, [ d.ip !== nm ? d.ip : '', d.mac, !d.name && id && id.vendor ? id.vendor : '', id && id.priv ? tr('частный MAC') : '' ].filter(Boolean).join(' · ')) ]),
@@ -1935,9 +2085,16 @@ const foldLoad = () => { try { const v = JSON.parse(window.localStorage.getItem(
 const foldSave = m => { try { window.localStorage.setItem(FOLD_KEY, JSON.stringify(m)); } catch (e) { /* private mode */ } };
 function foldSummary(el, key) {
 	let t = '';
-	if (key === 'nf-apps') { const n = el.querySelector('.nf-apps-sub'); t = n ? Array.prototype.map.call(n.children, c => c.textContent).slice(1).join(' ') : ''; }
-	else if (key === 'nf-block') { const tabs = el.querySelectorAll('.nf-blk-tabs button'); t = Array.prototype.map.call(tabs, b => b.textContent.trim()).join(' · '); }
-	return (t || tr(FOLD[key])).slice(0, 110);
+	if (key === 'nf-apps') { const n = el.querySelector('.nf-apps-sub'); t = n ? n.textContent.replace(/^\s*Крупнее всего:\s*/, '') : ''; }
+	else if (key === 'nf-block') {
+		const tabs = el.querySelectorAll('.nf-blk-tabs button');
+		t = Array.prototype.map.call(tabs, b => {
+			const label = b.querySelector('.nf-blk-tab-label');
+			const count = b.querySelector('.nf-blk-tab-count');
+			return [ label ? label.textContent.trim() : '', count ? count.textContent.trim() : '' ].filter(Boolean).join(' ');
+		}).filter(Boolean).join(' · ');
+	}
+	return tr(t || FOLD[key]).slice(0, 110);
 }
 function xcard(cls, title, body) {
 	const el = E('div', { class: 'cbi-section nf-xcard ' + cls + ' fade-in' }, [ E('div', { class: 'cbi-title' }, E('h3', {}, title)), body ]);
@@ -2130,18 +2287,18 @@ function healthCard() {
 			else if (s.ping > 80) add(6, 'warn', tr('Пинг ') + nf0.format(s.ping) + tr(' мс'));
 		}
 		if (s.loss != null && s.loss > 2) add(s.loss > 10 ? 20 : 10, s.loss > 10 ? 'bad' : 'warn', tr('Потери ') + nf0.format(s.loss) + '%');
+		const [ cpuMid, cpuBad ] = thr('cpu', 60, 85), [ memMid, memBad ] = thr('mem', 70, 88), [ tempMid, tempBad ] = thr('temp', 70, 85);
 		if (s.cpu != null) {
-			if (s.cpu > 90) add(20, 'bad', tr('Процессор ') + nf0.format(s.cpu) + '%');
-			else if (s.cpu > 70) add(8, 'warn', tr('Процессор ') + nf0.format(s.cpu) + '%');
+			if (s.cpu >= cpuBad) add(20, 'bad', tr('Процессор ') + nf0.format(s.cpu) + '%');
+			else if (s.cpu >= cpuMid) add(8, 'warn', tr('Процессор ') + nf0.format(s.cpu) + '%');
 		}
 		if (s.mem != null) {
-			if (s.mem > 90) add(20, 'bad', tr('Память ') + nf0.format(s.mem) + '%');
-			else if (s.mem > 80) add(8, 'warn', tr('Память ') + nf0.format(s.mem) + '%');
+			if (s.mem >= memBad) add(20, 'bad', tr('Память ') + nf0.format(s.mem) + '%');
+			else if (s.mem >= memMid) add(8, 'warn', tr('Память ') + nf0.format(s.mem) + '%');
 		}
 		if (s.temp != null) {
-			if (s.temp > 80) add(25, 'bad', tr('Жарко ') + nf0.format(s.temp) + ' °C');
-			else if (s.temp > 70) add(12, 'warn', tr('Тепло ') + nf0.format(s.temp) + ' °C');
-			else if (s.temp > 60) add(4, 'warn', tr('Температура ') + nf0.format(s.temp) + ' °C');
+			if (s.temp >= tempBad) add(25, 'bad', tr('Жарко ') + nf0.format(s.temp) + ' °C');
+			else if (s.temp >= tempMid) add(12, 'warn', tr('Тепло ') + nf0.format(s.temp) + ' °C');
 		}
 		score = Math.max(0, Math.min(100, Math.round(score)));
 		const bad = f.filter(x => x[0] !== 'ok');
@@ -2278,22 +2435,32 @@ function eventsCard() {
 }
 
 function quickCard() {
-	const note = E('div', { class: 'nf-qnote' });
-	const body = E('div', { class: 'nf-quick-b' });
+	const note = E('div', { class: 'nf-qnote', role: 'status', 'aria-live': 'polite' });
+	const body = E('div', { class: 'nf-quick-b nf-quick-b-four' });
 	const el = xcard('nf-quick', tr('Быстрые действия'), body);
 
-	function action(label, confirmText, run) {
+	function icon(path) {
+		const svg = SVG('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' });
+		svg.setAttribute('class', 'nf-qa-icon');
+		svg.innerHTML = path;
+		return svg;
+	}
+
+	function action(label, confirmText, run, path) {
 		let timer = null;
-		const b = E('button', { type: 'button', class: 'nf-qa' }, label);
+		const caption = E('span', {}, label);
+		const b = E('button', { type: 'button', class: 'nf-qa' }, [ icon(path), caption ]);
 		b.addEventListener('click', () => {
 			if (!b.classList.contains('arm')) {
-				b.classList.add('arm'); b.textContent = confirmText;
-				timer = window.setTimeout(() => { b.classList.remove('arm'); b.textContent = label; }, 4000);
+				b.classList.add('arm'); caption.textContent = confirmText;
+				timer = window.setTimeout(() => { b.classList.remove('arm'); caption.textContent = label; }, 4000);
 				return;
 			}
 			window.clearTimeout(timer);
-			b.classList.remove('arm'); b.textContent = label; b.disabled = true;
-			Promise.resolve(run()).catch(() => { note.textContent = tr('Не получилось выполнить действие (нет прав?).'); }).then(() => { b.disabled = false; });
+			b.classList.remove('arm'); caption.textContent = label; b.disabled = true;
+			Promise.resolve(run()).catch(err => {
+				note.textContent = tr('Не получилось выполнить действие: ') + (err && err.message ? err.message : err || tr('нет прав'));
+			}).then(() => { b.disabled = false; });
 		});
 		return b;
 	}
@@ -2301,24 +2468,48 @@ function quickCard() {
 	function waitBack() {
 		let was = false;
 		const t = window.setInterval(() => {
-			fetch(window.location.pathname, { cache: 'no-store' }).then(r => { if (r.ok && was) { window.clearInterval(t); window.location.reload(); } }).catch(() => { was = true; });
+			fetch(window.location.pathname, { cache: 'no-store' }).then(r => {
+				if (r.ok && was) { window.clearInterval(t); window.location.reload(); }
+			}).catch(() => { was = true; });
 		}, 3000);
 	}
 
-	body.append(
-		action(tr('Перезапустить Wi‑Fi'), tr('Нажмите ещё раз'), () => {
-			note.textContent = tr('Перезапускаю Wi‑Fi… устройства переподключатся сами.');
-			return fs.exec('/sbin/wifi', [ 'reload' ]).then(r => { note.textContent = r.code === 0 ? tr('Wi‑Fi перезапущен.') : tr('Команда вернула ошибку ') + r.code; });
-		}),
-		action(tr('Перезагрузить роутер'), tr('Точно перезагрузить?'), () => {
-			note.textContent = tr('Роутер перезагружается… страница обновится сама, когда он вернётся.');
-			return callReboot().then(waitBack);
-		}),
-		note);
+	const wifi = action(tr('Перезапустить Wi‑Fi'), tr('Нажмите ещё раз'), () => {
+		note.textContent = tr('Перезапускаю Wi‑Fi… устройства переподключатся сами.');
+		return fs.exec('/sbin/wifi', [ 'reload' ]).then(r => {
+			note.textContent = r.code === 0 ? tr('Wi‑Fi перезапущен.') : tr('Команда вернула ошибку ') + r.code;
+			if (r.code !== 0) throw new Error(tr('код ') + r.code);
+		});
+	}, '<path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r=".8"/>');
 
+	const reboot = action(tr('Перезагрузить роутер'), tr('Точно перезагрузить?'), () => {
+		note.textContent = tr('Роутер перезагружается… страница обновится сама, когда он вернётся.');
+		return callReboot().then(waitBack);
+	}, '<path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/>');
+
+	const wake = action(tr('Разбудить устройство'), tr('Введите MAC в окне'), () => {
+		const mac = (window.prompt(tr('Введите MAC-адрес устройства (AA:BB:CC:DD:EE:FF):')) || '').trim().toUpperCase();
+		if (!mac) { note.textContent = tr('Пробуждение отменено.'); return Promise.resolve(); }
+		if (!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac)) throw new Error(tr('некорректный MAC-адрес'));
+		note.textContent = tr('Отправляю Wake-on-LAN пакет…');
+		return fs.exec('/usr/bin/etherwake', [ '-b', '-i', 'br-lan', mac ]).then(r => {
+			if (r.code !== 0) throw new Error(r.stderr || (tr('код ') + r.code));
+			note.textContent = tr('Пакет пробуждения отправлен: ') + mac;
+		});
+	}, '<path d="M3 8h13v10H3z"/><path d="M16 11h3l2 2v5h-5"/><circle cx="7" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/>');
+
+	const copy = action(tr('Скопировать диагностику'), tr('Нажмите ещё раз'), () => {
+		note.textContent = tr('Собираю диагностику…');
+		return Promise.all([ callBoard(), callIfaces(), callWireless() ]).then(data => {
+			const report = tr('Nightfall — диагностика') + '\n' + JSON.stringify({ board: data[0], interfaces: data[1], wireless: data[2] }, null, 2);
+			if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error(tr('браузер не разрешил доступ к буферу обмена'));
+			return navigator.clipboard.writeText(report);
+		}).then(() => { note.textContent = tr('Диагностика скопирована в буфер обмена.'); });
+	}, '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 13h6M10 17h6"/>');
+
+	body.append(wifi, reboot, wake, copy, note);
 	return { el, contains: n => el.contains(n), start() {} };
 }
-
 /* ---------- init ---------- */
 
 return baseclass.extend({

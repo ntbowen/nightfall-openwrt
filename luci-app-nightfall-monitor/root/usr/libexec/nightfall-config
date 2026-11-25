@@ -6,7 +6,7 @@
 #   nightfall-config disks                  — подключённые накопители (JSON)
 CONF=${NF_CONF:-/etc/nightfall-monitor.conf}
 DEF=${NF_DEF:-/usr/share/nightfall/nightfall-monitor.conf.default}
-KEYS="TEMP_WARN TEMP_CRIT MEM_MIN_PCT FLASH_MAX_PCT CT_MAX_PCT CPU_MAX_PCT CPU_MINUTES PING_TARGET PING_TARGET2 PERSIST_DIR PERSIST_HOURS HIST_DAYS PERSIST_ANY JOURNAL WIFI_HIST SPEED_HOURS SPEED_URL SPEED_STREAMS APPS LITE NEWDEV TG TG_ALERTS TG_TOKEN TG_CHAT TG_USERS TG_PROXY TG_IFACE TG_BOT TG_CLEAN TG_UPDATES TG_SEC TG_WIDGETS TG_REPORT"
+KEYS="TEMP_WARN TEMP_CRIT MEM_MIN_PCT FLASH_MAX_PCT CT_MAX_PCT CPU_MAX_PCT CPU_MINUTES PING_TARGET PING_TARGET2 PERSIST_DIR PERSIST_HOURS HIST_DAYS BACKUP_KEEP PERSIST_ANY JOURNAL WIFI_HIST SPEED_HOURS SPEED_URL SPEED_STREAMS APPS LITE NEWDEV TG TG_ALERTS TG_TOKEN TG_CHAT TG_USERS TG_PROXY TG_IFACE TG_BOT TG_CLEAN TG_UPDATES TG_SEC TG_WIDGETS TG_REPORT"
 
 val() {     # val FILE KEY
 	[ -r "$1" ] && sed -n "s/^$2=\"\{0,1\}\([^ #\"]*\).*/\1/p" "$1" | head -n 1
@@ -78,6 +78,8 @@ set)
 		esac
 		set -- "$@" "$kv"
 	done
+	allow_internal=$(val "$CONF" PERSIST_ANY); [ -n "$allow_internal" ] || allow_internal=$(val "$DEF" PERSIST_ANY); [ -n "$allow_internal" ] || allow_internal=0
+	for kv in "$@"; do case "$kv" in PERSIST_ANY=*) allow_internal=${kv#*=} ;; esac; done
 	for kv in "$@"; do
 		k=${kv%%=*}; v=${kv#*=}
 		case " $KEYS " in *" $k "*) ;; *) fail "неизвестный параметр: $k" ;; esac
@@ -92,6 +94,7 @@ set)
 			[ ${#v} -le 64 ] || fail "$k: слишком длинное значение" ;;
 		PERSIST_HOURS) range "$k" "$v" 1 24 ;;
 		HIST_DAYS) range "$k" "$v" 7 90 ;;
+		BACKUP_KEEP) range "$k" "$v" 1 20 ;;
 		TG_TOKEN)
 			[ "$v" = "***" ] && continue       # интерфейс не менял токен
 			[ -z "$v" ] || printf '%s' "$v" | grep -qE '^[0-9]{5,}:[A-Za-z0-9_-]{20,}$' || fail "TG_TOKEN: ожидался токен вида 123456:ABC… от @BotFather" ;;
@@ -111,7 +114,8 @@ set)
 			if [ -n "$v" ]; then
 				case "$v" in /*) ;; *) fail "PERSIST_DIR: нужен абсолютный путь" ;; esac
 				case "$v" in *[!A-Za-z0-9._/-]*|*..*) fail "PERSIST_DIR: недопустимые символы" ;; esac
-				case "$v" in /etc|/etc/*|/root|/root/*|/overlay|/overlay/*|/rom|/rom/*) fail "PERSIST_DIR: не используйте встроенную флеш-память" ;; esac
+				case "$v" in /|/etc|/etc/*|/root|/root/*|/rom|/rom/*) fail "PERSIST_DIR: этот системный путь запрещён" ;; esac
+				case "$v" in /overlay|/overlay/*) [ "$allow_internal" = 1 ] || fail "PERSIST_DIR: для внутренней флеш-памяти включите «Разрешить сохранение на встроенный накопитель»" ;; esac
 				[ ${#v} -le 100 ] || fail "PERSIST_DIR: слишком длинный путь"
 			fi ;;
 		esac

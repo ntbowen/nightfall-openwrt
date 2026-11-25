@@ -9,2517 +9,2907 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid ""
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "\nАрхив проверен. Нажмите «Восстановить настройки», когда будете готовы."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "\nПерезагрузите страницу LuCI, чтобы применить настройки персонализации."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
 msgid " (нажмите, чтобы сменить)"
-msgstr "（点击切换）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " (пропуск до завтра)"
-msgstr "（暂停至明天）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " / -92 дБм"
-msgstr " / -92 dBm"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " °C/мин"
-msgstr " °C/分钟"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · выключена"
-msgstr " · 已关闭"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · макс"
-msgstr " · 最大"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · макс "
-msgstr " · 最高 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · мин"
-msgstr " · 最小"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · сборка "
-msgstr " · 构建 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · сейчас"
-msgstr " · 当前"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · средн."
-msgstr " · 平均"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " · частный MAC"
-msgstr " · 私有 MAC"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " ГБ"
-msgstr " GB"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " ГБ."
-msgstr " GB 时，互联网将断开至当天结束。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " Два"
-msgstr " 选项二"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " МБ"
-msgstr " MB"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " МБ из "
-msgstr " MB / "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " МГц"
-msgstr " MHz"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " Мбит/с"
-msgstr " Mbps"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " Один  "
-msgstr " 选项一  "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " Сейчас сессия перезапустится, войдите снова, чтобы применились все изменения."
-msgstr " 会话即将重启，请重新登录以应用全部更改。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid " байт). "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid " байт). Скачиваю на устройство…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid " байт."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " д "
-msgstr " 天 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " дБ"
-msgstr " dB"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " дБм"
-msgstr " dBm"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " дБм · "
-msgstr " dBm · "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " дБм · клиентов "
-msgstr " dBm · 客户端 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " из "
-msgstr " / "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " мин"
-msgstr " 分钟内温度变化速率"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " мс"
-msgstr " 毫秒"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid " сочетаний домена и маршрута"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " ч"
-msgstr " 小时"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid " ч "
-msgstr " 小时 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ". Данные приблизительные: трафик через VPN и шифрованный DNS определить нельзя."
-msgstr "。数据为近似值：无法识别经 VPN 和加密 DNS 的流量。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid ". Пустое поле вернёт исходное название:"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "/tmp (оперативная память: история, журналы)"
-msgstr "/tmp（内存：历史、日志）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "1 час"
-msgstr "1 小时"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "1200.9 Мбит/с, 80 МГц, HE-MCS 11, HE-NSS 2"
-msgstr "1200.9 Mbps, 80 MHz, HE-MCS 11, HE-NSS 2"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "2,4 ГГц"
-msgstr "2.4 GHz"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "2.4 ГГц"
-msgstr "2.4 GHz"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "3 мес."
-msgstr "3 个月"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "30 дней"
-msgstr "30 天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "30 мин"
-msgstr "30 分钟"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "4 часа"
-msgstr "4 小时"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "5 ГГц"
-msgstr "5 GHz"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "5 минут"
-msgstr "5 分钟"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "6 ГГц"
-msgstr "6 GHz"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "60 ГГц"
-msgstr "60 GHz"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "65 Мбит/с, 20 МГц, MCS 7"
-msgstr "65 Mbps, 20 MHz, MCS 7"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "7 дней"
-msgstr "7 天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "72.2 Мбит/с, 20 МГц, MCS 7, Короткий GI"
-msgstr "72.2 Mbps, 20 MHz, MCS 7, 短 GI"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": в других браузерах они подтянутся сами."
-msgstr "；其他浏览器将自动同步。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": внимание"
-msgstr ": 注意"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": интернет возвращён."
-msgstr "：互联网已恢复。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": интернет отключён."
-msgstr "：互联网已断开。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": мин "
-msgstr "：最低 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": перегрузка"
-msgstr ": 过载"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": сейчас"
-msgstr ": 当前"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid ": сигнал на включение отправлен. Компьютеру нужно 10–30 секунд."
-msgstr "：唤醒信号已发送，电脑需要 10–30 秒。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "CDN и инфраструктура"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "CHANGELOG.md временно недоступен. Попробуйте ещё раз позже."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "DNS и инфраструктура"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "IP без DNS-имени"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "IP без DNS-имени может означать прямое подключение, DoH/DoT, внешний DNS или истёкшую запись. Общие CDN и конфликтующие домены остаются здесь, пока приложение нельзя определить надёжно."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "MAC-адрес"
-msgstr "MAC 地址"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Nightfall — диагностика"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Nightfall: все элементы"
-msgstr "Nightfall：所有元素"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Nightfall: все элементы интерфейса"
-msgstr "Nightfall：界面全要素"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "QR-код Wi-Fi"
-msgstr "Wi-Fi 二维码"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "QR-код для подключения к Wi-Fi"
-msgstr "Wi-Fi 连接二维码"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "SHA-256 подтверждён."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "SHA-256 роутера: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "SHA-256 скачанного файла не совпадает с роутером."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "VK Видео"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "WAN не найден"
-msgstr "未找到 WAN"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Wi‑Fi"
-msgstr "Wi-Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Wi‑Fi клиенты"
-msgstr "Wi-Fi 客户端"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Wi‑Fi не найден"
-msgstr "未找到 Wi-Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Wi‑Fi перезапущен."
-msgstr "Wi-Fi 已重启。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Wi‑Fi сейчас"
-msgstr "当前 Wi-Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Wi‑Fi, радио "
-msgstr "Wi‑Fi，射频 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "»: стрелки меняют ширину и высоту, Delete сбрасывает"
-msgstr "”：方向键调整宽高，Delete 重置"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Аврора"
-msgstr "极光"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Авто"
-msgstr "自动"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Автоматически"
-msgstr "自动"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Админ"
-msgstr "管理员"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Адрес"
-msgstr "地址"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Адрес устройства, через которое трафик уходит за пределы вашей сети, обычно роутер провайдера."
-msgstr "流量离开本网络所经过的下一跳设备地址，通常是运营商的路由器。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Активная"
-msgstr "当前"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Акцент"
-msgstr "强调色"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Алматы"
-msgstr "阿拉木图"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Анимации"
-msgstr "动画"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Анимация на фоне страниц"
-msgstr "页面背景动画"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Анимированный фон"
-msgstr "动态背景"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Аптайм"
-msgstr "运行时间"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Аптайм и перезагрузки"
-msgstr "运行时间与重启"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Архив создан ("
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Б"
-msgstr "B"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Банки и платежи"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Барнаул"
-msgstr "巴尔瑙尔"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Бегущий блик по линии"
-msgstr "曲线流光效果"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Без теней"
-msgstr "无阴影"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Безопасность"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Безопасность и сертификаты"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Белгород"
-msgstr "别尔哥罗德"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Беспроводные интерфейсы не настроены или выключены."
-msgstr "无线接口未配置或已关闭。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Бирюзовый"
-msgstr "青绿"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Блокировка рекламы"
-msgstr "广告拦截"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Браузер не умеет определять место. Выберите город."
-msgstr "浏览器无法定位，请选择城市。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Будни"
-msgstr "工作日"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Бумага"
-msgstr "纸张"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Был тих"
-msgstr "曾静默"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Быстрые действия"
-msgstr "快捷操作"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "В коде нет настроек темы."
-msgstr "代码中没有主题设置。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "В сети"
-msgstr "在线"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "В файл"
-msgstr "导出到文件"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "В этой вкладке никого нет."
-msgstr "该标签页暂无设备。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "ВКонтакте"
-msgstr "VKontakte"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Важно"
-msgstr "重要"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Введите MAC в окне"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Введите MAC-адрес устройства (AA:BB:CC:DD:EE:FF):"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Введите лимит в гигабайтах, например 5."
-msgstr "请输入以 GB 为单位的限额，例如 5。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Введите текст"
-msgstr "请输入文本"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вернуть"
-msgstr "恢复"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вернуть как в теме"
-msgstr "恢复为主题默认"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вернуть порядок карточек по умолчанию"
-msgstr "恢复卡片默认顺序"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Версия не определена (файл version.json не найден)"
-msgstr "版本未知（未找到 version.json）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вид"
-msgstr "外观"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вид анимации"
-msgstr "动画类型"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Видео и развлечения"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вкладки"
-msgstr "标签页"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включать в"
-msgstr "生效时间"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включаю…"
-msgstr "正在开启…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включено"
-msgstr "开启"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включите и наблюдайте 20–30 секунд: страница не должна мигать и подпрыгивать."
-msgstr "开启后观察 20–30 秒：页面不应闪烁或跳动。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включить "
-msgstr "唤醒 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включить по сети (Wake-on-LAN): в компьютере или NAS должна быть включена эта функция"
-msgstr "网络唤醒（Wake-on-LAN）：需在电脑或 NAS 上启用此功能"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включить учёт"
-msgstr "开启统计"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Включить учёт трафика по приложениям?\n\nБудет включён журнал DNS в dnsmasq (в памяти роутера) и dnsmasq перезапустится на пару секунд."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включить учёт трафика по приложениям?\\n\\nБудет включён журнал DNS в dnsmasq (в памяти роутера) и dnsmasq перезапустится на пару секунд."
-msgstr "开启应用流量统计？\n\n将启用 dnsmasq 的 DNS 日志（写入路由器内存），dnsmasq 会重启几秒钟。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Включён"
-msgstr "已启用"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Владивосток"
-msgstr "海参崴"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Внешняя сеть: подключение роутера к провайдеру и интернету."
-msgstr "外网：路由器与运营商及互联网的连接。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Волгоград"
-msgstr "伏尔加格勒"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Волны"
-msgstr "波浪"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Воронеж"
-msgstr "沃罗涅日"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Восстанавливаю настройки…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Восстановить настройки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Восстановить настройки Nightfall из выбранного архива? Текущие настройки Nightfall будут заменены. Сетевые настройки OpenWrt не меняются; текущий TG_TOKEN сохраняется."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Восстановление не выполнено: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Время работы"
-msgstr "运行时间"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вс"
-msgstr "周日"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Все"
-msgstr "全部"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Все устройства"
-msgstr "所有设备"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Всего"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Всего "
-msgstr "共 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Всего трафика"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вставьте сюда код чужой темы (начинается с NF1:)"
-msgstr "在此粘贴其他主题的代码（以 NF1: 开头）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Всё в порядке"
-msgstr "一切正常"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Всё спокойно"
-msgstr "一切平静"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Всё установилось"
-msgstr "全部安装完成"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Всё хорошо"
-msgstr "一切正常"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вт"
-msgstr "周二"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вторая"
-msgstr "第二"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Второй вариант"
-msgstr "第二个选项"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вход"
-msgstr "登录"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Вчера"
-msgstr "昨天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Выберите архив .tar.gz размером до 5 МБ."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выберите город…"
-msgstr "请选择城市…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выбор одного"
-msgstr "单选"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Выбрать архив"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выбрать картинку"
-msgstr "选择图片"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выбрать фото"
-msgstr "选择照片"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выделите код и скопируйте вручную."
-msgstr "请手动选中代码并复制。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выключать анимации на слабых телефонах"
-msgstr "在性能较弱的手机上关闭动画"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выключаю…"
-msgstr "正在关闭…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выключено"
-msgstr "关闭"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выключено."
-msgstr "已关闭。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выключить"
-msgstr "关闭"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выключить учёт"
-msgstr "关闭统计"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Выключить учёт трафика по приложениям?\n\nЖурнал DNS в dnsmasq будет возвращён к прежним настройкам."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выключить учёт трафика по приложениям?\\n\\nЖурнал DNS в dnsmasq будет возвращён к прежним настройкам."
-msgstr "关闭应用流量统计？\n\ndnsmasq 的 DNS 日志将恢复原设置。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выпадающий список"
-msgstr "下拉菜单"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Высокий пинг "
-msgstr "高延迟 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выходные"
-msgstr "周末"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Выше"
-msgstr "上移"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "ГБ"
-msgstr "GB"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Гбит/с"
-msgstr "Gbps"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Гирлянда"
-msgstr "彩灯串"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Главная"
-msgstr "主要"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Глубина"
-msgstr "深度"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Глубокие"
-msgstr "深邃"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Город"
-msgstr "城市"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Горы"
-msgstr "群山"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Гостевая сеть по таймеру"
-msgstr "定时访客网络"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Гостевая сеть по таймеру: создайте отдельную сеть Wi-Fi (например, guest) в Сеть → Беспроводная сеть, и здесь появятся кнопки включения."
-msgstr "定时访客网络：请在“网络 → 无线网络”中创建独立的 Wi-Fi 网络（如 guest），此处将出现开关按钮。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Государственные сервисы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Госуслуги"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Готово"
-msgstr "完成"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Готово: "
-msgstr "完成："
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Градиент"
-msgstr "渐变"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Графика"
-msgstr "显卡"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Графики"
-msgstr "图表"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Графит"
-msgstr "石墨"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Гуманист"
-msgstr "人文无衬线"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Данных за этот период ещё нет."
-msgstr "该时段暂无数据。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Датчики температуры не найдены или сборщик истории ещё не записал замеры."
-msgstr "未找到温度传感器，或历史收集器尚未写入数据。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Дать имя"
-msgstr "命名"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Действие не удалось выполнить."
-msgstr "操作未能完成。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "День/ночь"
-msgstr "昼夜"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Дзен"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Диагностика скопирована в буфер обмена."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Для IP не найдено актуального DNS-имени. Возможны прямое IP-подключение, DoH/DoT, внешний DNS, истёкшая запись или отсутствие DNS-журнала."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Для установленной версии пока нет опубликованного раздела в CHANGELOG.md."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "До шлюза"
-msgstr "到网关"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Добавить"
-msgstr "添加"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Дождливый вечер"
-msgstr "雨夜"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Дождь"
-msgstr "雨"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Долгота"
-msgstr "经度"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Дом"
-msgstr "家庭"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Доступ в интернет"
-msgstr "互联网访问"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Доступна %s. "
-msgstr "有新版本 %s。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Доступно обновление"
-msgstr "有可用更新"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Другие приложения"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Екатеринбург"
-msgstr "叶卡捷琳堡"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Есть замечания"
-msgstr "有待改进项"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ещё"
-msgstr "更多"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ещё одно окно: отключать с"
-msgstr "再加一个时段：从"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Жарко"
-msgstr "过热"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Жарко "
-msgstr "过热 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Живой"
-msgstr "生动"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Журнал DNS пока пуст. Подождите несколько минут, пока устройства сделают запросы. Если ничего не появляется, проверьте, что устройства используют DNS роутера (а не DoH/DoT в браузере или телефоне)."
-msgstr "DNS 日志暂时为空。请等几分钟让设备发起查询。如果仍无记录，请确认设备使用的是路由器 DNS（而非浏览器或手机上的 DoH/DoT）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Журнал блокировок"
-msgstr "屏蔽日志"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Журнал пока пуст: сборщик записывает перезагрузки с момента установки."
-msgstr "日志暂无记录：收集器从安装时起记录重启。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Жёлтый — «внимание», красный — «перегрузка». Работает, когда включены цветные метки."
-msgstr "黄色表示“注意”，红色表示“过载”。启用彩色标记后生效。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "За 14 дней"
-msgstr "近 14 天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "За 7 дней"
-msgstr "近 7 天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "За сутки"
-msgstr "近 24 小时"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Загружаю список изменений…"
-msgstr "正在加载变更列表…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Загружаю…"
-msgstr "加载中…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Загружено "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Загрузка"
-msgstr "下载"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Загрузка или проверка не удалась: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Загрузка…"
-msgstr "加载中…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Задать"
-msgstr "设置"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Закат"
-msgstr "日落"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Закрепить вверху"
-msgstr "固定到顶部"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Закрепить карточку «"
-msgstr "固定卡片“"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Закрыть"
-msgstr "封禁"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Заливка"
-msgstr "填充"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Занято"
-msgstr "已用"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Запас сигнала"
-msgstr "信号余量"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Записей пока нет."
-msgstr "暂无记录。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Запрашиваю погоду…"
-msgstr "正在获取天气…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Запрашиваю…"
-msgstr "正在请求…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Запуск…"
-msgstr "正在启动…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Засечки"
-msgstr "衬线"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Защищённый удалённый доступ к командной строке роутера."
-msgstr "路由器命令行的加密远程访问方式。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Звёзды"
-msgstr "星星"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Зелёный"
-msgstr "绿色"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Значки"
-msgstr "图标"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Золотой"
-msgstr "金色"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Игры"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ижевск"
-msgstr "伊热夫斯克"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Из файла"
-msgstr "从文件导入"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Изменения видны сразу на этой странице. Выберите основу и подстройте цвета, форму и шрифт."
-msgstr "更改会立即显示在本页。选择基调并调整颜色、形状和字体。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Изменить имя"
-msgstr "修改名称"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Изменить подпись карточки (только в этом браузере)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Изменить подпись порта"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Изменить раскладку"
-msgstr "编辑布局"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Имитация опроса (проверка дёргания)"
-msgstr "模拟轮询（检查闪烁）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Имя"
-msgstr "名称"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Имя Wi‑Fi сети, которое видно в списке сетей на телефоне и ноутбуке."
-msgstr "手机和笔记本在无线网络列表中看到的 Wi-Fi 名称。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Индиго"
-msgstr "靛蓝"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Интернет"
-msgstr "互联网"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Интернет (пинг)"
-msgstr "互联网（Ping）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Интернет работает"
-msgstr "互联网正常"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Интернет работает, задержка %s мс"
-msgstr "互联网正常，延迟 %s 毫秒"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Интернет: нет данных"
-msgstr "互联网：无数据"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Интернет: нет данных (сборщик не запущен)"
-msgstr "互联网：无数据（收集器未运行）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Интерфейс"
-msgstr "接口"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Информация"
-msgstr "信息"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Иркутск"
-msgstr "伊尔库茨克"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Искры"
-msgstr "火花"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Использовать свою тему"
-msgstr "使用自定义主题"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Исправлено"
-msgstr "修复"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "История изменений"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Итоги по счётчикам порта WAN, а если они занижены (аппаратное ускорение), по данным устройств. Разбивка по устройствам и месяцам: Монитор → История → «Трафик по месяцам»."
-msgstr "按 WAN 口计数器统计；若计数偏低（硬件加速），则按设备数据统计。按设备和月份细分：监控 → 历史 → “按月流量”。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ищу подключённые устройства…"
-msgstr "正在查找已连接设备…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "К Wi‑Fi сейчас не подключено ни одно устройство."
-msgstr "当前没有设备连接 Wi-Fi。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "КБ"
-msgstr "KB"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Каждый день"
-msgstr "每天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Казань"
-msgstr "喀山"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Как в теме"
-msgstr "主题默认"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Как у темы"
-msgstr "主题默认"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Какие плитки показывать и как расположить карточки: одной кнопкой"
-msgstr "一键设置显示哪些卡片以及卡片排列"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Калининград"
-msgstr "加里宁格勒"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Каналы 5 ГГц, которые нужно освобождать при обнаружении радара. Могут быть чище, но иногда переключаются сами."
-msgstr "检测到雷达时需要让出的 5 GHz 信道。可能更干净，但有时会自行切换。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Картинка работает в этом браузере. На роутер не сохранена: "
-msgstr "图片在当前浏览器可用，但未保存到路由器："
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Картинка сохранена и на роутере: она видна на входе в любом браузере."
-msgstr "图片已保存到路由器：任何浏览器登录时都能看到。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Карточка "
-msgstr "卡片 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Карточки"
-msgstr "卡片"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Карточки на входе"
-msgstr "登录页卡片"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Кбит/с"
-msgstr "Kbps"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Киев"
-msgstr "基辅"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Кнопка"
-msgstr "按钮"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Кнопки"
-msgstr "按钮"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Код"
-msgstr "编码"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Код повреждён."
-msgstr "代码已损坏。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Код скопирован."
-msgstr "代码已复制。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Код темы"
-msgstr "主题代码"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Кольца на плитках Обзора"
-msgstr "概览卡片色环"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Команда вернула ошибку "
-msgstr "命令返回错误 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Команда завершилась с ошибкой."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Компактная"
-msgstr "紧凑"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Компактные"
-msgstr "紧凑"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Конфетти"
-msgstr "彩带"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Копировать"
-msgstr "复制"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Копия на роутер пишется только после входа в LuCI."
-msgstr "副本只在登录 LuCI 后才会写入路由器。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Копия настроек"
-msgstr "设置同步"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Космос"
-msgstr "宇宙"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Краснодар"
-msgstr "克拉斯诺达尔"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Красноярск"
-msgstr "克拉斯诺亚尔斯克"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Красный"
-msgstr "红色"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Круги"
-msgstr "圆环"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Круглые"
-msgstr "圆润"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Крупнее"
-msgstr "更大"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Крупнее всего:"
-msgstr "大头："
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Крупные"
-msgstr "大号"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лава"
-msgstr "熔岩"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лента событий"
-msgstr "事件动态"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лепестки"
-msgstr "花瓣"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лес"
-msgstr "森林"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ливень"
-msgstr "倾盆大雨"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лимит в сутки, ГБ"
-msgstr "每日限额，GB"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лимит задан: интернет отключится до конца суток, когда устройство скачает "
-msgstr "限额已设置：当设备下载超过 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лимит трафика в сутки"
-msgstr "每日流量限额"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Лимит убран."
-msgstr "限额已解除。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Линейные"
-msgstr "线性"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Линия"
-msgstr "线条"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Листопад"
-msgstr "落叶"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Логическое разделение сети на изолированные сегменты на одних и тех же кабелях и портах."
-msgstr "在同一组线缆和端口上把网络逻辑划分为相互隔离的网段。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Локальная сеть дома: устройства, подключённые к роутеру кабелем или по Wi‑Fi."
-msgstr "家庭局域网：通过网线或 Wi-Fi 连接到路由器的设备。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "МБ"
-msgstr "MB"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Магазины и маркетплейсы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Магазины приложений"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Максимальный размер одного пакета в байтах. Обычно 1500, для PPPoE 1492. Слишком большое значение ломает часть сайтов."
-msgstr "单个数据包的最大字节数。通常为 1500，PPPoE 为 1492。过大会导致部分网站无法打开。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Маршрут определяется по доступным правилам маршрутизации. «Не определено» означает, что данных недостаточно; DoH/DoT и сторонний DNS могут ограничивать распознавание приложений."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Маска подсети"
-msgstr "子网掩码"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Масштаб узора"
-msgstr "图案缩放"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мбит/с"
-msgstr "Mbps"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Межсетевой экран"
-msgstr "防火墙"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Межсетевой экран: решает, какой трафик пропускать, а какой блокировать."
-msgstr "防火墙：决定放行或拦截哪些流量。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мельче"
-msgstr "更小"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Меняет, какие плитки видны, их порядок, число столбцов и размер карточек. Дальше всё можно подправить вручную."
-msgstr "可调整显示哪些卡片、排列顺序、列数和卡片大小，之后也可手动微调。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Мессенджеры и звонки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Месяц"
-msgstr "30 天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Минимал"
-msgstr "极简"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Минск"
-msgstr "明斯克"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Многострочное поле"
-msgstr "多行文本框"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Монитор ресурсов"
-msgstr "资源监控"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Моно"
-msgstr "等宽"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Москва"
-msgstr "莫斯科"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мост"
-msgstr "网桥"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мост (bridge)"
-msgstr "网桥（bridge）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мощный"
-msgstr "高性能"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мощный режим: сборщик замеряет каждые 15 секунд, доступны все функции. Для слабого роутера включите Lite в настройках монитора (LITE)."
-msgstr "高性能模式：收集器每 15 秒采样一次，全部功能可用。低性能路由器请在监控设置中开启 Lite（LITE）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Моё место"
-msgstr "我的位置"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мурманск"
-msgstr "摩尔曼斯克"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мягкие"
-msgstr "柔和"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Мягкий"
-msgstr "柔和"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "На роутер"
-msgstr "保存到路由器"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Наведите камеру телефона — он предложит подключиться. Пароль виден только вам и не покидает роутер."
-msgstr "用手机摄像头扫描——会提示连接。密码仅您可见，不会离开路由器。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нагрузка в норме"
-msgstr "负载正常"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нагрузка за 1 / 5 / 15 минут"
-msgstr "1 / 5 / 15 分钟负载"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нажмите ещё раз"
-msgstr "请再次点击"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нажмите на вкладку: активная подсвечивается акцентным цветом."
-msgstr "点击标签页：当前页以强调色高亮。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нажмите, чтобы открыть график"
-msgstr "点击查看图表"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Найти страницу"
-msgstr "搜索页面"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Найти устройство"
-msgstr "查找设备"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Накопитель"
-msgstr "存储设备"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Напрямую"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Настройки автоматически сохраняются на роутере и подтягиваются в других браузерах после входа в LuCI."
-msgstr "设置会自动保存到路由器，登录 LuCI 后在其他浏览器自动同步。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Настройки взяты с роутера."
-msgstr "已从路由器读取设置。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Настройки загружены."
-msgstr "设置已加载。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Настройки сохранены на роутере в "
-msgstr "设置已保存到路由器 "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не в сети"
-msgstr "离线"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не закрывайте страницу и не выключайте роутер."
-msgstr "请勿关闭页面或关闭路由器。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не определено"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не получилось"
-msgstr "操作失败"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не получилось выполнить действие (нет прав?)."
-msgstr "操作失败（没有权限？）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не получилось выполнить действие: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не получилось выполнить команду."
-msgstr "无法执行命令。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не получилось отправить сигнал."
-msgstr "无法发送唤醒信号。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не получилось прочитать картинку. Попробуйте PNG или JPG поменьше."
-msgstr "无法读取图片，请换用较小的 PNG 或 JPG。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не получилось уменьшить фото. Попробуйте другое."
-msgstr "无法缩小照片，请换一张试试。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не получилось: сервис погоды недоступен (в России может быть нужен VPN)."
-msgstr "获取失败：天气服务不可用（在俄罗斯可能需要 VPN）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не распознано"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не удалось загрузить журнал"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось загрузить список изменений (GitHub не ответил)."
-msgstr "无法加载变更列表（GitHub 无响应）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось запустить обновление."
-msgstr "无法启动更新。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось получить данные. Если вы только что обновили тему, выйдите и войдите в LuCI снова."
-msgstr "无法获取数据。如果刚更新过主题，请退出并重新登录 LuCI。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось получить погоду."
-msgstr "无法获取天气。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось получить список устройств. Если вы только что обновили тему, выйдите и войдите в LuCI снова."
-msgstr "无法获取设备列表。如果刚更新过主题，请退出并重新登录 LuCI。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не удалось проверить загруженный архив."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось проверить: GitHub не ответил или исчерпан лимит запросов. Попробуйте позже."
-msgstr "检查失败：GitHub 无响应或请求次数已达上限，请稍后再试。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не удалось прочитать выбранный файл."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось прочитать файл."
-msgstr "无法读取文件。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не удалось создать или скачать архив: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось сохранить на роутере"
-msgstr "无法保存到路由器"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Не удалось сохранить на роутере: нет связи."
-msgstr "无法保存到路由器：无连接。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Не удалось сохранить подпись в браузере."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Неделя"
-msgstr "7 天"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Недопустимый размер архива: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Недоступна"
-msgstr "不可用"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Неизв."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Неизвестная ошибка."
-msgstr "未知错误。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Неизвестно"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Неизвестное приложение"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Неизвестный маршрут"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Неон"
-msgstr "霓虹"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Несколько доменов"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Несколько точек доступа образуют одну Wi‑Fi сеть с бесшовным переходом между ними."
-msgstr "多个接入点组成同一个 Wi-Fi 网络，设备可在它们之间无缝漫游。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Нет DNS-имени"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет данных"
-msgstr "无数据"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет данных."
-msgstr "无数据。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет доступа к данным Wi‑Fi"
-msgstr "无权访问 Wi-Fi 数据"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет доступа к месту (нужен HTTPS и разрешение). Выберите город."
-msgstr "无法访问位置（需要 HTTPS 和定位权限），请选城市。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет доступа к настройкам Wi-Fi. Обновите пакет и перезайдите в LuCI."
-msgstr "无权访问 Wi-Fi 设置。请更新软件包并重新登录 LuCI。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет интернета"
-msgstr "无互联网"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет ответа от роутера. Выйдите и войдите в LuCI снова (права обновляются при входе)."
-msgstr "路由器无响应。请退出 LuCI 重新登录（权限在登录时刷新）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет ответа от роутера. Выйдите и войдите снова (права обновляются при входе)."
-msgstr "路由器无响应。请退出并重新登录（权限在登录时刷新）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет ответа от роутера. Обновите страницу и проверьте версию."
-msgstr "路由器无响应。请刷新页面并检查版本。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет ответа от роутера. Обновите тему и войдите в LuCI снова."
-msgstr "路由器无响应。请更新主题并重新登录 LuCI。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет прав на запуск обновления. Выйдите и войдите снова, затем повторите; если не помогло, обновите вручную (install-update.sh)."
-msgstr "没有权限启动更新。请退出并重新登录后重试；若仍不行，请手动更新（install-update.sh）。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Нет прав на резервное копирование. Выйдите и войдите в LuCI заново."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет связи"
-msgstr "无连接"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нет связи с интернетом"
-msgstr "无法连接互联网"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ниже"
-msgstr "下移"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нижний Новгород"
-msgstr "下诺夫哥罗德"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Никого нет"
-msgstr "无设备"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ничего не найдено"
-msgstr "未找到结果"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Новая версия адресов в интернете с гораздо большим пространством, чем IPv4."
-msgstr "互联网的新一代地址体系，可用地址空间远大于 IPv4。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Новое"
-msgstr "新功能"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Новое устройство в сети"
-msgstr "网络中有新设备"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Новосибирск"
-msgstr "新西伯利亚"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Новый год"
-msgstr "新年"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Новый стандарт защиты Wi‑Fi. Надёжнее WPA2, но старые устройства могут его не поддерживать."
-msgstr "新的 Wi-Fi 加密标准。比 WPA2 更安全，但旧设备可能不支持。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Новых устройств: %s. Последнее:"
-msgstr "共 %s 台新设备，最新："
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Норма"
-msgstr "正常"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ночной город"
-msgstr "夜城"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ночной лес"
-msgstr "夜林"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Ночь"
-msgstr "夜晚"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Нужно внимание"
-msgstr "需要注意"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "О теме"
-msgstr "关于"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обзор"
-msgstr "概览"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Облака и хранилища"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обновить"
-msgstr "刷新"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обновление Nightfall"
-msgstr "Nightfall 更新"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обновление не выполнено"
-msgstr "更新未完成"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обновление не запустилось."
-msgstr "更新未能启动。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обновление, судя по всему, установлено (роутер перезапустил службу). Войдите снова."
-msgstr "更新似乎已安装（路由器已重启服务），请重新登录。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обновлений: %s. Если страница дёргается, значит, что-то перерисовывается заметно."
-msgstr "已刷新 %s 次。如果页面闪烁，说明有元素在明显重绘。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обновлять каждые 5 секунд"
-msgstr "每 5 秒刷新"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обрабатываю картинку…"
-msgstr "正在处理图片…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обрабатываю фото…"
-msgstr "正在处理照片…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Общий IP (CDN)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Общий IP / CDN"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Объединяет несколько портов или сетей в одну, как будто они подключены к одному коммутатору."
-msgstr "把多个端口或网络合并为一个，效果如同接在同一台交换机上。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обычная"
-msgstr "普通"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обычное сообщение для пользователя."
-msgstr "普通的用户提示信息。"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обычные"
-msgstr "普通"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обычный"
-msgstr "标准"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Обычный размер. Нажмите, чтобы растянуть на всю ширину"
-msgstr "普通大小，点击拉伸至整行"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Один IP встретился у нескольких известных приложений. Трафик оставлен нераспознанным, чтобы не приписывать его неверному сервису."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Один столбец (карточки на всю ширину)"
-msgstr "单列（卡片占满宽度）"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Одноклассники"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Однотонный"
-msgstr "纯色"
-
-msgid "Окно убрано."
-msgstr "时段已移除。"
-
-msgid "Округлый"
-msgstr "圆润"
-
-msgid "Олива"
-msgstr "橄榄绿"
-
-msgid "Омск"
-msgstr "鄂木斯克"
-
-msgid "Онлайн"
-msgstr "在线"
-
-msgid "Оперативная память"
-msgstr "内存"
-
-msgid "Определяет, какая часть IP-адреса относится к сети, а какая к устройству. Чаще всего 255.255.255.0."
-msgstr "决定 IP 地址中哪部分属于网络、哪部分属于设备，最常见为 255.255.255.0。"
-
-msgid "Определяю…"
-msgstr "正在定位…"
-
-msgid "Оранжевый"
-msgstr "橙色"
-
-msgid "Орбиты"
-msgstr "轨道"
-
-msgid "Орхидея"
-msgstr "兰花紫"
-
-msgid "Осень"
-msgstr "秋日"
-
-msgid "Основа"
-msgstr "基调"
-
-msgid "Острые"
-msgstr "尖锐"
-
-msgid "Отдача"
-msgstr "上传"
-
-msgid "Отключать с"
-msgstr "断网起始"
-
-msgid "Отключить"
-msgstr "断开连接"
-
-msgid "Отключить интернет"
-msgstr "断开互联网"
-
-msgid "Открепить"
-msgstr "取消置顶"
-
-msgid "Откройте эту страницу на телефоне и на компьютере, в светлой и тёмной теме, и прокрутите до конца. Всё должно быть читаемо, без обрезанных и налезающих элементов."
-msgstr "请在手机和电脑上分别用浅色、深色主题打开本页并滚动到末尾。所有内容都应清晰可读，无截断或重叠。"
-
-msgid "Отличный"
-msgstr "优秀"
-
-msgid "Отложить"
-msgstr "稍后"
-
-msgid "Отметьте хотя бы один день недели."
-msgstr "请至少勾选一个星期。"
-
-msgid "Отправляю…"
-msgstr "正在发送…"
-
-msgid "Ошибка"
-msgstr "错误"
-
-msgid "Пакетов ↓/↑"
-msgstr "包数 ↓/↑"
-
-msgid "Память"
-msgstr "内存"
-
-msgid "Память "
-msgstr "内存 "
-
-msgid "Память, %"
-msgstr "内存，%"
-
-msgid "Панель обновлена"
-msgstr "面板已更新"
-
-msgid "Пароль"
-msgstr "密码"
-
-msgid "Пароль не задан в настройках (возможно, радиус-сервер)."
-msgstr "设置中未配置密码（可能使用了 RADIUS 服务器）。"
-
-msgid "Пастель"
-msgstr "粉彩"
-
-msgid "Первый вариант"
-msgstr "第一个选项"
-
-msgid "Переводит имена сайтов в IP-адреса. Если DNS не отвечает, сайты не открываются, хотя интернет есть."
-msgstr "把网站域名解析为 IP 地址。DNS 无响应时，即使有网络也无法打开网站。"
-
-msgid "Перезагрузить роутер"
-msgstr "重启路由器"
-
-msgid "Перезапускаю Wi‑Fi… устройства переподключатся сами."
-msgstr "正在重启 Wi-Fi…设备会自动重连。"
-
-msgid "Перезапустить Wi‑Fi"
-msgstr "重启 Wi-Fi"
-
-msgid "Перезапустить сессию"
-msgstr "重新登录会话"
-
-msgid "Переименовать «"
-msgstr "重命名“"
-
-msgid "Переключатель"
-msgstr "开关"
-
-msgid "Перелив"
-msgstr "渐变"
-
-msgid "Переместить карточку «"
-msgstr "移动卡片“"
-
-msgid "Период"
-msgstr "周期"
-
-msgid "Пермь"
-msgstr "彼尔姆"
-
-msgid "Персонализация"
-msgstr "个性化"
-
-msgid "Пинг "
-msgstr "延迟 "
-
-msgid "Плитки «Сейчас»: показ и порядок"
-msgstr "“当前”卡片：显示与顺序"
-
-msgid "Плоский"
-msgstr "扁平"
-
-msgid "Плотность"
-msgstr "密度"
-
-msgid "Плотность стекла"
-msgstr "玻璃浓度"
-
-msgid "Плохой"
-msgstr "差"
-
-msgid "Пн"
-msgstr "周一"
-
-msgid "По времени"
-msgstr "随时间"
-
-msgid "По дням (скачано + отдано)"
-msgstr "按天（下载 + 上传）"
-
-msgid "По расписанию"
-msgstr "按计划"
-
-msgid "По умолчанию"
-msgstr "默认"
-
-msgid "Погода"
-msgstr "天气"
-
-msgid "Погода для фона"
-msgstr "天气背景"
-
-msgid "Подводный мир"
-msgstr "海底世界"
-
-msgid "Поделиться темой"
-msgstr "分享主题"
-
-msgid "Подключён"
-msgstr "已连接"
-
-msgid "Подключённые клиенты (имитация опроса)"
-msgstr "已连接客户端（模拟轮询）"
-
-msgid "Подключённые клиенты (как на странице Wi-Fi)"
-msgstr "已连接客户端（同 Wi-Fi 页面）"
-
-msgid "Подключённые флешки и SD-карты, на которые можно сохранять историю: Монитор → История → «Накопители»."
-msgstr "已连接的 U 盘和 SD 卡，可用于保存历史：监控 → 历史 → “存储设备”。"
-
-msgid "Подпись под полем."
-msgstr "字段下方的说明文字。"
-
-msgid "Подсказки по терминам"
-msgstr "术语提示"
-
-msgid "Пока мало данных за этот период."
-msgstr "该时段数据还很少。"
-
-msgid "Пока пусто"
-msgstr "暂无内容"
-
-msgid "Пока тихо"
-msgstr "暂无流量"
-
-msgid "Показать ещё "
-msgstr "再显示 "
-
-msgid "Показать значки перемещения, закрепления и размера на карточках"
-msgstr "在卡片上显示移动、固定和大小图标"
-
-msgid "Показать код моей темы"
-msgstr "显示我的主题代码"
-
-msgid "Показать окно"
-msgstr "显示窗口"
-
-msgid "Показать уведомление"
-msgstr "显示通知"
-
-msgid "Показать устройства"
-msgstr "显示设备"
-
-msgid "Показывать «%s»"
-msgstr "显示“%s”"
-
-msgid "Полноэкранное табло: время, скорость, пинг, нагрузка"
-msgstr "全屏仪表板：时间、速率、Ping、负载"
-
-msgid "Полный журнал обрывов и перезагрузок: Монитор ресурсов → История."
-msgstr "完整断线与重启日志：资源监控 → 历史。"
-
-msgid "Полоса"
-msgstr "进度条"
-
-msgid "Полоса «Сейчас»"
-msgstr "“当前”信息条"
-
-msgid "Полоса состояния интернета"
-msgstr "互联网状态条"
-
-msgid "Понятно"
-msgstr "知道了"
-
-msgid "Пороги цвета плиток"
-msgstr "卡片颜色阈值"
-
-msgid "Порядок плиток «Сейчас»"
-msgstr "“当前”卡片顺序"
-
-msgid "После включения сеть появится через несколько секунд. Сама выключится по таймеру."
-msgstr "开启后网络几秒钟内出现，到时自动关闭。"
-
-msgid "После обновления темы выйдите из LuCI и войдите заново, затем выполните: /etc/init.d/rpcd restart"
-msgstr "更新主题后请退出 LuCI 重新登录，然后执行：/etc/init.d/rpcd restart"
-
-msgid "Последние перезагрузки"
-msgstr "最近重启"
-
-msgid "Последний замер"
-msgstr "最近一次测量"
-
-msgid "Постоянное имя для роутера, даже если провайдер меняет внешний IP-адрес."
-msgstr "即使运营商更换外网 IP，路由器仍可使用的固定域名。"
-
-msgid "Потери"
-msgstr "丢包"
-
-msgid "Потери "
-msgstr "丢包 "
-
-msgid "Потери пакетов"
-msgstr "丢包"
-
-msgid "Потяните, чтобы изменить размер. Двойное нажатие сбрасывает."
-msgstr "拖动调整大小，双击重置。"
-
-msgid "Потяните, чтобы переместить карточку (или нажмите ↑ ↓ на этом значке)"
-msgstr "拖动以移动卡片（或点击此图标后按 ↑ ↓）"
-
-msgid "Предупреждение"
-msgstr "警告"
-
-msgid "Приложение: в Chrome и Edge установка работает по HTTPS, на iPhone — «Поделиться → На экран Домой»."
-msgstr "提示：Chrome 和 Edge 需通过 HTTPS 安装；iPhone 请用“分享 → 添加到主屏幕”。"
-
-msgid "Применить код"
-msgstr "应用代码"
-
-msgid "Приоритизация трафика: например, звонки и игры получают канал раньше загрузок."
-msgstr "流量优先级：例如通话和游戏比大文件下载更先获得带宽。"
-
-msgid "Проблемы"
-msgstr "存在问题"
-
-msgid "Проверить"
-msgstr "检查"
-
-msgid "Проверить сейчас"
-msgstr "立即检查"
-
-msgid "Проверять обновления раз в неделю"
-msgstr "每周检查更新"
-
-msgid "Проверяю…"
-msgstr "检查中…"
-
-msgid "Процессор"
-msgstr "处理器"
-
-msgid "Процессор "
-msgstr "处理器 "
-
-msgid "Процессор, %"
-msgstr "CPU，%"
-
-msgid "Прочее"
-msgstr "其他"
-
-msgid "Прошивка"
-msgstr "固件"
-
-msgid "Пт"
-msgstr "周五"
-
-msgid "Пузыри"
-msgstr "气泡"
-
-msgid "Работает без перезагрузки"
-msgstr "无需重启即可生效"
-
-msgid "Разделы"
-msgstr "栏目"
-
-msgid "Размер карточек"
-msgstr "卡片大小"
-
-msgid "Размер карточки «"
-msgstr "卡片大小“"
-
-msgid "Размер текста"
-msgstr "文字大小"
-
-msgid "Размытие"
-msgstr "模糊"
-
-msgid "Размытие стекла"
-msgstr "玻璃模糊"
-
-msgid "Раскладка «Сейчас»"
-msgstr "“当前”卡片布局"
-
-msgid "Раскладка «Сейчас» одной кнопкой"
-msgstr "一键设置“当前”布局"
-
-msgid "Раскладка карточек"
-msgstr "卡片布局"
-
-msgid "Раскладка:"
-msgstr "布局："
-
-msgid "Расписание сохранено."
-msgstr "计划已保存。"
-
-msgid "Расписание убрано."
-msgstr "定时规则已移除。"
-
-msgid "Распространённый стандарт защиты Wi‑Fi паролем. Подходит почти всем устройствам."
-msgstr "常见的 Wi-Fi 密码加密标准，几乎所有设备都支持。"
-
-msgid "Редактор темы"
-msgstr "主题编辑器"
-
-msgid "Режим"
-msgstr "模式"
-
-msgid "Режим Lite бережёт слабый роутер: журнал DNS и разбор по приложениям не ведутся. Чтобы вернуть учёт, выключите Lite в настройках монитора (LITE=0)."
-msgstr "Lite 模式为低性能路由器节能：不记录 DNS 日志也不做应用统计。要恢复统计，请在监控设置中关闭 Lite（LITE=0）。"
-
-msgid "Режим Lite: сборщик замеряет раз в 60 секунд, без учёта по приложениям и истории Wi‑Fi. Меняется в «Монитор ресурсов» → настройки (LITE)."
-msgstr "Lite 模式：收集器每 60 秒采样一次，不含应用统计和 Wi-Fi 历史。在“资源监控 → 设置”中更改（LITE）。"
-
-msgid "Режим раскладки: потяните ⋮⋮ за заголовок карточки, чтобы переместить её; значки рядом закрепляют карточку и меняют её размер; уголок растягивает. Закончив, нажмите «Вид → Готово»."
-msgstr "布局模式：拖动卡片标题栏的 ⋮⋮ 可移动卡片；旁边的图标用于固定和调整大小，角落可拉伸。完成后点击“外观 → 完成”。"
-
-msgid "Режим: "
-msgstr "模式："
-
-msgid "Решает, какой трафик пропускать, а какой блокировать."
-msgstr "决定放行或拦截哪些流量。"
-
-msgid "Розовый"
-msgstr "粉色"
-
-msgid "Ростов-на-Дону"
-msgstr "顿河畔罗斯托夫"
-
-msgid "Роутер"
-msgstr "路由器"
-
-msgid "Роутер заново проверит, кто сейчас подключён: Wi-Fi по подключению к точке доступа, кабельные по ответу на запрос ARP"
-msgstr "路由器将重新检查当前在线设备：Wi-Fi 按接入点连接判断，有线按 ARP 应答判断"
-
-msgid "Роутер направляет сигнал Wi‑Fi в сторону устройства, улучшая скорость и дальность."
-msgstr "路由器把 Wi-Fi 信号定向发往设备，可提升速度和覆盖距离。"
-
-msgid "Роутер перезагружается… страница обновится сама, когда он вернётся."
-msgstr "路由器正在重启…恢复后页面会自动刷新。"
-
-msgid "Роутер сам скачает и установит обновление, проверит подпись и откатит при ошибке. После установки нужно войти в LuCI заново."
-msgstr "路由器将自动下载并安装更新、校验签名，失败时回滚。安装完成后需重新登录 LuCI。"
-
-msgid "Роутер сопоставит адреса соединений с именами сайтов из DNS-запросов и покажет, кто сколько скачал. Для этого будет включён журнал DNS в dnsmasq: он пишется в память роутера (не на диск) и обрезается до 1 МБ. Выключить можно здесь же."
-msgstr "路由器会把连接地址与 DNS 请求中的域名对应起来，显示各设备下载了多少。为此将启用 dnsmasq 的 DNS 日志：只写入路由器内存（不写磁盘），上限 1 MB，可随时在此关闭。"
-
-msgid "С засечками"
-msgstr "衬线"
-
-msgid "С правилами"
-msgstr "含规则"
-
-msgid "С роутера"
-msgstr "从路由器读取"
-
-msgid "Сакура"
-msgstr "樱花"
-
-msgid "Самара"
-msgstr "萨马拉"
-
-msgid "Санкт-Петербург"
-msgstr "圣彼得堡"
-
-msgid "Саратов"
-msgstr "萨拉托夫"
-
-msgid "Сб"
-msgstr "周六"
-
-msgid "Сбор истории не запущен."
-msgstr "历史收集未运行。"
-
-msgid "Сбор статистики по устройствам не запущен."
-msgstr "设备统计收集未运行。"
-
-msgid "Сборщик истории не запущен: графика нет."
-msgstr "历史收集器未运行：无图表数据。"
-
-msgid "Сборщик статистики не запущен или не обновлён до версии с учётом приложений."
-msgstr "统计收集器未运行，或版本过旧不支持应用统计。"
-
-msgid "Сбросить всё"
-msgstr "全部重置"
-
-msgid "Сбросить пороги"
-msgstr "重置阈值"
-
-msgid "Сбросить порядок карточек"
-msgstr "重置卡片顺序"
-
-msgid "Сбросить свою тему"
-msgstr "重置自定义主题"
-
-msgid "Сбросить: "
-msgstr "重置："
-
-msgid "Свайп между вкладками страницы"
-msgstr "页面标签间滑动"
-
-msgid "Свернуть / развернуть меню"
-msgstr "收起 / 展开菜单"
-
-msgid "Свернуть меню"
-msgstr "收起菜单"
-
-msgid "Сверху самые слабые. Цвет полосы: чем длиннее, тем лучше сигнал. График по часам: Монитор → История → «Сигнал Wi‑Fi по часам»."
-msgstr "最弱的排在最上面。色条越长信号越好。按小时图表：监控 → 历史 → “Wi-Fi 信号按小时”。"
-
-msgid "Светлая"
-msgstr "浅色"
-
-msgid "Светлая основа"
-msgstr "浅色基调"
-
-msgid "Светлая с"
-msgstr "浅色自"
-
-msgid "Светлое"
-msgstr "浅色"
-
-msgid "Светлячки"
-msgstr "萤火虫"
-
-msgid "Свободно во флеш-памяти"
-msgstr "闪存可用空间"
-
-msgid "Сводка о роутере"
-msgstr "路由器摘要"
-
-msgid "Свой цвет"
-msgstr "自定义颜色"
-
-msgid "Своя картинка на входе"
-msgstr "登录页自定义图片"
-
-msgid "Своё имя"
-msgstr "自定义名称"
-
-msgid "Своё имя устройства"
-msgstr "自定义设备名"
-
-msgid "Своё фото"
-msgstr "自定义照片"
-
-msgid "Своё фото на фоне входа"
-msgstr "登录页自定义背景照片"
-
-msgid "Свёрнута. Нажмите, чтобы вернуть обычный размер"
-msgstr "已收起，点击恢复普通大小"
-
-msgid "Свёрнутое меню (значки)"
-msgstr "收起菜单（图标）"
-
-msgid "Сглаживать линии графиков"
-msgstr "平滑图表曲线"
-
-msgid "Сегодня"
-msgstr "今天"
-
-msgid "Сейчас"
-msgstr "当前"
-
-msgid "Сейчас нет заметного трафика от устройств."
-msgstr "当前没有明显的设备流量。"
-
-msgid "Сейчас по Wi‑Fi никто не подключён."
-msgstr "当前没有 Wi-Fi 客户端连接。"
-
-msgid "Сейчас: "
-msgstr "当前："
-
-msgid "Сети Wi-Fi не найдены."
-msgstr "未找到 Wi-Fi 网络。"
-
-msgid "Сетка"
-msgstr "网格"
-
-msgid "Сетка на графиках"
-msgstr "图表网格"
-
-msgid "Сеть"
-msgstr "网络"
-
-msgid "Сигнал"
-msgstr "信号"
-
-msgid "Сигнал / Шум"
-msgstr "信号 / 噪声"
-
-msgid "Сигнал Wi‑Fi"
-msgstr "Wi-Fi 信号"
-
-msgid "Синий (по умолчанию)"
-msgstr "蓝色（默认）"
-
-msgid "Синтвейв"
-msgstr "合成波"
-
-msgid "Синхронизация времени через интернет. Нужна для журналов и сертификатов."
-msgstr "通过互联网校时，日志和证书都需要准确时间。"
-
-msgid "Системный"
-msgstr "系统字体"
-
-msgid "Сколько «прыжков» через роутеры может пройти пакет, прежде чем будет отброшен."
-msgstr "数据包在被丢弃前最多可经过的路由器跳数。"
-
-msgid "Сколько столбцов карточек на «Обзоре»; карточки плотно, без пустых мест"
-msgstr "概览页卡片的列数；卡片紧凑排列，无空位"
-
-msgid "Сколько трафика у YouTube, Telegram и других"
-msgstr "YouTube、Telegram 等各占多少流量"
-
-msgid "Скопируйте код и отправьте: на другом роутере вставьте его сюда и нажмите «Применить код»."
-msgstr "复制代码发给他人：在另一台路由器粘贴到此处并点击“应用代码”。"
-
-msgid "Скорость за последние минуты"
-msgstr "最近几分钟速率"
-
-msgid "Скорость изменения температуры за последние "
-msgstr "最近 "
-
-msgid "Скорость приёма / Скорость передачи"
-msgstr "接收速率 / 发送速率"
-
-msgid "Скорость сейчас"
-msgstr "当前速率"
-
-msgid "Скорость ↑"
-msgstr "速率 ↑"
-
-msgid "Скорость ↓"
-msgstr "速率 ↓"
-
-msgid "Скругление углов"
-msgstr "圆角"
-
-msgid "Скругление, пикселей"
-msgstr "圆角，像素"
-
-msgid "Скрыть"
-msgstr "收起"
-
-msgid "Скрыть журнал"
-msgstr "隐藏日志"
-
-msgid "Слабый"
-msgstr "弱"
-
-msgid "Слишком длинные данные"
-msgstr "数据过长"
-
-msgid "Служба, которая автоматически выдаёт устройствам IP-адрес, шлюз и DNS при подключении к сети."
-msgstr "设备接入网络时自动分配 IP 地址、网关和 DNS 的服务。"
-
-msgid "Снег"
-msgstr "雪花"
-
-msgid "Собираю данные…"
-msgstr "正在收集数据…"
-
-msgid "Событий пока не было."
-msgstr "暂无事件。"
-
-msgid "Соединений"
-msgstr "连接数"
-
-msgid "Соединения"
-msgstr "连接数"
-
-msgid "Созвездия"
-msgstr "星座"
-
-msgid "Сопоставляет IP-адреса и MAC-адреса устройств в локальной сети."
-msgstr "在局域网中建立 IP 地址与 MAC 地址的对应关系。"
-
-msgid "Состояние"
-msgstr "状态"
-
-msgid "Состояние роутера"
-msgstr "路由器状态"
-
-msgid "Сохранить"
-msgstr "保存"
-
-msgid "Сочи"
-msgstr "索契"
-
-msgid "Список (select)"
-msgstr "下拉列表（select）"
-
-msgid "Список изменений для этой версии не найден."
-msgstr "未找到该版本的变更列表。"
-
-msgid "Способ подключения к провайдеру по логину и паролю. Часто встречается у DSL и некоторых оптоволоконных провайдеров."
-msgstr "使用账号密码接入运营商的方式，常见于 DSL 及部分光纤宽带。"
-
-msgid "Ср"
-msgstr "周三"
-
-msgid "Средние"
-msgstr "适中"
-
-msgid "Средний"
-msgstr "平均"
-
-msgid "Стандарт"
-msgstr "标准"
-
-msgid "Стекло и размытие"
-msgstr "玻璃与模糊"
-
-msgid "Стиль"
-msgstr "风格"
-
-msgid "Столбики"
-msgstr "柱状"
-
-msgid "Столбцов (без пустых мест)"
-msgstr "多列（无空位）"
-
-msgid "Столбцы, раскладка, порядок карточек, QR Wi-Fi"
-msgstr "列数、布局、卡片顺序、Wi-Fi 二维码"
-
-msgid "Столбцы:"
-msgstr "列数："
-
-msgid "Страница релизов"
-msgstr "发布页面"
-
-msgid "Строитель (Яковлевский р-н)"
-msgstr "斯特罗伊捷利（雅科夫列沃区）"
-
-msgid "Ступени"
-msgstr "阶梯"
-
-msgid "Сутки"
-msgstr "24 小时"
-
-msgid "Счётчики пока не накопились."
-msgstr "计数器尚未积累数据。"
-
-msgid "ТБ"
-msgstr "TB"
-
-msgid "Таблица"
-msgstr "表格"
-
-msgid "Табло"
-msgstr "仪表板"
-
-msgid "Так выглядит карточка"
-msgstr "卡片效果预览"
-
-msgid "Так выглядят модальные окна."
-msgstr "模态窗口的外观。"
-
-msgid "Текст"
-msgstr "文字"
-
-msgid "Текст, ссылки и кнопки в выбранных цветах."
-msgstr "所选颜色的文字、链接和按钮效果。"
-
-msgid "Текстовое поле"
-msgstr "文本框"
-
-msgid "Тема"
-msgstr "主题"
-
-msgid "Тема применена."
-msgstr "主题已应用。"
-
-msgid "Тема: "
-msgstr "主题："
-
-msgid "Температура"
-msgstr "温度"
-
-msgid "Температура "
-msgstr "温度 "
-
-msgid "Температура, °C"
-msgstr "温度，°C"
-
-msgid "Температуры"
-msgstr "温度"
-
-msgid "Тени карточек"
-msgstr "卡片阴影"
-
-msgid "Тепло"
-msgstr "偏热"
-
-msgid "Тепло "
-msgstr "偏热 "
-
-msgid "Тестовое окно"
-msgstr "测试窗口"
-
-msgid "Тестовое уведомление"
-msgstr "测试通知"
-
-msgid "Толстая"
-msgstr "粗"
-
-msgid "Толщина линии"
-msgstr "线条粗细"
-
-msgid "Тон стекла"
-msgstr "玻璃色调"
-
-msgid "Тонкая"
-msgstr "细"
-
-msgid "Топ клиентов"
-msgstr "热门客户端"
-
-msgid "Точка доступа \"2.4 GHz\" (phy0-ap0)"
-msgstr "接入点 “2.4 GHz”（phy0-ap0）"
-
-msgid "Точка доступа \"5 GHz\" (phy1-ap0)"
-msgstr "接入点 “5 GHz”（phy1-ap0）"
-
-msgid "Точки"
-msgstr "圆点"
-
-msgid "Точно перезагрузить?"
-msgstr "确定要重启吗？"
-
-msgid "Трансляция адресов: все устройства дома выходят в интернет под одним внешним адресом роутера."
-msgstr "网络地址转换：家中所有设备通过路由器的同一个外网地址访问互联网。"
-
-msgid "Трафик"
-msgstr "流量"
-
-msgid "Трафик WAN"
-msgstr "WAN 流量"
-
-msgid "Трафик за сутки"
-msgstr "24 小时流量"
-
-msgid "Трафик по приложениям"
-msgstr "应用流量"
-
-msgid "Трафик по часам за сутки"
-msgstr "24 小时逐时流量"
-
-msgid "Требует внимания"
-msgstr "需要关注"
-
-msgid "Третий вариант, подлиннее"
-msgstr "第三个选项（更长）"
-
-msgid "Туман"
-msgstr "雾"
-
-msgid "Туманные горы"
-msgstr "雾中群山"
-
-msgid "Тюмень"
-msgstr "秋明"
-
-msgid "Тёмная"
-msgstr "深色"
-
-msgid "Тёмная основа"
-msgstr "深色基调"
-
-msgid "Тёмная по расписанию"
-msgstr "按计划深色"
-
-msgid "Тёмная с"
-msgstr "深色自"
-
-msgid "Тёмное"
-msgstr "深色"
-
-msgid "Тёплые"
-msgstr "暖色"
-
-msgid "Убрать"
-msgstr "移除"
-
-msgid "Убрать всё расписание"
-msgstr "清除所有定时规则"
-
-msgid "Уведомления"
-msgstr "通知"
-
-msgid "Удалить"
-msgstr "删除"
-
-msgid "Удалённый доступ"
-msgstr "远程访问"
-
-msgid "Улучшено"
-msgstr "改进"
-
-msgid "Умное управление очередями, снижает задержку под нагрузкой (bufferbloat)."
-msgstr "智能队列管理，可降低高负载下的延迟（bufferbloat）。"
-
-msgid "Уникальный адрес сетевой карты устройства. По нему роутер отличает одно устройство от другого."
-msgstr "网卡的唯一地址，路由器据此区分不同设备。"
-
-msgid "Установить как приложение"
-msgstr "安装为应用"
-
-msgid "Установлена последняя версия (%s)."
-msgstr "已是最新版本（%s）。"
-
-msgid "Установлено."
-msgstr "已安装。"
-
-msgid "Устройств в сети"
-msgstr "网络设备数"
-
-msgid "Устройств не видно."
-msgstr "没有发现设备。"
-
-msgid "Устройство"
-msgstr "设备"
-
-msgid "Устройство, для которого открыты все входящие соединения. Используйте с осторожностью."
-msgstr "对所有入站连接完全放行的设备，请谨慎使用。"
-
-msgid "Устройству отключается выход в интернет (по MAC-адресу). Роутер и локальная сеть остаются доступными, поэтому вернуть доступ можно всегда. Устройства со «случайным» Wi-Fi адресом лучше отключить в настройках самого телефона. То же можно делать кнопками в Telegram-боте."
-msgstr "将按 MAC 地址断开该设备的互联网访问。路由器和局域网仍可访问，因此随时可以恢复。使用“随机”Wi-Fi 地址的设备建议在手机自身设置中关闭。Telegram 机器人中也有相同按钮。"
-
-msgid "Уфа"
-msgstr "乌法"
-
-msgid "Учёт по приложениям выключен режимом Lite"
-msgstr "Lite 模式已关闭应用统计"
-
-msgid "Файл nightfall-settings.json сохранён."
-msgstr "文件 nightfall-settings.json 已保存。"
-
-msgid "Файл слишком большой для файла настроек."
-msgstr "文件过大，无法作为设置文件。"
-
-msgid "Файрвол"
-msgstr "防火墙"
-
-msgid "Фиолетовый"
-msgstr "紫色"
-
-msgid "Флеш-память (настройки и пакеты)"
-msgstr "闪存（设置和软件包）"
-
-msgid "Фон"
-msgstr "背景"
-
-msgid "Фон входа"
-msgstr "登录页背景"
-
-msgid "Фон меняется по погоде у вас: солнце, облака, дождь, снег, туман, гроза. Выберите город или введите координаты. Данные берутся в вашем браузере из бесплатных сервисов Open-Meteo и wttr.in, регистрация не нужна, роутер ничего не отправляет. Если оба закрыты у вашего провайдера, нужен VPN на устройстве."
-msgstr "背景随当地天气变化：晴、云、雨、雪、雾、雷暴。请选择城市或输入坐标。数据由浏览器从免费的 Open-Meteo 和 wttr.in 获取，无需注册，路由器不上传任何信息。若运营商屏蔽了这两个服务，需要在设备上使用 VPN。"
-
-msgid "Фон страницы"
-msgstr "页面背景"
-
-msgid "Форма"
-msgstr "表单"
-
-msgid "Фото работает в этом браузере. На роутер не сохранено: "
-msgstr "照片在当前浏览器可用，但未保存到路由器："
-
-msgid "Фото сохранено и на роутере: оно видно на входе в любом браузере."
-msgstr "照片已保存到路由器：任何浏览器登录时都能看到。"
-
-msgid "Хабаровск"
-msgstr "哈巴罗夫斯克"
-
-msgid "Холодные"
-msgstr "冷色"
-
-msgid "Хороший"
-msgstr "良好"
-
-msgid "Хост"
-msgstr "主机"
-
-msgid "Хранилище"
-msgstr "存储"
-
-msgid "Худший"
-msgstr "最差"
-
-msgid "Цвет акцента"
-msgstr "强调色"
-
-msgid "Цвет линии по нагрузке (зелёный, жёлтый, красный)"
-msgstr "按负载变色（绿、黄、红）"
-
-msgid "Цвета графиков"
-msgstr "图表配色"
-
-msgid "Цветные метки"
-msgstr "彩色标记"
-
-msgid "Час"
-msgstr "1 小时"
-
-msgid "Частицы"
-msgstr "粒子"
-
-msgid "Частный адрес Wi-Fi: у телефона он может меняться."
-msgstr "Wi-Fi 私有地址：手机上可能会变化。"
-
-msgid "Часы и дата"
-msgstr "时钟与日期"
-
-msgid "Челябинск"
-msgstr "车里雅宾斯克"
-
-msgid "Читаю журнал…"
-msgstr "正在读取日志…"
-
-msgid "Чт"
-msgstr "周四"
-
-msgid "Что изменится"
-msgstr "变更内容"
-
-msgid "Что нового"
-msgstr "更新内容"
-
-msgid "Что показывать на «Обзоре»"
-msgstr "概览页显示内容"
-
-msgid "Что-то требует внимания, но не критично."
-msgstr "有事项需要注意，但不严重。"
-
-msgid "Широкая. Нажмите, чтобы свернуть"
-msgstr "已拉宽，点击收起"
-
-msgid "Широта"
-msgstr "纬度"
-
-msgid "Шлюз"
-msgstr "网关"
-
-msgid "Шрифт"
-msgstr "字体"
-
-msgid "Шум"
-msgstr "噪声"
-
-msgid "Экран входа"
-msgstr "登录页"
-
-msgid "Это моё"
-msgstr "这是我的设备"
-
-msgid "Это не код темы Nightfall (он начинается с NF1:)."
-msgstr "这不是 Nightfall 主题代码（应以 NF1: 开头）。"
-
-msgid "Это не файл настроек Nightfall."
-msgstr "这不是 Nightfall 设置文件。"
-
-msgid "Яндекс"
-msgstr "Yandex"
-
-msgid "Яркие"
-msgstr "鲜艳"
-
-msgid "Ярославль"
-msgstr "雅罗斯拉夫尔"
-
-msgid "без пароля"
-msgstr "无密码"
-
-msgid "бит/с"
-msgstr "bps"
-
-msgid "блокировки, лимиты и расписание"
-msgstr "屏蔽、限额与计划"
-
-msgid "будни"
-msgstr "工作日"
-
-msgid "в сети"
-msgstr "在线"
-
-msgid "в сети · Wi-Fi"
-msgstr "在线 · Wi-Fi"
-
-msgid "важно"
-msgstr "重要"
-
-msgid "включена до "
-msgstr "启用至 "
-
-msgid "включена, без таймера"
-msgstr "已启用，无定时"
-
-msgid "возвращён"
-msgstr "已恢复"
-
-msgid "выключена"
-msgstr "已关闭"
-
-msgid "выходные"
-msgstr "周末"
-
-msgid "дБм"
-msgstr "dBm"
-
-msgid "до"
-msgstr "到"
-
-msgid "до шлюза "
-msgstr "到网关 "
-
-msgid "за "
-msgstr "近"
-
-msgid "за день"
-msgstr "当日"
-
-msgid "значение"
-msgstr "值"
-
-msgid "из "
-msgstr "共 "
-
-msgid "интернет работает"
-msgstr "互联网正常"
-
-msgid "исправлено"
-msgstr "修复"
-
-msgid "история не собирается"
-msgstr "历史未采集"
-
-msgid "каждый день"
-msgstr "每天"
-
-msgid "лимит исчерпан"
-msgstr "限额已用完"
-
-msgid "макс"
-msgstr "最大"
-
-msgid "маска"
-msgstr "掩码"
-
-msgid "мин"
-msgstr "分"
-
-msgid "мост"
-msgstr "桥接"
-
-msgid "мс"
-msgstr "毫秒"
-
-msgid "нагрузка "
-msgstr "负载 "
-
-msgid "не в сети"
-msgstr "离线"
-
-msgid "нет данных"
-msgstr "无数据"
-
-msgid "нет датчика"
-msgstr "无传感器"
-
-msgid "нет замеров за этот период"
-msgstr "该时段无记录"
-
-msgid "нет клиентов Wi‑Fi"
-msgstr "无 Wi-Fi 客户端"
-
-msgid "нет прав: выйдите и войдите в LuCI заново"
-msgstr "没有权限：请退出 LuCI 重新登录"
-
-msgid "нет связи"
-msgstr "无连接"
-
-msgid "нет связи с интернетом"
-msgstr "无法连接互联网"
-
-msgid "нет сессии"
-msgstr "无会话"
-
-msgid "новое"
-msgstr "新功能"
-
-msgid "объём по приложениям за сутки"
-msgstr "24 小时应用流量"
-
-msgid "отключено"
-msgstr "已断开"
-
-msgid "отключён"
-msgstr "已断开"
-
-msgid "отлично"
-msgstr "优秀"
-
-msgid "очень-длинное-имя-устройства-без-пробелов.example.org"
-msgstr "超长设备名无空格示例.example.org"
-
-msgid "ошибка rpc"
-msgstr "rpc 错误"
-
-msgid "память "
-msgstr "内存 "
-
-msgid "память заполнена на "
-msgstr "内存占用 "
-
-msgid "перегрев "
-msgstr "过热 "
-
-msgid "перезагрузка"
-msgstr "重启"
-
-msgid "пинг "
-msgstr "延迟 "
-
-msgid "плохо"
-msgstr "差"
-
-msgid "по расписанию"
-msgstr "按计划"
-
-msgid "подключено по Wi‑Fi"
-msgstr "已通过 Wi-Fi 连接"
-
-msgid "потери в среднем"
-msgstr "平均丢包"
-
-msgid "потери пакетов "
-msgstr "丢包 "
-
-msgid "проверено в "
-msgstr "检查于 "
-
-msgid "процессор"
-msgstr "处理器"
-
-msgid "процессор "
-msgstr "处理器 "
-
-msgid "прямые адреса без имени"
-msgstr "无域名的直接 IP"
-
-msgid "работает"
-msgstr "运行中"
-
-msgid "режим, аптайм, версии"
-msgstr "模式、运行时间、版本"
-
-msgid "роутер не ответил (установлен ли пакет монитора nightfall?)"
-msgstr "路由器无响应（是否已安装 nightfall 监控包？）"
-
-msgid "роутер не принял картинку (после обновления выйдите и войдите в LuCI снова)"
-msgstr "路由器未接受图片（更新后请退出并重新登录 LuCI）"
-
-msgid "светлая с"
-msgstr "浅色自"
-
-msgid "свободно "
-msgstr "可用 "
-
-msgid "слабовато"
-msgstr "较弱"
-
-msgid "средн."
-msgstr "平均"
-
-msgid "строка 1\\nстрока 2"
-msgstr "第 1 行\n第 2 行"
-
-msgid "считаю…"
-msgstr "计算中…"
-
-msgid "счётчики не накоплены"
-msgstr "计数器未积累数据"
-
-msgid "температура "
-msgstr "温度 "
-
-msgid "улучшено"
-msgstr "改进"
-
-msgid "хорошо"
-msgstr "良好"
-
-msgid "худший "
-msgstr "最差 "
-
-msgid "частный MAC"
-msgstr "随机 MAC"
-
-msgid "шлюз"
-msgstr "网关"
-
-msgid "— пусто —"
-msgstr "— 空 —"
-
-msgid "→ стабильно"
-msgstr "→ 平稳"
-
-msgid "⚙ Вид ▾"
-msgstr "⚙ 外观 ▾"
-
-msgid "🎨 Редактор своей темы"
-msgstr "🎨 自定义主题编辑器"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 
 msgid "Океан"
-msgstr "海洋"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Окно убрано."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Округлый"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Олива"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Омск"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Онлайн"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Оперативная память"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Определяет, какая часть IP-адреса относится к сети, а какая к устройству. Чаще всего 255.255.255.0."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Определяю…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Оранжевый"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Орбиты"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Орхидея"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Осень"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Основа"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Острые"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отдача"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отключать с"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отключить"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отключить интернет"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Открепить"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Откройте эту страницу на телефоне и на компьютере, в светлой и тёмной теме, и прокрутите до конца. Всё должно быть читаемо, без обрезанных и налезающих элементов."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отличный"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отложить"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отметьте хотя бы один день недели."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отправляю Wake-on-LAN пакет…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Отправляю…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Ошибка"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Ошибка вызова роутера."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Ошибка: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пакет пробуждения отправлен: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пакетов ↓/↑"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Память"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Память "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Память, %"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Панель обновлена"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пароль"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пароль не задан в настройках (возможно, радиус-сервер)."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пастель"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Первый вариант"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Переводит имена сайтов в IP-адреса. Если DNS не отвечает, сайты не открываются, хотя интернет есть."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Перезагрузить роутер"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Перезапускаю Wi‑Fi… устройства переподключатся сами."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Перезапустить Wi‑Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Перезапустить сессию"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Переименовать «"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Переключатель"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Перелив"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Переместить карточку «"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Период"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пермь"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Персонализация"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пинг "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Платежи в приложениях"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Плитки «Сейчас»: показ и порядок"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Плоский"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Плотность"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Плотность стекла"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Плохой"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пн"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "По времени"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "По дням (скачано + отдано)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "По клику"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "По наведению"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "По расписанию"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "По умолчанию"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Погода"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Погода для фона"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подводный мир"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подготавливаю загрузку архива…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Поделиться темой"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подключён"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подключённые клиенты (имитация опроса)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подключённые клиенты (как на странице Wi-Fi)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подключённые флешки и SD-карты, на которые можно сохранять историю: Монитор → История → «Накопители»."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подпись для карточки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подпись под полем."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Подсказки по терминам"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Поиск и сервисы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пока мало данных за этот период."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пока пусто"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пока тихо"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показать все ("
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показать ещё "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показать значки перемещения, закрепления и размера на карточках"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показать код моей темы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показать окно"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показать уведомление"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показать устройства"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Показывать «%s»"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Полноэкранное табло: время, скорость, пинг, нагрузка"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Полный журнал обрывов и перезагрузок: Монитор ресурсов → История."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Полоса"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Полоса «Сейчас»"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Полоса состояния интернета"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Получен неполный блок: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Полученный файл не имеет заголовка gzip."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Понятно"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пороги цвета плиток"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Порядок плиток «Сейчас»"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "После включения сеть появится через несколько секунд. Сама выключится по таймеру."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "После обновления темы выйдите из LuCI и войдите заново, затем выполните: /etc/init.d/rpcd restart"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Последние перезагрузки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Последний замер"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Постоянное имя для роутера, даже если провайдер меняет внешний IP-адрес."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Потери"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Потери "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Потери пакетов"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Потяните, чтобы изменить размер. Двойное нажатие сбрасывает."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Потяните, чтобы переместить карточку (или нажмите ↑ ↓ на этом значке)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Почта и коммуникации"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Предупреждение"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Приложение: в Chrome и Edge установка работает по HTTPS, на iPhone — «Поделиться → На экран Домой»."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Применить код"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Приоритизация трафика: например, звонки и игры получают канал раньше загрузок."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Проблемы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пробуждение отменено."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Проверить"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Проверить сейчас"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Проверка gzip не пройдена: архив повреждён или скачан не полностью."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Проверять обновления раз в неделю"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Проверяю…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Продукты и магазины"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Процессор"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Процессор "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Процессор, %"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Прочее"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Прошивка"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Прямо"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пт"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Пузыри"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Работает без перезагрузки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Разбудить устройство"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Разделы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Размер карточек"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Размер карточки «"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Размер скачанного файла не совпадает: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Размер текста"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Размытие"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Размытие стекла"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Разработка"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Раскладка «Сейчас»"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Раскладка «Сейчас» одной кнопкой"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Раскладка карточек"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Раскладка:"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Раскрытие меню"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Расписание сохранено."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Расписание убрано."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Распространённый стандарт защиты Wi‑Fi паролем. Подходит почти всем устройствам."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Редактор темы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Режим"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Режим Lite бережёт слабый роутер: журнал DNS и разбор по приложениям не ведутся. Чтобы вернуть учёт, выключите Lite в настройках монитора (LITE=0)."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Режим Lite: сборщик замеряет раз в 60 секунд, без учёта по приложениям и истории Wi‑Fi. Меняется в «Монитор ресурсов» → настройки (LITE)."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Режим раскладки: потяните ⋮⋮ за заголовок карточки, чтобы переместить её; значки рядом закрепляют карточку и меняют её размер; уголок растягивает. Закончив, нажмите «Вид → Готово»."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Режим: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Резервная копия настроек роутера"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Резервная копия скачана и проверена: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Резервная копия скачана: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Реклама и аналитика"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Решает, какой трафик пропускать, а какой блокировать."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Розовый"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Ростов-на-Дону"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер вернул пустой блок на смещении "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер заново проверит, кто сейчас подключён: Wi-Fi по подключению к точке доступа, кабельные по ответу на запрос ARP"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер направляет сигнал Wi‑Fi в сторону устройства, улучшая скорость и дальность."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер не сообщил путь к архиву."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер не сообщил размер и контрольную сумму архива."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер перезагружается… страница обновится сама, когда он вернётся."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер сам скачает и установит обновление, проверит подпись и откатит при ошибке. После установки нужно войти в LuCI заново."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Роутер сопоставит адреса соединений с именами сайтов из DNS-запросов и покажет, кто сколько скачал. Для этого будет включён журнал DNS в dnsmasq: он пишется в память роутера (не на диск) и обрезается до 1 МБ. Выключить можно здесь же."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "С засечками"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "С правилами"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "С роутера"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сакура"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Самара"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Санкт-Петербург"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Саратов"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сб"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбербанк"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбор истории не запущен."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбор статистики по устройствам не запущен."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сборщик истории не запущен: графика нет."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сборщик статистики не запущен или не обновлён до версии с учётом приложений."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбросить всё"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбросить пороги"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбросить порядок карточек"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбросить свою тему"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сбросить: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свайп между вкладками страницы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свернуть / развернуть меню"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свернуть меню"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свернуть список"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сверху самые слабые. Цвет полосы: чем длиннее, тем лучше сигнал. График по часам: Монитор → История → «Сигнал Wi‑Fi по часам»."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Светлая"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Светлая основа"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Светлая с"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Светлое"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Светлячки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свободно во флеш-памяти"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сводка о роутере"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свой цвет"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Своя картинка на входе"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Своё имя"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Своё имя устройства"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Своё фото"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Своё фото на фоне входа"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свёрнута. Нажмите, чтобы вернуть обычный размер"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Свёрнутое меню (значки)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сглаживать линии графиков"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сегодня"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сейчас"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сейчас нет заметного трафика от устройств."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сейчас по Wi‑Fi никто не подключён."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сейчас: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Семья и геолокация"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сети Wi-Fi не найдены."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сетка"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сетка на графиках"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сеть"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сеть и инфраструктура"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сигнал"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сигнал / Шум"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сигнал Wi‑Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Синий (по умолчанию)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Синтвейв"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Синхронизация времени через интернет. Нужна для журналов и сертификатов."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Системные службы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Системный"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скачано "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сколько «прыжков» через роутеры может пройти пакет, прежде чем будет отброшен."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сколько столбцов карточек на «Обзоре»; карточки плотно, без пустых мест"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сколько трафика у YouTube, Telegram и других"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скопировать диагностику"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скопируйте код и отправьте: на другом роутере вставьте его сюда и нажмите «Применить код»."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скорость за последние минуты"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скорость изменения температуры за последние "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скорость приёма / Скорость передачи"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скорость сейчас"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скорость ↑"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скорость ↓"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скругление углов"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скругление, пикселей"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скрыть"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скрыть журнал"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скрыть замечание"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Скрыть это замечание до изменения состояния"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Слабый"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Слишком длинные данные"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Служба, которая автоматически выдаёт устройствам IP-адрес, шлюз и DNS при подключении к сети."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сначала войдите в LuCI."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Снег"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Собираю данные…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Собираю диагностику…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Событий пока не было."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Соединений"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Соединения"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Созвездия"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Создать и скачать"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Создаю резервную копию…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Создаёт архив настроек Nightfall на роутере и сразу скачивает его на устройство. Для восстановления выберите ранее сохранённый архив. Секреты Telegram и сетевые настройки OpenWrt в архив не входят."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сопоставляет IP-адреса и MAC-адреса устройств в локальной сети."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Состав нераспознанного трафика"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Состояние"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Состояние роутера"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сохранить"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Социальные сети"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сочи"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Список (select)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Список изменений для этой версии не найден."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Способ подключения к провайдеру по логину и паролю. Часто встречается у DSL и некоторых оптоволоконных провайдеров."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Ср"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Средние"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Средний"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Стандарт"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Стекло и размытие"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Стиль"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Столбики"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Столбцов (без пустых мест)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Столбцы, раскладка, порядок карточек, QR Wi-Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Столбцы:"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Страница релизов"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Строитель (Яковлевский р-н)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Ступени"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Сутки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Счётчики пока не накопились."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Т-Банк"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "ТБ"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Таблица"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Табло"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Так выглядит карточка"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Так выглядят модальные окна."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Текст"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Текст, ссылки и кнопки в выбранных цветах."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Текстовое поле"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тема"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тема применена."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тема: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Температура"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Температура "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Температура, °C"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Температуры"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тени карточек"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тепло"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тепло "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тестовое окно"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тестовое уведомление"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Толстая"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Толщина линии"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тон стекла"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тонкая"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Топ клиентов"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Точка доступа \"2.4 GHz\" (phy0-ap0)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Точка доступа \"5 GHz\" (phy1-ap0)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Точки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Точно перезагрузить?"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Трансляция адресов: все устройства дома выходят в интернет под одним внешним адресом роутера."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Трафик"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Трафик WAN"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Трафик за сутки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Трафик по приложениям"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Трафик по часам за сутки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Требует внимания"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Третий вариант, подлиннее"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Туман"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Туманные горы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тюмень"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тёмная"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тёмная основа"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тёмная по расписанию"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тёмная с"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тёмное"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Тёплые"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "У IP обнаружено несколько разных неизвестных доменов. Нельзя безопасно выбрать один из них."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Убрать"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Убрать всё расписание"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Уведомления"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Удалить"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Удалённый доступ"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Улучшено"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Умное управление очередями, снижает задержку под нагрузкой (bufferbloat)."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Уникальный адрес сетевой карты устройства. По нему роутер отличает одно устройство от другого."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Установить как приложение"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Установлена последняя версия (%s)."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Установлено."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Устройств в сети"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Устройств не видно."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Устройство"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Устройство, для которого открыты все входящие соединения. Используйте с осторожностью."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Устройству отключается выход в интернет (по MAC-адресу). Роутер и локальная сеть остаются доступными, поэтому вернуть доступ можно всегда. Устройства со «случайным» Wi-Fi адресом лучше отключить в настройках самого телефона. То же можно делать кнопками в Telegram-боте."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Уфа"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Учёт по приложениям выключен режимом Lite"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Файл nightfall-settings.json сохранён."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Файл слишком большой для файла настроек."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Файрвол"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Фиолетовый"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Флеш-память (настройки и пакеты)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Фон"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Фон входа"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Фон меняется по погоде у вас: солнце, облака, дождь, снег, туман, гроза. Выберите город или введите координаты. Данные берутся в вашем браузере из бесплатных сервисов Open-Meteo и wttr.in, регистрация не нужна, роутер ничего не отправляет. Если оба закрыты у вашего провайдера, нужен VPN на устройстве."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Фон страницы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Форма"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Фото работает в этом браузере. На роутер не сохранено: "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Фото сохранено и на роутере: оно видно на входе в любом браузере."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Хабаровск"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Холодные"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Хороший"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Хост"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Хранилище"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Худший"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Цвет акцента"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Цвет линии по нагрузке (зелёный, жёлтый, красный)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Цвета графиков"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Цветные метки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Час"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Частицы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Частный адрес Wi-Fi: у телефона он может меняться."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Часы и дата"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Челябинск"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Читаю журнал…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Чт"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Что изменится"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Что нового"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Что показывать на «Обзоре»"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Что-то требует внимания, но не критично."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Широкая. Нажмите, чтобы свернуть"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Широта"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Шлюз"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Шрифт"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Шум"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Экран входа"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Это моё"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Это не код темы Nightfall (он начинается с NF1:)."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Это не файл настроек Nightfall."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Яндекс"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Яркие"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "Ярославль"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "адреса"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "без пароля"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "бит/с"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "блокировки, лимиты и расписание"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "браузер не разрешил доступ к буферу обмена"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "будни"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "в сети"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "в сети · "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "в сети · Wi-Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "важно"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "включена до "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "включена, без таймера"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "возвращён"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "выключена"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "высокая нагрузка процессора "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "выходные"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "дБм"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "до"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "до шлюза "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "за "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "за день"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "значение"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "из "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "интернет работает"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "исправлено"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "история не собирается"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "каждый день"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "код "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "лимит исчерпан"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "макс"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "маска"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "мин"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "мост"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "мс"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нагрузка "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "не в сети"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "некорректный MAC-адрес"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет данных"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет датчика"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет замеров за этот период"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет клиентов Wi‑Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет прав"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет прав: выйдите и войдите в LuCI заново"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет связи"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет связи с интернетом"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "нет сессии"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "новое"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "объём по приложениям за сутки"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "отключено"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "отключён"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "отлично"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "очень-длинное-имя-устройства-без-пробелов.example.org"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "ошибка rpc"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "память "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "память заполнена на "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "перегрев "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "перезагрузка"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "пинг "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "плохо"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "по расписанию"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "подключено по Wi‑Fi"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "потери в среднем"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "потери пакетов "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "проверено в "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "процессор"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "процессор "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "прямые адреса без имени"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "работает"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "режим, аптайм, версии"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "роутер не ответил (установлен ли пакет монитора nightfall?)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "роутер не принял картинку (после обновления выйдите и войдите в LuCI снова)"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "светлая с"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "свободно "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "слабовато"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "средн."
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "строка 1\nстрока 2"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "строка 1\\nстрока 2"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "считаю…"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "счётчики не накоплены"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "температура "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "улучшено"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "хорошо"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "худший "
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "частный MAC"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "шлюз"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "— пусто —"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "→ стабильно"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "⚙ Вид ▾"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
+
+msgid "🎨 Редактор своей темы"
+msgstr "没有备份权限。请退出并重新登录 LuCI。"
 

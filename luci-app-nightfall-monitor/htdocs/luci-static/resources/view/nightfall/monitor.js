@@ -7,6 +7,7 @@ const _ = (typeof window !== 'undefined' && window._) || function (s) { return s
 'require ui';
 'require network';
 'require nightfall-devid as DevId';
+'require nightfall-monitor-charts as Charts';
 
 /*
  * Nightfall resource monitor: CPU, memory, temperature, flash and network
@@ -18,6 +19,7 @@ const STATS = '/usr/libexec/nightfall-stats';
 const HIST = '/usr/libexec/nightfall-history';
 const CFG = '/usr/libexec/nightfall-config';
 const WINDOW = 300;          /* seconds shown in charts */
+const ring = Charts.ring, chart = Charts.chart, sparkline = Charts.sparkline;
 const INTERVAL = 2;          /* poll interval, seconds */
 const FULL_EVERY = 5;        /* full (process) sample every N ticks */
 const ALERTS_EVERY = 8;      /* collector alerts / last ping every N ticks */
@@ -70,13 +72,34 @@ const GROUPS = [
 	[ /^(procd|ubusd|netifd|logd|odhcp|crond|ntpd|busybox|sh$|ash$|init|syslog|dnsmasq-|fw4|nft|rngd|urngd|ubox|swconfig|hotplug|sleep|awk|cat)/, 'OpenWrt', 'g7' ]
 ];
 
+function normalizeMonitorIp(ip) {
+	const value = String(ip || '').toLowerCase().split('%')[0];
+	if (value.indexOf(':') < 0) return value;
+	const halves = value.split('::');
+	if (halves.length > 2) return value;
+	const a = halves[0] ? halves[0].split(':') : [];
+	const b = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
+	if (halves.length === 1 && a.length !== 8) return value;
+	const mid = halves.length > 1 ? new Array(Math.max(0, 8 - a.length - b.length)).fill('0') : [];
+	return a.concat(mid, b).map(g => g.padStart(4, '0')).join(':');
+}
+
+function trafficBytes(value) {
+	const n = Number(value);
+	return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
 function fmtMB(kb) {
+	kb = Number(kb);
+	if (!Number.isFinite(kb) || kb < 0) return '—';
 	const mb = kb / 1024;
 	if (mb >= 1024) return nf2.format(mb / 1024) + _(' ГБ');
 	return (mb >= 100 ? nf0 : nf1).format(mb) + _(' МБ');
 }
 
 function fmtBytes(b) {
+	b = Number(b);
+	if (!Number.isFinite(b) || b < 0) return '—';
 	const u = [ _('Б'), _('КБ'), _('МБ'), _('ГБ'), _('ТБ') ];
 	let i = 0;
 	while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
@@ -84,6 +107,8 @@ function fmtBytes(b) {
 }
 
 function fmtRate(bps) {
+	bps = Number(bps);
+	if (!Number.isFinite(bps) || bps < 0) return [ '—', '' ];
 	const bits = bps * 8;
 	if (bits >= 1e9) return [ nf2.format(bits / 1e9), _('Гбит/с') ];
 	if (bits >= 1e6) return [ (bits >= 1e8 ? nf0 : nf1).format(bits / 1e6), _('Мбит/с') ];
@@ -93,15 +118,20 @@ function fmtRate(bps) {
 
 function rateText(bps) {
 	const r = fmtRate(bps);
-	return r[0] + ' ' + r[1];
+	return r[1] ? r[0] + ' ' + r[1] : r[0];
 }
 
 function fmtUptime(s) {
+	s = Number(s);
+	if (!Number.isFinite(s) || s < 0) return '—';
 	const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
 	return (d ? d + _(' д ') : '') + h + _(' ч ') + m + _(' мин');
 }
 
-function fmtTemp(v) { return nf1.format(v) + ' °C'; }
+function fmtTemp(v) {
+	v = Number(v);
+	return Number.isFinite(v) ? nf1.format(v) + ' °C' : '—';
+}
 
 function fmtSyslogDay(s) {
 	return String(s).replace(/^([A-Z][a-z]{2}) (\d+) /, (m, a, d) => {
@@ -149,7 +179,85 @@ const XCSS = `
 .nfm-wd .ax { fill: var(--nfm-dim); font-size: 8px; }
 .nfm-flash { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .nfm-warn { color: #e5484d; font-weight: 600; }
-@media (max-width: 640px) { .nfm-mini, .nfm-btn, .nfm-act, .nfm-tab { min-height: 40px; } .nfm-jr { grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; row-gap: 2px; } .nfm-jr .ic { grid-column: 1; grid-row: 1; } .nfm-jr time { grid-column: 2 / -1; grid-row: 1; } .nfm-jr > span:not(.ic) { grid-column: 2; grid-row: 2; min-width: 0; overflow-wrap: anywhere; } .nfm-jr b { grid-column: 3; grid-row: 2; } .nfm-svc { grid-template-columns: 12px minmax(0, 1fr); } .nfm-svc .ac { grid-column: 1 / -1; justify-content: flex-start; } }
+.nfm-app-toolbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-bottom:12px; }
+.nfm-app-summary { margin:0 0 12px; }
+.nfm-app-summary .nfm-tile { min-width:0; }
+.nfm-app-summary .nfm-tile small { display:block; margin-top:3px; }
+.nfm-app-categories { display:grid; gap:7px; }
+.nfm-app-distribution { display:grid; grid-template-columns:minmax(190px,260px) minmax(0,1fr); align-items:start; gap:clamp(18px,3vw,42px); min-height:250px; }
+.nfm-app-donut-layout { display:contents; }
+.nfm-app-donut { width:clamp(180px,19vw,236px); height:clamp(180px,19vw,236px); justify-self:center; display:grid; place-items:center; border-radius:50%; }
+.nfm-app-donut-center { width:66%; height:66%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:1px solid var(--nfm-border); border-radius:50%; background:var(--nfm-card); }
+.nfm-app-donut-center b { font-size:clamp(17px,1.5vw,22px); font-variant-numeric:tabular-nums; }
+.nfm-app-donut-center small { color:var(--nfm-dim); font-size:11px; }
+.nfm-app-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 22px; min-width:0; }
+.nfm-app-legend-row { display:grid; grid-template-columns:9px minmax(0,1fr) auto auto; gap:8px; align-items:center; min-width:0; font-size:12.5px; }
+.nfm-app-legend-row span { min-width:0; overflow-wrap:anywhere; }
+.nfm-app-legend-row b, .nfm-app-legend-size { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.nfm-app-legend-row b { font-weight:700; }
+.nfm-app-legend-size { color:var(--nfm-dim); text-align:right; }
+.nfm-app-legend-dot { width:9px; height:9px; border-radius:3px; background:var(--nfm-app-color); }
+.nfm-app-legend-more { grid-column:1 / -1; border-top:1px solid var(--nfm-border); padding-top:7px; }
+.nfm-app-legend-more > summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--nfm-text); font-size:12px; font-weight:600; list-style:none; }
+.nfm-app-legend-more > summary::-webkit-details-marker { display:none; }
+.nfm-app-legend-more > summary::after { content:'⌄'; color:var(--nfm-dim); }
+.nfm-app-legend-more[open] > summary::after { content:'⌃'; }
+.nfm-app-legend-more .nfm-app-legend { margin-top:10px; }
+.nfm-app-category { border:1px solid var(--nfm-border); border-radius:var(--nf-radius-in, 9px); background:var(--nfm-card2); overflow:hidden; }
+.nfm-app-category > summary { display:grid; grid-template-columns:12px 9px minmax(145px, .8fr) minmax(100px,1.5fr) auto auto; gap:8px 12px; align-items:center; padding:9px 12px; cursor:pointer; list-style:none; font-size:13px; }
+.nfm-app-category > summary::-webkit-details-marker { display:none; }
+.nfm-app-category > summary::before { content:'›'; color:var(--nfm-dim); font-size:18px; transform:rotate(0); transition:transform .15s; }
+.nfm-app-category[open] > summary::before { transform:rotate(90deg); }
+.nfm-app-category-icon { width:9px; height:9px; border-radius:3px; background:var(--nfm-app-color); }
+.nfm-app-category-name { min-width:0; overflow-wrap:anywhere; }
+.nfm-app-category-bar { height:8px; min-width:0; border-radius:999px; overflow:hidden; background:color-mix(in srgb,var(--nfm-dim) 20%,transparent); }
+.nfm-app-category-bar > i { display:block; height:100%; max-width:100%; border-radius:inherit; background:var(--nfm-app-color); }
+.nfm-app-category > summary b { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.nfm-app-category > summary small { color:var(--nfm-dim); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.nfm-app-category-items { padding:0 12px 8px 30px; }
+.nfm-app-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; align-items:center; padding:7px 0; border-top:1px solid color-mix(in srgb,var(--nfm-border) 65%,transparent); font-size:12.5px; }
+.nfm-app-item-name { min-width:0; overflow-wrap:anywhere; }
+.nfm-app-item-route { grid-column:1; display:flex; flex-wrap:wrap; gap:3px; }
+.nfm-app-item-route .nfm-chip { margin:0; }
+.nfm-app-item > b { grid-column:2; grid-row:1 / span 2; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.nfm-app-top-list .nfm-host { padding:5px 0; }
+.nfm-app-top-list .nfm-host small { display:block; margin:3px 0 0; }
+.nfm-app-unknown-list .nfm-host { padding:6px 0; }
+.nfm-app-unknown-list .nfm-host small { grid-column:1 / -1; margin:0; }
+@media (max-width: 760px) {
+.nfm-app-distribution { grid-template-columns:minmax(0,1fr); gap:16px; padding:4px 0; }
+.nfm-app-donut { width:176px; height:176px; }
+.nfm-app-legend { grid-template-columns:minmax(0,1fr); gap:9px; }
+.nfm-app-legend-row { grid-template-columns:9px minmax(0,1fr) auto auto; font-size:12px; }
+.nfm-app-legend-more { grid-column:1; }
+.nfm-app-category > summary { grid-template-columns:12px 9px minmax(0,1fr) auto auto auto; gap:7px 9px; padding:10px; }
+.nfm-app-category-bar { grid-column:3 / 6; grid-row:2; }
+.nfm-app-category > summary small { grid-column:6; grid-row:2; }
+}
+@media (max-width: 640px) { .nfm-mini, .nfm-btn, .nfm-act, .nfm-tab { min-height: 40px; } .nfm-app-toolbar { justify-content:stretch; } .nfm-app-toolbar .nfm-sel { flex:1 1 140px; min-width:0; max-width:100%; } .nfm-mini, .nfm-btn, .nfm-act, .nfm-tab { min-height: 40px; } .nfm-jr { grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; row-gap: 2px; } .nfm-jr .ic { grid-column: 1; grid-row: 1; } .nfm-jr time { grid-column: 2 / -1; grid-row: 1; } .nfm-jr > span:not(.ic) { grid-column: 2; grid-row: 2; min-width: 0; overflow-wrap: anywhere; } .nfm-jr b { grid-column: 3; grid-row: 2; } .nfm-svc { grid-template-columns: 12px minmax(0, 1fr); } .nfm-svc .ac { grid-column: 1 / -1; justify-content: flex-start; } }
+/* History layout: keep the monitor's shared Fluent surfaces and theme tokens. */
+.nfm-history { display:grid; gap:12px; min-width:0; }
+.nfm-history > .nfm-grid { min-width:0; margin:0; gap:12px; }
+.nfm-history .nfm-card { min-width:0; }
+.nfm-history .nfm-card-title { min-width:0; }
+.nfm-history .nfm-chart { min-width:0; }
+.nfm-history .nfm-exp { align-items:stretch; }
+.nfm-history .nfm-exp .nfm-btn { flex:0 1 auto; min-width:0; }
+.nfm-history .nfm-cmp-t { min-width:0; }
+.nfm-history .nfm-note-s { overflow-wrap:anywhere; }
+@media (max-width:860px) {
+ .nfm-history .nfm-g21 { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:640px) {
+ .nfm-history { gap:10px; }
+ .nfm-history > .nfm-grid { gap:10px; }
+ .nfm-history .nfm-card { padding:13px 12px; }
+ .nfm-history .nfm-exp { display:grid; grid-template-columns:minmax(0,1fr); }
+ .nfm-history .nfm-exp .nfm-btn { width:100%; justify-content:center; }
+ .nfm-history .nfm-cmp-t { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) 58px; font-size:11.5px; }
+ .nfm-history .nfm-cmp-t > div { padding:7px 4px; }
+
+}
 `;
 
 function SVG(tag, attrs, children) {
@@ -167,221 +275,286 @@ function groupOf(name) {
 	return { label: name, cls: 'gx' };
 }
 
-/* ---------- widgets ---------- */
 
-function ring(color) {
-	const r = 31, c = 2 * Math.PI * r;
-	const fg = SVG('circle', { cx: 40, cy: 40, r, fill: 'none', 'stroke-width': 9, 'stroke-linecap': 'round',
-		'stroke-dasharray': `0 ${c}`, transform: 'rotate(-90 40 40)', class: 'nfm-ring-fg ' + color });
-	const label = E('span', { class: 'nfm-ring-label' }, '–');
-	const el = E('div', { class: 'nfm-ring' }, [
-		SVG('svg', { viewBox: '0 0 80 80' }, [
-			SVG('circle', { cx: 40, cy: 40, r, fill: 'none', 'stroke-width': 9, class: 'nfm-ring-bg' }), fg ]),
-		label
-	]);
-	return {
-		el,
-		set(pct, text) {
-			const p = Math.max(0, Math.min(100, pct || 0));
-			fg.setAttribute('stroke-dasharray', `${c * p / 100} ${c}`);
-			label.textContent = text;
-		}
+// Категории трафика: только классификация уже распознанных имён, без догадок по IP.
+const APP_TRAFFIC_CATEGORIES = {
+	'YouTube': 'Видео и развлечения', 'Netflix': 'Видео и развлечения', 'Twitch': 'Видео и развлечения',
+	'Spotify': 'Видео и развлечения', 'RuTube': 'Видео и развлечения', 'VK Видео': 'Видео и развлечения',
+	'Zoom': 'Мессенджеры и звонки', 'Telegram': 'Мессенджеры и звонки', 'WhatsApp': 'Мессенджеры и звонки',
+	'Discord': 'Мессенджеры и звонки', 'MAX': 'Мессенджеры и звонки', 'Skype': 'Мессенджеры и звонки',
+	'ВКонтакте': 'Социальные сети', 'Одноклассники': 'Социальные сети', 'Дзен': 'Социальные сети',
+	'Instagram': 'Социальные сети', 'Facebook': 'Социальные сети', 'TikTok': 'Социальные сети', 'X (Twitter)': 'Социальные сети',
+	'Wildberries': 'Магазины и маркетплейсы', 'Wibes': 'Магазины и маркетплейсы', 'Ozon': 'Магазины и маркетплейсы', 'RuStore': 'Магазины приложений',
+	'Avito': 'Магазины и маркетплейсы', 'AliExpress': 'Магазины и маркетплейсы',
+	'Т-Банк': 'Банки и платежи', 'Сбербанк': 'Банки и платежи', 'Госуслуги': 'Государственные сервисы',
+	'Steam': 'Игры', 'Xbox': 'Игры', 'PlayStation': 'Игры', 'Riot Games': 'Игры', 'EA': 'Игры',
+	'Roblox': 'Игры', 'Battle.net': 'Игры', 'Lesta': 'Игры', 'Playrix': 'Игры',
+	'OneDrive': 'Облака и хранилища', 'Google Drive': 'Облака и хранилища', 'Google Photos': 'Облака и хранилища',
+	'Dropbox': 'Облака и хранилища', 'Apple iCloud': 'Облака и хранилища',
+	'Google Meet': 'Мессенджеры и звонки', 'Mail.ru': 'Почта и коммуникации',
+	'Яндекс': 'Поиск и сервисы', 'Google': 'Поиск и сервисы', 'Microsoft': 'Системные службы',
+	'Apple': 'Системные службы', 'Amazon': 'Облака и хранилища', 'GitHub': 'Разработка',
+	'Kaspersky': 'Безопасность', 'Cloudflare': 'Сеть и инфраструктура'
+};
+const APP_TRAFFIC_INFRA = /^(?:okcdn\.ru|cdn77\.org|akamai\.net|akamaiedge\.net|edgesuite\.net|akadns\.net|fastly\.net|fastly-edge\.com|gcdn\.co|b-cdn\.net|ecdnx\.com|cdn-vk\.ru)$/i;
+const APP_TRAFFIC_ADS = /(?:doubleclick\.net|googlesyndication\.com|googletagservices\.com|2mdn\.net|app-measurement\.com|crashlytics\.com|app-analytics-services\.com|mediation\.goog|vk-analytics\.ru|uxfeedback\.ru)/i;
+const APP_TRAFFIC_DNS = /^(?:dns\.google|resolver\.arpa|quad9\.net)$/i;
+const APP_TRAFFIC_CERT = /^(?:lencr\.org|pki\.goog|digicert\.com)$/i;
+
+function appTrafficCategory(name) {
+	const m = /^Прочее(?: · (.+))?$/.exec(name || '');
+	if (m) {
+		const domain = m[1] || '';
+		if (!domain || domain === 'Нет DNS-имени' || domain === 'Общий IP (CDN)' || domain === 'Несколько доменов') return 'Не определено';
+		if (APP_TRAFFIC_ADS.test(domain)) return 'Реклама и аналитика';
+		if (APP_TRAFFIC_DNS.test(domain)) return 'DNS и инфраструктура';
+		if (APP_TRAFFIC_CERT.test(domain)) return 'Безопасность и сертификаты';
+		if (/^(?:steamcommunity\.com|steamserver\.net|steamconnecttest\.com|gamepass\.com|xboxservices\.com|nvidiagrid\.net|giants-software\.com|farming-simulator\.com|geforce\.com)$/i.test(domain)) return 'Игры';
+		if (/^(?:hicloud\.com|dbankcloud\.(?:ru|cn)|dbankcdn\.ru|icloud-content\.com)$/i.test(domain)) return 'Облака и хранилища';
+		if (/^(?:windows\.com|windows\.net|live\.net|msn\.com|android\.com|miui\.com|xiaomi\.(?:com|net)|transsion-os\.com|transsion-message\.com|mediatek\.com|blackberry\.com)$/i.test(domain)) return 'Системные службы';
+		if (/^(?:palmplaystore\.com|palm\.tech)$/i.test(domain)) return 'Магазины приложений';
+		if (/^(?:sberbank\.ru|t-bank-app\.ru|tbank-app\.ru)$/i.test(domain)) return 'Банки и платежи';
+		if (/^gosuslugi\.ru$/i.test(domain)) return 'Государственные сервисы';
+		if (/^(?:magnit\.ru|5ka\.ru|x5\.ru|x5media\.ru)$/i.test(domain)) return 'Продукты и магазины';
+		if (/^(?:snapchat\.com|sc-cdn\.net)$/i.test(domain)) return 'Социальные сети';
+		if (/^tamtam\.chat$/i.test(domain)) return 'Мессенджеры и звонки';
+		if (/^findmykids\.org$/i.test(domain)) return 'Семья и геолокация';
+		if (/^revenuecat\.com$/i.test(domain)) return 'Платежи в приложениях';
+		if (/^(?:apptracer\.ru|trace-flow\.ru|uxfeedback\.ru)$/i.test(domain)) return 'Реклама и аналитика';
+		if (/^rtcdn\.ru$/i.test(domain)) return 'Видео и развлечения';
+		if (APP_TRAFFIC_INFRA.test(domain)) return 'CDN и инфраструктура';
+		if (domain === 'aaplimg.com' || /(?:^|\.)apple\.com$/i.test(domain)) return 'Системные службы';
+		if (/^(?:windows\.com|windows\.net|live\.net|msn\.com)$/i.test(domain)) return 'Системные службы';
+		return 'Не определено';
+	}
+	return APP_TRAFFIC_CATEGORIES[name] || 'Другие приложения';
+}
+
+function appTrafficDisplayName(name) {
+	const m = /^Прочее(?: · (.+))?$/.exec(name || '');
+	if (!m) return name || _('Неизвестное приложение');
+	const domain = m[1] || '';
+	return ({ 'Нет DNS-имени': _('IP без DNS-имени'), 'Общий IP (CDN)': _('Общий IP / CDN'), 'Несколько доменов': _('Несколько доменов') })[domain] || domain || _('IP без DNS-имени');
+}
+
+function sumMonitorAppTraffic(data, days, ip) {
+	const apps = {}, categories = {}, routes = { VPN: 0, Direct: 0, Unknown: 0 }, devices = {};
+	const selectedIps = new Set();
+	if (ip && typeof ip.forEach === 'function') ip.forEach(x => selectedIps.add(normalizeMonitorIp(x)));
+	else if (ip) selectedIps.add(normalizeMonitorIp(ip));
+	const bytes = value => {
+		const n = Number(value);
+		return Number.isFinite(n) && n > 0 ? n : 0;
 	};
+	const add = (addr, name, route, down, up) => {
+		route = [ 'VPN', 'Direct', 'Unknown' ].includes(route) ? route : 'Unknown';
+		const d = bytes(down), u = bytes(up), total = d + u;
+		if (selectedIps.size && !selectedIps.has(normalizeMonitorIp(addr))) return;
+		const a = apps[name] || (apps[name] = { name, category: appTrafficCategory(name), down: 0, up: 0, total: 0, routes: {} });
+		a.down += d; a.up += u; a.total += total; a.routes[route] = (a.routes[route] || 0) + total;
+		const c = categories[a.category] || (categories[a.category] = { name: a.category, total: 0, apps: {} });
+		c.total += total; c.apps[name] = a;
+		routes[route] += total;
+		devices[addr] = (devices[addr] || 0) + total;
+	};
+	for (const r of data.day || []) add(r[0], r[1], r.length >= 5 ? r[2] : 'Unknown', r.length >= 5 ? r[3] : r[2], r.length >= 5 ? r[4] : r[3]);
+	if (days > 1) {
+		const today = String(data.today || '');
+		const base = /^\d{8}$/.test(today) ? new Date(+today.slice(0, 4), +today.slice(4, 6) - 1, +today.slice(6, 8)) : new Date();
+		base.setDate(base.getDate() - (days - 1));
+		const from = base.getFullYear() * 10000 + (base.getMonth() + 1) * 100 + base.getDate();
+		for (const r of data.hist || []) if (+r[0] >= from) add(r[1], r[2], r.length >= 6 ? r[3] : 'Unknown', r.length >= 6 ? r[4] : r[3], r.length >= 6 ? r[5] : r[4]);
+	}
+	return { apps: Object.values(apps).sort((a, b) => b.total - a.total), categories: Object.values(categories).sort((a, b) => b.total - a.total), routes, devices,
+		total: routes.VPN + routes.Direct + routes.Unknown };
 }
 
-let uid = 0;
-
-/* time series chart: series = [{ key, cls, axis }], axes: left/right max */
-
-/* стиль графиков из настроек темы (Персонализация → Графики): заливка, линия, столбики, ступени; сглаживание */
-function nfPlot(segs, H) {
-	const root = document.documentElement, kind = root.getAttribute('data-nf-chart') || 'area', smooth = root.getAttribute('data-nf-chart-smooth') !== 'off';
-	const f = n => n.toFixed(1);
-	let line = '', area = '';
-	segs.forEach(p => {
-		if (!p.length) return;
-		let d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
-		if (kind === 'bars') {   /* столбики: вертикальные штрихи цвета ряда (без заливки) */
-			p.forEach(q => { line += 'M' + f(q[0]) + ' ' + f(q[1]) + 'V' + H; });
-			return;
-		}
-		if (kind === 'step') {
-			for (let i = 1; i < p.length; i++) d += 'L' + f(p[i][0]) + ' ' + f(p[i - 1][1]) + 'L' + f(p[i][0]) + ' ' + f(p[i][1]);
-		}
-		else if (smooth && p.length > 2) {
-			/* монотонная кубическая кривая: не выходит за пределы данных и не петляет там, где точки стоят неравномерно (пропуски в истории) */
-			const n = p.length, dx = [], m = [], t = [];
-			for (let i = 0; i < n - 1; i++) { dx[i] = p[i + 1][0] - p[i][0]; m[i] = dx[i] > 0 ? (p[i + 1][1] - p[i][1]) / dx[i] : 0; }
-			t[0] = m[0]; t[n - 1] = m[n - 2];
-			for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
-			for (let i = 0; i < n - 1; i++) {
-				if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
-				const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
-				if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
-			}
-			for (let i = 0; i < n - 1; i++) {
-				const h = dx[i] / 3, b = p[i], c = p[i + 1];
-				d += 'C' + f(b[0] + h) + ' ' + f(Math.max(0, Math.min(H, b[1] + t[i] * h))) + ' ' + f(c[0] - h) + ' ' + f(Math.max(0, Math.min(H, c[1] - t[i + 1] * h))) + ' ' + f(c[0]) + ' ' + f(c[1]);
-			}
-		}
-		else for (let i = 1; i < p.length; i++) d += 'L' + f(p[i][0]) + ' ' + f(p[i][1]);
-		line += d;
-		if (kind !== 'line') area += d + 'L' + f(p[p.length - 1][0]) + ' ' + H + 'L' + f(p[0][0]) + ' ' + H + 'Z';
-	});
-	return { line, area };
+function sumMonitorDeviceApps(data, deviceIps) {
+	const ips = new Set();
+	if (deviceIps && typeof deviceIps.forEach === 'function')
+		deviceIps.forEach(ip => ips.add(normalizeMonitorIp(ip)));
+	else if (Array.isArray(deviceIps))
+		deviceIps.forEach(ip => ips.add(normalizeMonitorIp(ip)));
+	const apps = {};
+	const bytes = value => {
+		const n = Number(value);
+		return Number.isFinite(n) && n > 0 ? n : 0;
+	};
+	const add = (name, down, up) => {
+		const total = bytes(down) + bytes(up);
+		if (name && total > 0) apps[name] = (apps[name] || 0) + total;
+	};
+	/* apps.day: [ip, app, route, down, up] */
+	for (const row of data && data.day || []) {
+		if (!ips.has(normalizeMonitorIp(row[0]))) continue;
+		if (row.length >= 5) add(row[1], row[3], row[4]);
+		else add(row[1], row[2], row[3]);
+	}
+	/* apps.hist: [date, ip, app, route, down, up] */
+	for (const row of data && data.hist || []) {
+		if (!ips.has(normalizeMonitorIp(row[1]))) continue;
+		if (row.length >= 6) add(row[2], row[4], row[5]);
+		else add(row[2], row[3], row[4]);
+	}
+	return Object.entries(apps).sort((a, b) => b[1] - a[1]);
 }
 
-function chart(opts) {
-	const id = 'nfm-g' + (++uid);
-	const W = 300, H = 100;
-	const defs = SVG('defs');
-	const grid = SVG('g', { class: 'nfm-grid' });
-	for (let i = 1; i < 5; i++)
-		grid.appendChild(SVG('line', { x1: 0, x2: W, y1: H * i / 5, y2: H * i / 5, 'vector-effect': 'non-scaling-stroke' }));
-	for (let i = 1; i < 5; i++)
-		grid.appendChild(SVG('line', { x1: W * i / 5, x2: W * i / 5, y1: 0, y2: H, 'vector-effect': 'non-scaling-stroke' }));
-	const layers = SVG('g');
-	const parts = opts.series.map((s, i) => {
-		const gid = `${id}-${i}`;
-		defs.appendChild(SVG('linearGradient', { id: gid, x1: 0, x2: 0, y1: 0, y2: 1 }, [
-			SVG('stop', { offset: '0%', class: 'nfm-stop ' + s.cls, 'stop-opacity': s.fill ?? .28 }),
-			SVG('stop', { offset: '100%', class: 'nfm-stop ' + s.cls, 'stop-opacity': 0 }) ]));
-		const area = SVG('path', { fill: `url(#${gid})`, stroke: 'none' });
-		const line = SVG('path', { fill: 'none', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke',
-			'stroke-linejoin': 'round', class: 'nfm-line ' + s.cls });
-		layers.appendChild(area); layers.appendChild(line);
-		return { area, line, s };
-	});
-
-	const xh = SVG('line', { class: 'nfm-xh', x1: 0, x2: 0, y1: 0, y2: H, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
-	const svg = SVG('svg', { class: 'nfm-plot', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' }, [ defs, grid, layers, xh ]);
-	const tip = E('div', { class: 'nfm-tip', hidden: '' });
-	const pts = opts.series.map(s => E('i', { class: 'nfm-pt ' + s.cls, hidden: '' }));
-	const plotw = E('div', { class: 'nfm-plotw' }, [ svg ].concat(pts, [ tip ]));
-	let cur = { times: [], data: {}, max: {}, now: 0, win: WINDOW }, hoverF = null;
-
-	const yl = E('div', { class: 'nfm-yl' }), yr = E('div', { class: 'nfm-yr' });
-	const xl = E('div', { class: 'nfm-xl' }, [ _('−5 мин'), _('−4 мин'), _('−3 мин'), _('−2 мин'), _('−1 мин'), _('сейчас') ].map(t => E('span', {}, t)));
-	let xKey = '';
-	const el = E('div', { class: 'nfm-chart' + (opts.right ? ' has-right' : '') , style: opts.height ? `--h:${opts.height}px` : '' }, [
-		yl,
-		plotw,
-		opts.right ? yr : E('div'),
-		E('div'), xl, E('div')
-	]);
-
-	function setLabels(node, max, fmt) {
-		const labs = [];
-		for (let i = 0; i <= 5; i++)
-			labs.push(E('span', {}, fmt(max * (5 - i) / 5)));
-		node.replaceChildren(...labs);
+function monitorBuildDhcpIdentity(leases) {
+	const candidates = {}, names = {};
+	for (const row of leases || []) {
+		if (!Array.isArray(row) || row.length < 2) continue;
+		const ip = normalizeMonitorIp(row[0]);
+		const mac = String(row[1] || '').toUpperCase();
+		if (!ip || !/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac)) continue;
+		(candidates[ip] || (candidates[ip] = new Set())).add(mac);
+		const name = String(row[2] || '').trim();
+		if (name && name !== '*') (names[ip] || (names[ip] = new Set())).add(name);
 	}
-
-	function hideTip() {
-		hoverF = null;
-		xh.setAttribute('visibility', 'hidden');
-		tip.setAttribute('hidden', '');
-		pts.forEach(p => p.setAttribute('hidden', ''));
+	const ipMac = {}, ipName = {}, ambiguous = {};
+	for (const ip in candidates) {
+		if (candidates[ip].size !== 1) { ambiguous[ip] = true; continue; }
+		ipMac[ip] = Array.from(candidates[ip])[0];
+		if (names[ip] && names[ip].size === 1) ipName[ip] = Array.from(names[ip])[0];
 	}
+	return { ipMac, ipName, ambiguous };
+}
 
-	function showTip(f) {
-		const { times, data, max, now, win } = cur;
-		if (!times.length) return hideTip();
-		const t = now - win + f * win;
-		let best = -1, bd = Infinity;
-		for (let k = 0; k < times.length; k++) {
-			const dd = Math.abs(times[k] - t);
-			if (dd < bd) { bd = dd; best = k; }
+function monitorSharedNeighbourMacs(neighbours) {
+	const ips = {};
+	for (const row of neighbours || []) {
+		const ip = normalizeMonitorIp(row && row[0]);
+		const mac = String(row && row[1] || '').toUpperCase();
+		if (!ip || !/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac) || ip.indexOf(':') >= 0) continue;
+		(ips[mac] || (ips[mac] = new Set())).add(ip);
+	}
+	return new Set(Object.keys(ips).filter(mac => ips[mac].size > 1));
+}
+
+function monitorBuildIpMacMap(hints, neighbours, wifi, leases) {
+	const dhcp = monitorBuildDhcpIdentity(leases), proxyMacs = monitorSharedNeighbourMacs(neighbours);
+	const hintCandidates = {}, ipMac = {};
+	/* Runtime DHCP leases are the authoritative IP -> endpoint MAC source.
+	 * LuCI host hints can inherit a bridge/proxy neighbour MAC for many hosts. */
+	for (const ip in dhcp.ipMac) ipMac[ip] = dhcp.ipMac[ip];
+
+	for (const mac0 of Object.keys(hints || {})) {
+		const mac = String(mac0).toUpperCase(), hint = hints[mac0] || {};
+		if (!/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac) || proxyMacs.has(mac)) continue;
+		for (const addr of (hint.ipaddrs || []).concat(hint.ip6addrs || [])) {
+			const ip = normalizeMonitorIp(addr);
+			if (!ip || dhcp.ipMac[ip] || dhcp.ambiguous[ip]) continue;
+			(hintCandidates[ip] || (hintCandidates[ip] = new Set())).add(mac);
 		}
-		if (best < 0 || now - times[best] > win) return hideTip();
-		const x = Math.max(0, W - (now - times[best]) / win * W), pct = x / W * 100;
-		xh.setAttribute('x1', x); xh.setAttribute('x2', x); xh.removeAttribute('visibility');
-		const d = new Date(times[best] * 1000);
-		const label = win <= 7200 ? d.toLocaleTimeString(NF_LOC, { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-			: d.toLocaleString(NF_LOC, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-		const rows = [ E('div', { class: 'nfm-tip-t' }, label) ];
-		opts.series.forEach((s, i) => {
-			const v = (data[s.key] || [])[best];
-			const m = (s.axis === 'right' ? max.right : max.left) || 1;
-			rows.push(E('div', { class: 'nfm-tip-r' }, [ E('i', { class: 'nfm-dot ' + s.cls }), (s.label || s.key) + ': ',
-				E('b', {}, v == null ? '—' : (s.fmt ? s.fmt(v) : nf1.format(v))) ]));
-			if (v == null) pts[i].setAttribute('hidden', '');
-			else {
-				pts[i].removeAttribute('hidden');
-				pts[i].style.left = pct + '%';
-				pts[i].style.top = (H - Math.min(1, v / m) * (H - 1) - .5) / H * 100 + '%';
-			}
+	}
+	/* Host hints are a fallback only when DHCP has no entry and the IP is not ambiguous. */
+	for (const ip in hintCandidates)
+		if (hintCandidates[ip].size === 1 && !dhcp.ambiguous[ip]) ipMac[ip] = Array.from(hintCandidates[ip])[0];
+
+	for (const row of neighbours || []) {
+		const ip = normalizeMonitorIp(row && row[0]), mac = String(row && row[1] || '').toUpperCase();
+		if (!ip || !/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac) || ipMac[ip] || dhcp.ambiguous[ip]) continue;
+		if (hintCandidates[ip] && hintCandidates[ip].size > 1) continue;
+		/* A MAC repeated by multiple IPv4 neighbours is a shared next hop,
+		 * not proof that those IP addresses belong to one endpoint. */
+		if (proxyMacs.has(mac)) continue;
+		ipMac[ip] = mac;
+	}
+	return ipMac;
+}
+
+function monitorIsInfrastructureName(name) {
+	const value = String(name || '').trim().replace(/\.lan$/i, '');
+	return /(?:^|[^a-z0-9])(?:router|gateway|repeater|extender|range[- _]?extender|mesh|bridge|access[- _]?point|wireless[- _]?ap|wifi[- _]?ap|ap)(?:$|[^a-z0-9])/i.test(value)
+		|| /^re\d{3,5}$/i.test(value);
+}
+
+function monitorBuildWifiDisplayRows(wifi, hints, neighbours, leases) {
+	const direct = (wifi || []).map(row => Object.assign({}, row));
+	const directMacs = new Set(direct.map(row => String(row.mac || '').toUpperCase()).filter(Boolean));
+	const identities = monitorBuildIpMacMap(hints, neighbours, direct, leases);
+	const dhcp = monitorBuildDhcpIdentity(leases);
+	const neighbourByIp = new Map();
+	for (const row of neighbours || []) {
+		const ip = normalizeMonitorIp(row && row[0]), mac = String(row && row[1] || '').toUpperCase();
+		if (ip && mac) neighbourByIp.set(ip, { mac, state: String(row[2] || '').toUpperCase() });
+	}
+	const byUpstream = {}, infrastructureNames = {}, bridgeMacs = new Set();
+	const hintName = mac => {
+		const h = hints[mac] || hints[String(mac || '').toLowerCase()] || {};
+		return String(h.name || '').trim();
+	};
+	for (const ip of Object.keys(identities)) {
+		const upstream = neighbourByIp.get(ip), endpoint = identities[ip];
+		if (!upstream || !directMacs.has(upstream.mac) || upstream.mac === endpoint) continue;
+		bridgeMacs.add(upstream.mac);
+		const name = dhcp.ipName[ip] || hintName(endpoint);
+		if (monitorIsInfrastructureName(name)) {
+			infrastructureNames[upstream.mac] = name.replace(/\.lan$/i, '');
+			continue;
+		}
+		const rows = byUpstream[upstream.mac] || (byUpstream[upstream.mac] = {});
+		rows[endpoint] = { mac: endpoint, ip, upstream: upstream.mac, state: upstream.state };
+	}
+	const enriched = direct.map(row => {
+		const mac = String(row.mac || '').toUpperCase(), bridge = bridgeMacs.has(mac);
+		return Object.assign({}, row, {
+			proxyStation: bridge,
+			displayName: infrastructureNames[mac] || (bridge ? '' : hintName(mac))
 		});
-		tip.replaceChildren(...rows);
-		tip.removeAttribute('hidden');
-		tip.classList.toggle('left', pct > 55);
-		tip.style.left = pct + '%';
+	});
+	const inferred = [];
+	for (const upstream of Object.keys(byUpstream)) {
+		for (const row of Object.values(byUpstream[upstream])) inferred.push({
+			mac: row.mac, ip: row.ip, ssid: _('За ретранслятором'), band: 'proxy', proxy: true,
+			upstream: row.upstream, proxyState: row.state, signal: null, rx: null, tx: null,
+			connected_time: null
+		});
 	}
-
-	const onMove = ev => {
-		const r = plotw.getBoundingClientRect();
-		if (!r.width) return;
-		hoverF = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
-		showTip(hoverF);
-	};
-	plotw.addEventListener('pointermove', onMove);
-	plotw.addEventListener('pointerdown', onMove);
-	plotw.addEventListener('pointerleave', hideTip);
-	plotw.addEventListener('pointercancel', hideTip);
-
-	return {
-		el,
-		update(times, data, max, view) {
-			/* max: { left, right }; view: { win, end, labels } for ranges other than the live 5 minutes */
-			const win = view && view.win || WINDOW;
-			const now = view && view.end || (times.length ? times[times.length - 1] : 0);
-			if (view && view.labels && view.labels.join('|') !== xKey) {
-				xKey = view.labels.join('|');
-				xl.replaceChildren(...view.labels.map(t => E('span', {}, t)));
-			}
-			opts.series.forEach((s, i) => {
-				const vals = data[s.key] || [];
-				const m = (s.axis === 'right' ? max.right : max.left) || 1;
-				const segs = [];
-				let cur0 = null;
-				for (let k = 0; k < times.length; k++) {
-					if (vals[k] == null) { if (s.gaps) cur0 = null; continue; }
-					if (now - times[k] > win) continue;
-					const x = Math.max(0, W - (now - times[k]) / win * W);
-					const y = H - Math.min(1, vals[k] / m) * (H - 1) - .5;
-					if (!cur0) { cur0 = []; segs.push(cur0); }
-					cur0.push([ x, y ]);
-				}
-				const pl = nfPlot(segs, H);
-				parts[i].line.setAttribute('d', pl.line);
-				parts[i].area.setAttribute('d', s.fill !== 0 ? pl.area : '');
-			});
-			setLabels(yl, max.left, opts.fmtLeft);
-			if (opts.right) setLabels(yr, max.right, opts.fmtRight);
-			cur = { times, data, max, now, win };
-			if (hoverF != null) showTip(hoverF);
-		}
-	};
+	return enriched.concat(inferred);
 }
 
-function sparkline(cls) {
-	const W = 100, H = 30;
-	const area = SVG('path', { class: 'nfm-spark-a ' + cls });
-	const line = SVG('path', { fill: 'none', 'stroke-width': 1.6, 'vector-effect': 'non-scaling-stroke', class: 'nfm-line ' + cls });
-	return {
-		el: SVG('svg', { class: 'nfm-spark', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' }, [ area, line ]),
-		update(times, vals, max) {
-			const now = times[times.length - 1] || 0, pts = [];
-			for (let k = 0; k < times.length; k++) {
-				if (vals[k] == null) continue;
-				pts.push([ Math.max(0, W - (now - times[k]) / WINDOW * W), H - Math.min(1, vals[k] / max) * (H - 2) - 1 ]);
-			}
-			const pl = nfPlot([ pts ], H);
-			line.setAttribute('d', pl.line);
-			area.setAttribute('d', pl.area);
-		}
+function sumMonitorAppDeviceTraffic(data, fromDate, hints, neighbours, wifi, routerIps, leases) {
+	/* Backward compatibility: older callers passed routerIps as argument four. */
+	if (neighbours && typeof neighbours.has === 'function' && !Array.isArray(neighbours)) {
+		routerIps = neighbours; neighbours = []; wifi = []; leases = [];
+	}
+	const ipMac = monitorBuildIpMacMap(hints, neighbours, wifi, leases), totals = {};
+	const add = (ip, down, up) => {
+		const norm = normalizeMonitorIp(ip);
+		const mac = ipMac[norm] || '';
+		const key = routerIps && routerIps.has && routerIps.has(ip) ? 'router' : mac || 'ip:' + norm;
+		const row = totals[key] || (totals[key] = { key, mac, ip, total: 0 });
+		row.total += trafficBytes(down) + trafficBytes(up);
 	};
+	for (const row of data && data.day || []) add(row[0], row.length >= 5 ? row[3] : row[2], row.length >= 5 ? row[4] : row[3]);
+	for (const row of data && data.hist || []) {
+		if (Number(row[0]) < Number(fromDate)) continue;
+		add(row[1], row.length >= 6 ? row[4] : row[3], row.length >= 6 ? row[5] : row[4]);
+	}
+	return Object.values(totals).filter(row => row.total > 0).sort((a, b) => b.total - a.total);
 }
+
+function sumMonitorDeviceDailyTraffic(rows, hints, neighbours, wifi, routerIps, leases) {
+	const ipMac = monitorBuildIpMacMap(hints, neighbours, wifi, leases), totals = {};
+	for (const [ip, down, up] of rows || []) {
+		if (routerIps && routerIps.has && routerIps.has(ip)) continue;
+		const norm = normalizeMonitorIp(ip), mac = ipMac[norm] || '', key = mac || 'ip:' + norm;
+		const row = totals[key] || (totals[key] = { mac, ip, total: 0 });
+		row.total += trafficBytes(down) + trafficBytes(up);
+		if (row.ip.indexOf(':') >= 0 && String(ip).indexOf(':') < 0) row.ip = ip;
+	}
+	return Object.values(totals).filter(row => row.total > 0).sort((a, b) => b.total - a.total);
+}
+
+function monitorDeviceOwnsHistoricalRow(deviceMac, deviceIps, rowIp, rowMac) {
+	const mac = String(deviceMac || '').toUpperCase();
+	const historicalMac = String(rowMac || '').toUpperCase();
+	/* Наличие MAC в архиве запрещает fallback по IP: адрес мог перейти другому клиенту. */
+	if (historicalMac && historicalMac !== '-') return !!mac && historicalMac === mac;
+	return !!rowIp && !!deviceIps && deviceIps.has(normalizeMonitorIp(rowIp));
+}
+
+/* ---------- widgets ---------- */
 
 const CARD_ICONS = [
 	[ /^Wi.Fi:|сигнал Wi.Fi|Wi-Fi 信号/i, 'wifi' ], [ /журнал|日志|更新/i, 'events' ], [ /хранен|износ|存储|闪存|损耗/i, 'disk' ], [ /канал|信道|带宽|频段/i, 'net' ], [ /служб|服务/i, 'quick' ],
@@ -465,6 +638,7 @@ const CSS = `
 .nfm-ti[data-ic='hist'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5M12 7v5l3 2'/%3E%3C/svg%3E"); }
 .nfm-ti[data-ic='wifi'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0'/%3E%3Cpath d='M12 19.5h.01'/%3E%3C/svg%3E"); }
 .nfm-ti[data-ic='devs'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='11' rx='2'/%3E%3Cpath d='M8 20h8M12 16v4'/%3E%3C/svg%3E"); }
+.nfm-ti[data-ic='apps'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='M8 16V9M13 16V5M18 16v-4'/%3E%3C/svg%3E"); }
 .nfm-ti[data-ic='diag'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l2-6 4 12 2-6h6'/%3E%3C/svg%3E"); }
 .nfm-ti[data-ic='sec'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
 .nfm-ti[data-ic='log'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E"); }
@@ -634,10 +808,38 @@ const CSS = `
   .nfm-card-title > .nfm-spacer { flex: 0 0 100%; height: 0; margin: 0; }
   .nfm-card-title > .nfm-note-s, .nfm-card-title > .nfm-legend { flex: 1 0 100%; }
 }
-.nfm-cfg-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-.nfm-cfg-g { border: 1px solid var(--nfm-border); border-radius: var(--nfm-r); background: var(--nfm-card2); padding: 12px 14px 14px; min-width: 0; }
-.nfm-cfg-g h4 { margin: 0 0 10px; padding: 0; border: 0; font-size: 13px; font-weight: 600; color: var(--nfm-text); }
-.nfm-cfg-g .nfm-cfg { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.nfm-cfg-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+.nfm .nfm-cfg-g { border:1px solid var(--nfm-border); border-radius:var(--nfm-r); background:var(--nfm-card2); padding:0; min-width:0; overflow:hidden; align-self:start; }
+.nfm .nfm-cfg-head { display:flex; align-items:center; gap:10px; min-height:52px; margin:0; padding:9px 14px; list-style:none; cursor:pointer; color:var(--nfm-text); font-size:13px; font-weight:700; background:transparent; border-bottom:1px solid transparent; }
+.nfm .nfm-cfg-head::-webkit-details-marker { display:none; }
+.nfm .nfm-cfg-g[open] > .nfm-cfg-head { border-bottom-color:var(--nfm-border); }
+html #view .nfm-card.nfm-cfg-settings-card:focus-within { border-color:var(--nfm-border); }
+.nfm-cfg-icon { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px; border-radius:10px; color:var(--blue,#1688f8); background:color-mix(in srgb,var(--blue,#1688f8) 14%,var(--nfm-card)); }
+.nfm-cfg-icon svg { display:block; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.nfm-cfg-heading { min-width:0; flex:1; }
+.nfm-cfg-chevron { color:var(--nfm-dim); font-size:17px; transition:transform .18s ease; flex:none; }
+.nfm-cfg-g:not([open]) .nfm-cfg-chevron { transform:rotate(-90deg); }
+.nfm-cfg-body { padding:13px 14px 15px; min-width:0; }
+.nfm-cfg-g .nfm-cfg { grid-template-columns:minmax(0,1fr); gap:10px; align-content:start; }
+.nfm .nfm-cfg-telegram { margin-top:14px; padding:14px; }
+.nfm-tg-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:start; }
+.nfm .nfm-tg-grid .nfm-cfg-g { background:var(--nfm-card); }
+.nfm .nfm-tg-grid .nfm-cfg-body { box-sizing:border-box; }
+.nfm-cfg-i.nfm-cfg-toggle { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:12px; min-height:38px; width:100%; min-width:0; box-sizing:border-box; color:var(--nfm-text); line-height:1.35; }
+.nfm-cfg-toggle .nfm-cfg-f { display:flex; flex:0 0 44px; width:44px; min-width:44px; justify-content:flex-end; align-items:center; margin-left:auto; }
+.nfm-cfg-i.nfm-cfg-toggle > .nfm-cfg-f > input.nfm-toggle[type="checkbox"] { appearance:none !important; -webkit-appearance:none !important; display:block !important; position:relative; flex:0 0 40px; width:40px !important; min-width:40px !important; max-width:40px; height:23px !important; min-height:23px; padding:0 !important; margin:0 !important; border:1px solid var(--nfm-border) !important; border-radius:99px !important; background:var(--nfm-card2) !important; box-shadow:none !important; cursor:pointer; }
+.nfm-cfg-i.nfm-cfg-toggle > .nfm-cfg-f > input.nfm-toggle[type="checkbox"]::before { content:''; position:absolute; top:2px; left:2px; width:17px; height:17px; border:0; border-radius:50%; background:var(--nfm-dim); transform:none; transition:transform .18s ease,background .18s ease; }
+.nfm-cfg-i.nfm-cfg-toggle > .nfm-cfg-f > input.nfm-toggle[type="checkbox"]:checked { background:var(--blue,#1688f8) !important; border-color:var(--blue,#1688f8) !important; }
+.nfm-cfg-i.nfm-cfg-toggle > .nfm-cfg-f > input.nfm-toggle[type="checkbox"]:checked::before { transform:translateX(17px); background:#fff; }
+.nfm-cfg-i.nfm-cfg-toggle > .nfm-cfg-f > input.nfm-toggle[type="checkbox"]:focus-visible { outline:2px solid var(--blue,#1688f8); outline-offset:2px; }
+.nfm-cfg-actions { position:sticky; bottom:8px; z-index:4; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px -2px 0; padding:10px; border:1px solid var(--nfm-border); border-radius:var(--nfm-r); background:var(--nfm-card); box-shadow:0 8px 24px rgba(30,70,120,.12); backdrop-filter:blur(16px); }
+.nfm-cfg-actions .nfm-act { min-height:36px; white-space:normal; }
+.nfm-cfg-actions .nfm-act:first-child { background:var(--blue,#1688f8); color:#fff; border-color:transparent; }
+.nfm-cfg-help { margin-top:10px; color:var(--nfm-dim); font-size:12px; }
+.nfm-cfg-help summary { cursor:pointer; color:var(--nfm-text); font-weight:600; padding:6px 0; }
+.nfm-cfg-help > div { padding:8px 0 2px; line-height:1.55; }
+@media (max-width:900px) { .nfm-cfg-layout { grid-template-columns:repeat(2,minmax(0,1fr)); } .nfm-tg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:680px) { .nfm-cfg-layout,.nfm-tg-grid { grid-template-columns:minmax(0,1fr); } .nfm .nfm-cfg-head { min-height:48px; padding:8px 11px; } .nfm .nfm-cfg-body { padding:11px; } .nfm-cfg-actions { position:static; } .nfm-cfg-actions .nfm-act { flex:1 1 100%; } }
 .nfm-table .r { text-align: right; font-variant-numeric: tabular-nums; }
 .nfm-chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 99px; background: var(--nfm-card2); border: 1px solid var(--nfm-border); color: var(--nfm-dim); margin-left: 6px; }
 .nfm-rate { display: flex; align-items: baseline; gap: 6px; }
@@ -691,10 +893,68 @@ const CSS = `
 .nfm-ev-i i { width: 8px; height: 8px; border-radius: 50%; background: var(--nfm-dim); }
 .nfm-ev-i.warn i { background: #f7a21b; } .nfm-ev-i.crit i { background: #e5484d; } .nfm-ev-i.ok i { background: #13a10e; }
 .nfm-ev-i time { color: var(--nfm-dim); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nfm-rlog { max-height: min(620px, 68vh); padding: 2px 4px 4px 2px; }
+.nfm-rlog-item { border-bottom: 1px solid color-mix(in srgb, var(--nfm-border) 58%, transparent); }
+.nfm-rlog-item:last-child { border-bottom: 0; }
+.nfm-rlog-item > summary { list-style: none; cursor: pointer; border: 0; border-radius: 6px; padding: 8px 8px; }
+.nfm-rlog-item > summary::-webkit-details-marker { display: none; }
+.nfm-rlog-item > summary::marker { content: ''; }
+.nfm-rlog-item > summary:hover { background: color-mix(in srgb, var(--nfm-card2) 74%, transparent); }
+.nfm-rlog .nfm-ev-i { grid-template-columns: 8px 118px minmax(0, 1fr); align-items: center; gap: 10px; }
+.nfm-rlog .nfm-ev-i.crit { background: color-mix(in srgb, #e5484d 13%, var(--nfm-card)); box-shadow: inset 2px 0 #e5484d; }
+.nfm-rlog .nfm-ev-i.warn { background: color-mix(in srgb, #e8a30a 9%, var(--nfm-card)); box-shadow: inset 2px 0 color-mix(in srgb, #e8a30a 72%, transparent); }
+.nfm-rlog .nfm-ev-i.notice { background: color-mix(in srgb, #4b9bea 5%, transparent); }
+.nfm-log-line { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.nfm-log-service { flex: 0 0 auto; font-weight: 650; color: var(--nfm-text); }
+.nfm-log-level { flex: 0 0 auto; display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 7px; font-size: 10px; line-height: 1.35; font-weight: 750; letter-spacing: .035em; color: var(--nfm-dim); background: color-mix(in srgb, var(--nfm-dim) 12%, transparent); }
+.nfm-log-level.crit { color: #ff777b; background: color-mix(in srgb, #e5484d 18%, transparent); }
+.nfm-log-level.warn { color: #ffc44d; background: color-mix(in srgb, #e8a30a 18%, transparent); }
+.nfm-log-level.notice, .nfm-log-level.info { color: #72baff; background: color-mix(in srgb, #398be5 16%, transparent); }
+.nfm-log-level.debug { color: var(--nfm-dim); background: color-mix(in srgb, var(--nfm-dim) 10%, transparent); }
+.nfm-log-text { min-width: 0; overflow-wrap: anywhere; }
+.nfm-log-summary, .nfm-log-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+.nfm-log-summary { color: var(--nfm-dim); font-size: 11px; }
+.nfm-log-diagnostics { margin:10px 0 12px; padding:10px; border:1px solid var(--nfm-border); border-radius:9px; background:color-mix(in srgb,var(--nfm-card2) 55%,transparent); }
+.nfm-log-diagnostics-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; margin-bottom:8px; font-size:12px; }
+.nfm-log-diagnostics-head span, .nfm-log-diagnostic small { color:var(--nfm-dim); font-size:11px; font-weight:400; }
+.nfm-log-diagnostic-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:7px; }
+.nfm-log-diagnostic { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 8px; align-items:center; padding:8px 10px; border:1px solid var(--nfm-border); border-radius:7px; text-align:left; color:var(--nfm-text); background:var(--nfm-card); cursor:pointer; }
+.nfm-log-diagnostic:hover, .nfm-log-diagnostic.on { border-color:var(--nfm-accent); background:var(--nfm-card2); }
+.nfm-log-diagnostic b { font-size:13px; font-variant-numeric:tabular-nums; }
+.nfm-log-diagnostic small { grid-column:1/-1; }
+.nfm-log-diagnostic.crit b { color:#ff777b; } .nfm-log-diagnostic.warn b { color:#ffc44d; }
+.nfm-log-diagnostics-empty { color:var(--nfm-dim); font-size:11px; }
+.nfm-log-repeat { flex:0 0 auto; padding:2px 7px; border:1px solid var(--nfm-border); border-radius:999px; color:var(--nfm-text); background:var(--nfm-card2); font-size:10px; font-weight:700; }
+.nfm-log-occurrences { display:grid; gap:5px; margin:0 0 8px; }
+.nfm-log-occurrences > div { display:grid; grid-template-columns:150px 110px minmax(0,1fr); gap:8px; padding:5px 7px; border-radius:5px; background:color-mix(in srgb,var(--nfm-card) 75%,transparent); font-size:11px; }
+.nfm-log-occurrences time, .nfm-log-occurrences > div > span:nth-child(2) { color:var(--nfm-dim); }
+@media (max-width:720px) { .nfm-log-occurrences > div { grid-template-columns:1fr; gap:2px; } .nfm-log-diagnostic-list { grid-template-columns:1fr 1fr; } }
+@media (max-width:420px) { .nfm-log-diagnostic-list { grid-template-columns:1fr; } }
+
+.nfm-log-count { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--nfm-border); border-radius: 999px; background: var(--nfm-card2); }
+.nfm-log-count b { color: var(--nfm-text); font-variant-numeric: tabular-nums; }
+.nfm-log-count.crit b { color: #ff777b; } .nfm-log-count.warn b { color: #ffc44d; } .nfm-log-count.info b { color: #72baff; }
+.nfm-log-tab-count { display: inline-block; min-width: 18px; margin-left: 5px; padding: 1px 5px; border-radius: 999px; background: color-mix(in srgb, var(--nfm-dim) 14%, transparent); font-size: 10px; font-variant-numeric: tabular-nums; }
+.nfm-log-tools { margin: 8px 0 10px; }
+.nfm-log-tools .nfm-btn { min-height: 30px; }
+.nfm-log-status { margin-left: auto; color: var(--nfm-dim); font-size: 11px; }
+.nfm-log-detail { margin: 0 8px 9px 136px; padding: 10px 12px; border: 1px solid var(--nfm-border); border-radius: 7px; background: var(--nfm-card2); }
+.nfm-log-detail-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.nfm-log-detail-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--nfm-dim); font-size: 11px; }
+.nfm-log-detail-meta b { color: var(--nfm-text); font-weight: 600; }
+.nfm-log-full { margin: 0; padding: 8px 10px; border-radius: 5px; background: color-mix(in srgb, var(--nfm-card) 85%, transparent); color: var(--nfm-text); font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nfm-log-more { display: flex; justify-content: center; padding: 8px 0 2px; }
+@media (max-width: 720px) {
+  .nfm-rlog .nfm-ev-i { grid-template-columns: 7px 88px minmax(0, 1fr); gap: 6px; padding: 8px 5px; }
+  .nfm-rlog .nfm-ev-i time { font-size: 10px; }
+  .nfm-log-detail { margin-left: 8px; }
+  .nfm-log-status { width: 100%; margin-left: 0; }
+}
 .nfm-tiles.t4 { grid-template-columns: 1fr 1fr; }
 .nfm-cfg { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px 18px; }
-.nfm-cfg-i { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--nfm-dim); }
-.nfm-cfg-f { display: flex; align-items: center; gap: 8px; }
+.nfm-cfg-i { display: flex; flex-direction: column; gap: 4px; min-width:0; font-size: 12.5px; color: var(--nfm-dim); }
+.nfm-cfg-f { display: flex; align-items: center; gap: 8px; width:100%; min-width:0; }
+.nfm-cfg-f > .nfm-in { flex:1 1 0; min-width:0; box-sizing:border-box; }
 .nfm-cfg-f em { font-style: normal; min-width: 22px; }
 .nfm-in { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px; background: var(--nfm-card); color: var(--nfm-text); border: 1px solid var(--nfm-border); width: 100%; height: auto; }
 .nfm-diag { width: 100%; height: 320px; font: 12px/1.45 ui-monospace, Consolas, monospace; padding: 10px; border-radius: 6px; background: var(--nfm-card2); color: var(--nfm-text); border: 1px solid var(--nfm-border); resize: vertical; }
@@ -716,11 +976,8 @@ return view.extend({
 	render(data) {
 		const board = data[0] || {}, ifdump = (data[1] || {}).interface || [], hints = data[2] || {};
 
-		/* ip -> host name */
-		const names = {};
-		for (const mac in hints)
-			for (const ip of (hints[mac].ipaddrs || []))
-				names[ip] = hints[mac].name || ip;
+		/* Names are filled only after the DHCP-backed identity resolver is available. */
+		const names = {}, routerNameIps = new Set();
 		/* собственные адреса роутера (LAN и WAN) подписываем «Роутер» */
 		/* адреса самого роутера: текущие, прежние внешние (провайдер их меняет) и вся внешняя подсеть. Их трафик повторяет трафик устройств (VPN, прокси)
 		   или служебный, поэтому в «устройства» не входит */
@@ -737,7 +994,7 @@ return view.extend({
 				}
 			};
 		})();
-		for (const i of ifdump) for (const a of (i['ipv4-address'] || [])) if (a.address) { routerIps.add(a.address); if (!names[a.address] || names[a.address] === a.address) names[a.address] = _('Роутер'); }
+		for (const i of ifdump) for (const a of (i['ipv4-address'] || [])) if (a.address) { routerIps.add(a.address); routerNameIps.add(a.address); names[a.address] = _('Роутер'); }
 
 		/* device -> logical interface, default-route device */
 		const devRole = {};
@@ -754,9 +1011,24 @@ return view.extend({
 		const S = {
 			times: [], cpu: [], mem: [], temp: [], cores: [], net: {},
 			prev: null, last: null, full: null, wifi: undefined, prevProcs: null, procRate: {},
-			paused: false, tick: 0, iface: null, tab: 'overview', sort: 'mem', filter: '',
-				at: {}, alerts: undefined, devs: undefined, devDay: 'day', hist: undefined, range: 'h'
+			paused: false, rlAuto: true, rlLimit: 300, rlExpanded: {}, tick: 0, iface: null, tab: 'overview', sort: 'mem', filter: '',
+				at: {}, alerts: undefined, devs: undefined, devDay: 'day', hist: undefined, range: 'h', appTraffic: undefined, appPeriod: 'day', appDevice: ''
 		};
+
+		function refreshIdentityNames() {
+			for (const ip of Object.keys(names)) if (!routerNameIps.has(ip)) delete names[ip];
+			const dv = S.devs || {};
+			/* Older monitor backends do not expose DHCP leases. Do not rebuild
+			 * IP labels from host hints alone: they may carry proxy-neighbour aliases. */
+			if (!Array.isArray(dv.leases)) return;
+			const dhcp = monitorBuildDhcpIdentity(dv.leases);
+			const ipMac = monitorBuildIpMacMap(hints, dv.neigh || [], S.wifi, dv.leases);
+			for (const ip of Object.keys(ipMac)) {
+				const mac = ipMac[ip], h = hints[mac] || hints[String(mac).toLowerCase()] || {};
+				const name = dhcp.ipName[ip] || h.name || '';
+				if (name) names[ip] = String(name).trim();
+			}
+		}
 
 		try {
 			const saved = JSON.parse(window.sessionStorage.getItem(STORE_KEY) || 'null');
@@ -771,7 +1043,17 @@ return view.extend({
 		} catch (e) {}
 
 		/* ---------- build DOM ---------- */
-		const rCpu = ring('c-cpu'), rTemp = ring('c-temp'), rMem = ring('c-mem'), rFlash = ring('c-flash'), rNet = ring('c-down');
+		const rCpu = ring('c-cpu'), rTemp = ring('c-temp'), rMem = ring('c-mem'), rNet = ring('c-down');
+		const flashFill = E('i'), flashPct = E('b', {}, '–');
+		const rFlash = {
+			el: E('div', { class: 'nfm-flash-meter' }, E('div', { class: 'nfm-flash-track' }, flashFill)),
+			set(pct, text) {
+				const p = Math.max(0, Math.min(100, Number(pct) || 0));
+				flashFill.style.width = p + '%';
+				flashFill.className = p >= 90 ? 'hot' : p >= 75 ? 'warn' : '';
+				flashPct.textContent = text || '–';
+			}
+		};
 		const T = {};  /* text refs */
 		const t = (key, cls) => (T[key] = E('span', { class: cls || '' }, '–'));
 
@@ -826,7 +1108,36 @@ return view.extend({
 			metric(rMem, _('Память'), E('div', { class: 'nfm-v' }, [ t('memMain') ]), E('div', { class: 'nfm-s' }, [ t('memSub') ])),
 			metric(rNet, _('Интернет'), E('div', { class: 'nfm-v' }, [ t('netMain') ]), E('div', { class: 'nfm-s' }, [ t('netSub') ]))
 		]);
-		const flashCard = metric(rFlash, _('Флеш'), E('div', { class: 'nfm-v' }, [ t('flashMain') ]), E('div', { class: 'nfm-s' }, [ t('flashSub') ]));
+		const flashCard = E('section', { class: 'nfm-card nfm-flash-card' }, [
+			E('div', { class: 'nfm-flash-head' }, [
+				E('div', { class: 'nfm-flash-heading' }, [
+					E('span', { class: 'nfm-flash-icon' }, SVG('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [
+						SVG('ellipse', { cx: 12, cy: 5, rx: 8, ry: 3, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8 }),
+						SVG('path', { d: 'M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8 })
+					])),
+					E('div', {}, [
+						E('div', { class: 'nfm-flash-title' }, _('Флеш-память')),
+						E('span', { class: 'nfm-flash-caption' }, _('Накопитель роутера'))
+					])
+				]),
+				E('span', { class: 'nfm-flash-percent' }, flashPct)
+			]),
+			E('div', { class: 'nfm-flash-values' }, [
+				E('div', { class: 'nfm-flash-primary' }, [ t('flashMain') ]),
+				E('div', { class: 'nfm-flash-secondary' }, [ t('flashSub') ])
+			]),
+			rFlash.el,
+			E('div', { class: 'nfm-flash-stats' }, [
+				E('div', { class: 'nfm-flash-stat' }, [
+					E('span', {}, _('Всего')),
+					E('b', {}, [ t('flashTotal') ])
+				]),
+				E('div', { class: 'nfm-flash-stat' }, [
+					E('span', {}, _('Свободно')),
+					E('b', {}, [ t('flashFree') ])
+				])
+			])
+		]);
 
 		const mainChart = chart({
 			right: true,
@@ -993,14 +1304,14 @@ return view.extend({
 				E('div', { class: 'nfm-note-s', style: 'margin-top:8px' }, _('Показаны десять самых «толстых» программ. «Возможна утечка» ставится, если память почти все замеры только росла и выросла больше чем на 30% и 5 МБ.')));
 		}
 		const procs = E('div', { hidden: true }, [
-			E('div', { class: 'nfm-grid nfm-g21' }, [ card(_('Ядра процессора'), E('div', {}, [ coresBox, tiles ])), flashCard ]),
+			E('div', { class: 'nfm-grid nfm-g21 nfm-proc-overview' }, [ card(_('Ядра процессора'), E('div', {}, [ coresBox, tiles ])), flashCard ]),
 			card([ _('Кто сколько занимает'), E('span', { class: 'nfm-note' }, _('память программ — примерно: общие библиотеки входят в каждую')) ], E('div', {}, [ memStack, memLegend ])),
+			card([ _('Память по программам за период'), E('span', { class: 'nfm-spacer' }), pmPer ], pmBox),
 			card([ _('Программы'), E('span', { class: 'nfm-spacer' }),
 				E('input', { class: 'nfm-search', type: 'search', placeholder: _('Поиск…'), input: ev => { S.filter = ev.target.value.toLowerCase(); refresh(); } }) ],
 				E('table', { class: 'nfm-table' }, [
 					E('thead', {}, E('tr', {}, [ E('th', {}, _('Имя')), E('th', { class: 'r' }, _('Процессов')),
-						sortTh('cpu', _('Процессор ↓'), 'r'), sortTh('mem', _('Память ↓'), 'r') ])), procBody ])),
-			card([ _('Память по программам за период'), E('span', { class: 'nfm-spacer' }), pmPer ], pmBox)
+						sortTh('cpu', _('Процессор ↓'), 'r'), sortTh('mem', _('Память ↓'), 'r') ])), procBody ]))
 		]);
 
 		/* history tab */
@@ -1027,11 +1338,12 @@ return view.extend({
 			[ 'CT_MAX_PCT', _('Таблица соединений заполнена'), '%' ], [ 'CPU_MAX_PCT', _('Загрузка процессора'), '%' ],
 			[ 'CPU_MINUTES', _('…и держится дольше'), _('мин') ],
 			[ 'PING_TARGET', _('Проверка интернета: адрес 1'), '', 'text' ], [ 'PING_TARGET2', _('Проверка интернета: адрес 2'), '', 'text' ],
-			[ 'PERSIST_DIR', _('Папка для сохранения истории'), '', 'text', _('— только в памяти —') ],
-			[ 'PERSIST_HOURS', _('Сохранять историю на накопитель'), _('ч') ], [ 'HIST_DAYS', _('Длинная история (шаг 30 мин), суток 7–90'), _('сут') ], [ 'PERSIST_ANY', _('Разрешить сохранение на встроенный накопитель (0/1)'), '' ], [ 'JOURNAL', _('Журнал обрывов и перезагрузок (0/1)'), '' ], [ 'WIFI_HIST', _('История сигнала Wi-Fi (0/1)'), '' ],
+			[ 'PERSIST_DIR', _('Папка для сохранения истории'), '', 'text', _('например /mnt/sda1/nightfall; /overlay — только с разрешением') ],
+			[ 'PERSIST_HOURS', _('Сохранять историю на накопитель'), _('ч') ], [ 'HIST_DAYS', _('Длинная история (шаг 30 мин), суток 7–90'), _('сут') ], [ 'BACKUP_KEEP', _('Хранить резервных копий на USB/SD (1–20)'), _('шт') ], [ 'PERSIST_ANY', _('Разрешить запись во внутреннюю флеш-память (износ и свободное место)'), '' ], [ 'JOURNAL', _('Журнал обрывов и перезагрузок (0/1)'), '' ], [ 'WIFI_HIST', _('История сигнала Wi-Fi (0/1)'), '' ],
 			[ 'SPEED_URL', _('Файл для замера скорости'), '', 'text' ], [ 'SPEED_STREAMS', _('Потоков при замере скорости (1–8)'), '' ],
 			[ 'NEWDEV', _('Сообщать о новых устройствах (0/1)'), '' ],
 			[ 'LITE', _('Режим Lite для слабого роутера: опрос раз в 60 с, без учёта по приложениям и истории Wi‑Fi (0/1)'), '' ],
+			[ 'APPS', _('Учёт трафика по приложениям (0/1)'), '' ],
 			[ 'TG', _('Отправлять уведомления в Telegram (0/1)'), '' ], [ 'TG_ALERTS', _('Слать предупреждения и перезагрузки (0/1)'), '' ], [ 'TG_BOT', _('Бот с кнопками: меню, блокировка, перезагрузка (0/1)'), '' ], [ 'TG_CLEAN', _('Бот убирает за собой: ответ всегда внизу, команды удаляются (0/1)'), '' ], [ 'TG_UPDATES', _('Сообщать в Telegram о новых версиях темы (0/1)'), '' ], [ 'TG_SEC', _('Сообщать в Telegram о всплеске неудачных входов (0/1)'), '' ], [ 'TG_WIDGETS', _('Живые виджеты в боте: «Статус» с кольцами, только личный чат (0/1)'), '' ], [ 'TG_REPORT', _('Ежедневный отчёт в Telegram, время'), '', 'text', _('например 21:00, пусто = выкл') ],
 			[ 'TG_TOKEN', _('Токен бота (от @BotFather)'), '', 'password', _('не задан') ], [ 'TG_CHAT', 'Chat id', '', 'text', _('число, определяется кнопкой') ],
 			[ 'TG_USERS', _('Кому управлять ботом в группе (id через запятую)'), '', 'text', _('нужно, только если chat id группы') ],
@@ -1040,6 +1352,7 @@ return view.extend({
 		];
 		const cfgInputs = {};
 		const cfgMsg = E('span', { class: 'nfm-note-s' });
+		const backupMsg = E('span', { class: 'nfm-note-s' });
 		/* Telegram: сначала сохраняем введённое, потом просим роутер определить chat id или отправить проверочное сообщение */
 		const tgMsg = E('div', { class: 'nfm-note-s', style: 'margin-top:6px' });
 		const tgRun = cmd => {
@@ -1051,7 +1364,7 @@ return view.extend({
 			});
 		};
 		const tgTools = E('div', { style: 'margin-top:10px' }, [
-			E('div', { class: 'nfm-note-s' }, _('Как настроить: 1) в Telegram найдите @BotFather, создайте бота командой /newbot и вставьте токен выше; 2) откройте своего бота и нажмите Start; 3) нажмите «Определить chat id», затем «Отправить проверку»; 4) включите «Отправлять уведомления» (1) и сохраните. После этого боту можно писать команды: /status, /clients, /traffic, /apps, /speed, /help (отвечает только вам).')),
+			E('div', { class: 'nfm-note-s' }, _('Как настроить: 1) в Telegram найдите @BotFather, создайте бота командой /newbot и вставьте токен выше; 2) откройте своего бота и нажмите Start; 3) нажмите «Определить chat id», затем «Отправить проверку»; 4) включите переключатель «Отправлять уведомления» и сохраните. После этого боту можно писать команды: /status, /clients, /traffic, /apps, /speed, /help (отвечает только вам).')),
 			E('div', { class: 'nfm-actions', style: 'margin:8px 0 0' }, [
 				E('button', { class: 'nfm-act', click: () => tgRun('chatid').then(r => { if (!r) return; if (r.ok) { cfgInputs.TG_CHAT.value = r.chat; callCfg([ 'set', 'TG_CHAT=' + r.chat ]); tgMsg.textContent = _('Chat id найден: ') + r.chat; } else tgMsg.textContent = r.error; }) }, _('Определить chat id')),
 				E('button', { class: 'nfm-act', click: () => tgRun('test').then(r => { if (r) tgMsg.textContent = r.ok ? _('Сообщение отправлено, проверьте Telegram.') : _('Не отправлено: ') + r.error; }) }, _('Отправить проверку')),
@@ -1099,26 +1412,110 @@ return view.extend({
 			}));
 		}
 
+		const cfgBoolKeys = new Set([ 'PERSIST_ANY', 'JOURNAL', 'WIFI_HIST', 'NEWDEV', 'LITE', 'APPS', 'TG', 'TG_ALERTS', 'TG_BOT', 'TG_CLEAN', 'TG_UPDATES', 'TG_SEC', 'TG_WIDGETS' ]);
+		function cfgField(k) {
+			const field = CFG_FIELDS.find(f => f[0] === k);
+			if (!field) return null;
+			const [ key, label, unit, type, placeholder ] = field;
+			if (cfgBoolKeys.has(key)) {
+				cfgInputs[key] = E('input', { class: 'nfm-toggle', type: 'checkbox', role: 'switch', 'aria-label': label });
+				return E('label', { class: 'nfm-cfg-i nfm-cfg-toggle' }, [ label.replace(/\s*\(0\/1\)$/, ''), E('span', { class: 'nfm-cfg-f' }, cfgInputs[key]) ]);
+			}
+			cfgInputs[key] = E('input', { class: 'nfm-in', type: type || 'number', placeholder: placeholder || '' });
+			return E('label', { class: 'nfm-cfg-i' }, [ label,
+				E('span', { class: 'nfm-cfg-f' }, [ cfgInputs[key], unit ? E('em', {}, unit) : '' ]) ]);
+		}
+		function cfgGroup(title, keys, extra, cls) {
+			const icons = {
+				[_('Температура и память')]: [ 'path', { d: 'M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-.8.7-1 1.3-1 2H9c0-.7-.2-1.3-1-2Z' } ],
+				[_('Процессор и соединения')]: [ 'fragment', [
+					[ 'rect', { x: 6, y: 6, width: 12, height: 12, rx: 2 } ],
+					[ 'path', { d: 'M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4' } ]
+				] ],
+				[_('Проверка интернета')]: [ 'fragment', [
+					[ 'circle', { cx: 12, cy: 12, r: 9 } ],
+					[ 'path', { d: 'M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18' } ]
+				] ],
+				[_('Замер скорости')]: [ 'fragment', [
+					[ 'path', { d: 'M4 19a9 9 0 1 1 16 0' } ],
+					[ 'path', { d: 'm12 13 4-5M7 19h10' } ],
+					[ 'circle', { cx: 12, cy: 13, r: 1 } ]
+				] ],
+				[_('Хранение истории и резервные копии')]: [ 'fragment', [
+					[ 'ellipse', { cx: 12, cy: 5, rx: 8, ry: 3 } ],
+					[ 'path', { d: 'M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' } ]
+				] ],
+				[_('Режим и функции мониторинга')]: [ 'fragment', [
+					[ 'path', { d: 'M12 2v3m0 14v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1' } ],
+					[ 'circle', { cx: 12, cy: 12, r: 5 } ]
+				] ],
+				[_('Уведомления')]: [ 'fragment', [
+					[ 'path', { d: 'M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4' } ]
+				] ],
+				[_('Управление ботом')]: [ 'fragment', [
+					[ 'rect', { x: 3, y: 7, width: 18, height: 13, rx: 3 } ],
+					[ 'path', { d: 'M12 3v4M8 13h.01M16 13h.01M9 17h6' } ]
+				] ],
+				[_('Подключение и инструменты')]: [ 'fragment', [
+					[ 'path', { d: 'M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4' } ]
+				] ]
+			};
+			function cfgIcon() {
+				const spec = icons[title] || [ 'circle', { cx: 12, cy: 12, r: 8 } ];
+				const svg = SVG('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' });
+				if (spec[0] === 'fragment')
+					spec[1].forEach(([ tag, attrs ]) => svg.appendChild(SVG(tag, attrs)));
+				else
+					svg.appendChild(SVG(spec[0], spec[1]));
+				return svg;
+			}
+			return E('details', { class: 'nfm-cfg-g' + (cls ? ' ' + cls : ''), open: true }, [
+				E('summary', { class: 'nfm-cfg-head' }, [
+					E('span', { class: 'nfm-cfg-icon', 'aria-hidden': 'true' }, cfgIcon()),
+					E('span', { class: 'nfm-cfg-heading' }, title),
+					E('span', { class: 'nfm-cfg-chevron', 'aria-hidden': 'true' }, '⌄')
+				]),
+				E('div', { class: 'nfm-cfg-body' }, [
+					E('div', { class: 'nfm-cfg' }, keys.map(cfgField).filter(Boolean)),
+					extra || ''
+				])
+			]);
+		}
 		const cfgCard = card(_('Настройки предупреждений'), E('div', {}, [
-			E('div', { class: 'nfm-cfg-groups' }, [
-				[ _('Температура и память'), [ 'TEMP_WARN', 'TEMP_CRIT', 'MEM_MIN_PCT', 'FLASH_MAX_PCT' ] ],
-				[ _('Процессор и соединения'), [ 'CPU_MAX_PCT', 'CPU_MINUTES', 'CT_MAX_PCT' ] ],
-				[ _('Проверка интернета'), [ 'PING_TARGET', 'PING_TARGET2' ] ],
-				[ _('Хранение истории'), [ 'PERSIST_DIR', 'PERSIST_HOURS', 'HIST_DAYS', 'PERSIST_ANY', 'JOURNAL', 'WIFI_HIST' ] ],
-				[ _('Замер скорости'), [ 'SPEED_URL', 'SPEED_STREAMS' ] ],
-				[ _('Режим работы'), [ 'LITE' ] ],
-				[ _('Новые устройства'), [ 'NEWDEV' ] ],
-				[ _('Уведомления в Telegram'), [ 'TG', 'TG_ALERTS', 'TG_BOT', 'TG_CLEAN', 'TG_UPDATES', 'TG_SEC', 'TG_WIDGETS', 'TG_REPORT', 'TG_TOKEN', 'TG_CHAT', 'TG_USERS', 'TG_PROXY', 'TG_IFACE' ], tgTools ]
-			].map(([ title, keys, extra ]) => E('section', { class: 'nfm-cfg-g' }, [ E('h4', {}, title),
-				E('div', { class: 'nfm-cfg' }, keys.map(k => CFG_FIELDS.find(f => f[0] === k)).filter(Boolean).map(([ k, l, u, type, ph ]) => E('label', { class: 'nfm-cfg-i' }, [ l,
-					E('span', { class: 'nfm-cfg-f' }, [ cfgInputs[k] = E('input', { class: 'nfm-in', type: type || 'number', placeholder: ph || '' }), u ? E('em', {}, u) : '' ]) ]))),
-				extra || '' ]))),
-			E('div', { class: 'nfm-actions', style: 'margin:14px 0 0;align-items:center' }, [
-				E('button', { class: 'nfm-act', click: () => saveCfg() }, _('Сохранить и применить')),
+			E('div', { class: 'nfm-cfg-layout' }, [
+				cfgGroup(_('Температура и память'), [ 'TEMP_WARN', 'TEMP_CRIT', 'MEM_MIN_PCT', 'FLASH_MAX_PCT' ]),
+				cfgGroup(_('Процессор и соединения'), [ 'CPU_MAX_PCT', 'CPU_MINUTES', 'CT_MAX_PCT' ]),
+				cfgGroup(_('Проверка интернета'), [ 'PING_TARGET', 'PING_TARGET2' ]),
+				cfgGroup(_('Замер скорости'), [ 'SPEED_URL', 'SPEED_STREAMS' ]),
+				cfgGroup(_('Хранение истории и резервные копии'), [ 'PERSIST_DIR', 'PERSIST_HOURS', 'HIST_DAYS', 'BACKUP_KEEP', 'PERSIST_ANY', 'JOURNAL', 'WIFI_HIST' ]),
+				cfgGroup(_('Режим и функции мониторинга'), [ 'LITE', 'APPS', 'NEWDEV' ])
+			]),
+			E('section', { class: 'nfm-cfg-g nfm-cfg-telegram' }, [
+				E('h4', {}, _('Telegram — уведомления и управление')),
+				E('div', { class: 'nfm-tg-grid' }, [
+					cfgGroup(_('Уведомления'), [ 'TG', 'TG_ALERTS', 'TG_UPDATES', 'TG_SEC', 'TG_REPORT' ]),
+					cfgGroup(_('Управление ботом'), [ 'TG_BOT', 'TG_CLEAN', 'TG_WIDGETS', 'TG_USERS' ]),
+					cfgGroup(_('Подключение и инструменты'), [ 'TG_TOKEN', 'TG_CHAT', 'TG_PROXY', 'TG_IFACE' ], tgTools)
+				])
+			]),
+			E('div', { class: 'nfm-cfg-actions' }, [
+				E('button', { class: 'nfm-act', click: () => saveCfg() }, _('✓ Сохранить и применить')),
 				E('button', { class: 'nfm-act', click: () => (S.cfg ? Promise.resolve(S.cfg) : callCfg([ 'get' ]).then(c => (S.cfg = c))).then(c => fillCfg(c && c.defaults)) }, _('Значения по умолчанию')),
-				E('button', { class: 'nfm-act', click: () => copyDiag() }, _('Скопировать диагностику')), cfgMsg ]),
-			E('div', { class: 'nfm-note-s', style: 'margin-top:8px' }, _('Пустой адрес 1 отключает проверку интернета. Папка для истории — на USB/SD (не во внутренней флеш-памяти). После сохранения сборщик перезапускается, накопленная история не теряется.'))
-		]));
+				E('button', { class: 'nfm-act', click: () => copyDiag() }, _('Скопировать диагностику')),
+				E('button', { class: 'nfm-act', click: () => {
+					backupMsg.textContent = _('Создаю и проверяю резервную копию…');
+					fs.exec('/usr/libexec/nightfall-backup', [ 'create' ]).then(r => {
+						backupMsg.textContent = ((r.stdout || '') + (r.stderr || '')).trim() || _('Нет ответа от архиватора.');
+					}).catch(e => { backupMsg.textContent = _('Не удалось создать копию: ') + String((e && e.message) || e); });
+				} }, _('Создать резервную копию сейчас'))
+			]),
+			cfgMsg,
+			backupMsg,
+			E('details', { class: 'nfm-cfg-help' }, [
+				E('summary', {}, _('Справка по настройкам')),
+				E('div', {}, _('Для честного разделения трафика укажите известные VPN-серверы в формате IP:порт (через запятую): их внешний трафик будет показан как «VPN». Содержимое внутри зашифрованного туннеля определить нельзя. Пустой адрес 1 отключает проверку интернета. Историю безопаснее хранить на USB/SD. Путь внутри /overlay разрешается только при включённом переключателе внутренней флеш-памяти: это ускоряет износ и может заполнить системный раздел, поэтому оставляйте запас свободного места. Корневой / и /rom всегда запрещены. Резервные копии лежат отдельно в nightfall-backups; если USB отключён, копия временно создаётся в /tmp. После сохранения сборщик перезапускается, накопленная история не теряется.'))
+			])
+		]), 'nfm-cfg-settings-card');
 		const jrnTiles = E('div', { class: 'nfm-tiles t4', style: 'margin-bottom:10px' }, [ [ 'jCnt', _('обрывов за 7 дней') ], [ 'jSum', _('без связи суммарно') ], [ 'jAv', _('доступность') ], [ 'jBoot', _('последняя загрузка') ] ]
 			.map(([ k, l ]) => E('div', { class: 'nfm-tile' }, [ l, T[k] = E('b', {}, '–') ])));
 		const jrnBox = E('div');
@@ -1151,14 +1548,18 @@ return view.extend({
 		/* ---- v1.23.0: диапазоны, рекомендации и журнал подключений Wi‑Fi ---- */
 		/* ---- «Кто дома» (по Wi‑Fi) и необычная активность (по трафику за дни) ---- */
 		function renderDevExtra() {
-			const R = S.wq, cl = S.wifi || [], up = m => String(m).toUpperCase();
-			const here = {}; for (const c of cl) if (c.mac) here[up(c.mac)] = true;
+			const R = S.wq, cl = wifiDisplayRows(), up = m => String(m).toUpperCase();
+			const here = {}, via = {};
+			for (const c of cl) if (c.mac && !c.proxyStation && (!c.proxy || [ 'REACHABLE', 'DELAY', 'PROBE' ].includes(c.proxyState))) {
+				here[up(c.mac)] = true;
+				if (c.proxy) via[up(c.mac)] = true;
+			}
 			const st = {};
 			for (const e of (R && R.events) || []) { const m = up(e[1]), o = st[m] = st[m] || { join: 0, leave: 0 }; if (e[2] === 'join') o.join = Math.max(o.join, e[0]); else o.leave = Math.max(o.leave, e[0]); }
 			for (const m in here) st[m] = st[m] || { join: 0, leave: 0 };
 			const rows = Object.keys(st).map(m => ({ m, home: !!here[m], t: here[m] ? st[m].join : st[m].leave })).sort((a, b) => (b.home - a.home) || (b.t - a.t));
 			homeBox.replaceChildren(...(rows.length ? rows.map(x => E('div', { class: 'nfm-ev-i ' + (x.home ? 'ok' : 'info') }, [ E('i'), E('time', {}, x.home ? _('дома') : _('не в сети')),
-				E('span', {}, devName(x.m) + (x.t ? (x.home ? _(' · подключился ') : _(' · ушёл ')) + fmtTs(x.t) : '')) ])) : [ E('div', { class: 'nfm-empty' }, R || S.wifi ? _('Пока нет данных о подключениях по Wi‑Fi.') : _('Загружаю…')) ]));
+				E('span', {}, devName(x.m) + (via[x.m] ? _(' · через ретранслятор') : '') + (x.t ? (x.home ? _(' · подключился ') : _(' · ушёл ')) + fmtTs(x.t) : '')) ])) : [ E('div', { class: 'nfm-empty' }, R || S.wifi ? _('Пока нет данных о подключениях по Wi‑Fi.') : _('Загружаю…')) ]));
 			/* необычная активность: сегодня заметно больше обычного или устройство отдаёт много больше, чем получает */
 			const base = {};
 			for (const x of (S.dd && S.dd.rows) || []) { const k = x[4] && x[4] !== '-' ? up(x[4]) : x[1]; const b = base[k] = base[k] || {}; b[x[0]] = (b[x[0]] || 0) + (+x[2]) + (+x[3]); }
@@ -1173,19 +1574,29 @@ return view.extend({
 			}
 			susBox.replaceChildren(...(out.length ? out.map(o => E('div', { class: 'nfm-ev-i nt warn' }, [ E('i'), E('span', {}, o[1]) ])) : [ E('div', { class: 'nfm-empty' }, S.devRows ? _('Ничего необычного: трафик устройств в пределах их обычного.') : _('Загружаю…')) ]));
 		}
+		/* Клиенты за ретранслятором: DHCP хранит их собственные MAC,
+		 * а ip neigh может показывать MAC промежуточной Wi-Fi-станции.
+		 * Не склеиваем такие устройства по proxy MAC — только добавляем отдельные строки,
+		 * когда несколько DHCP-клиентов сходятся на одну реально ассоциированную станцию.
+		 */
+		function wifiDisplayRows() {
+			const dv = S.devs || {};
+			return monitorBuildWifiDisplayRows(S.wifi || [], hints, dv.neigh || [], dv.leases || []);
+		}
 		function renderWifiExtra() {
-			const cl = S.wifi || [], R = S.wq;
+			const cl = wifiDisplayRows(), R = S.wq;
 			const bands = {};
-			for (const c of cl) { const b = c.band || '?'; const e = bands[b] = bands[b] || { n: 0, sum: 0, rate: 0, rn: 0 }; e.n++; if (c.signal) e.sum += c.signal; if (c.rx && c.rx.rate) { e.rate += c.rx.rate; e.rn++; } }
+			for (const c of cl) { if (c.proxy) continue; const b = c.band || '?'; const e = bands[b] = bands[b] || { n: 0, sum: 0, rate: 0, rn: 0 }; e.n++; if (c.signal) e.sum += c.signal; if (c.rx && c.rx.rate) { e.rate += c.rx.rate; e.rn++; } }
 			const bk = Object.keys(bands).sort();
 			wbBox.replaceChildren(...(bk.length ? [ E('div', { class: 'nfm-two' }, bk.map(b => { const e = bands[b]; return E('div', { class: 'nfm-tile' }, [ E('div', { class: 'nfm-k' }, BANDS[b] || _('Диапазон не определён')), E('div', { class: 'nfm-v' }, e.n + ' ' + (e.n === 1 ? _('устройство') : _('устройств'))),
 				E('div', { class: 'nfm-s' }, _('средний сигнал ') + (e.n ? Math.round(e.sum / e.n) : '–') + _(' дБм') + (e.rn ? _(' · линк ') + nf0.format(e.rate / e.rn / 1000) + _(' Мбит/с') : '')) ]); })) ] : [ E('div', { class: 'nfm-empty' }, S.wifi ? _('Подключённых Wi-Fi клиентов нет') : _('Данные о Wi-Fi недоступны')) ]));
 			/* рекомендации */
 			const tips = [];
 			const by = {};
-			for (const x of (R && R.rows) || []) { const m = String(x[1]).toLowerCase(), v = +x[2]; if (!isFinite(v)) continue; (by[m] = by[m] || []).push(v); }
+			const bridgeMacs = new Set(cl.filter(c => c.proxyStation).map(c => String(c.mac).toUpperCase()));
+			for (const x of (R && R.rows) || []) { const m = String(x[1]).toLowerCase(), v = +x[2]; if (bridgeMacs.has(m.toUpperCase()) || !isFinite(v)) continue; (by[m] = by[m] || []).push(v); }
 			const leaves = {};
-			for (const e of (R && R.events) || []) if (e[2] === 'leave') { const k = String(e[1]).toLowerCase(); leaves[k] = (leaves[k] || 0) + 1; }
+			for (const e of (R && R.events) || []) if (e[2] === 'leave' && !bridgeMacs.has(String(e[1]).toUpperCase())) { const k = String(e[1]).toLowerCase(); leaves[k] = (leaves[k] || 0) + 1; }
 			for (const m of Object.keys(by)) { const v = by[m], avg = v.reduce((a, b) => a + b, 0) / v.length; if (v.length >= 5 && avg <= -75) tips.push([ 'warn', devName(m) + _(': средний сигнал ') + Math.round(avg) + _(' дБм. Поднесите ближе к роутеру или добавьте точку доступа; если устройство на 2,4 ГГц, проверьте, нет ли помех на канале (карточка ниже).') ]); }
 			for (const m of Object.keys(leaves)) if (leaves[m] >= 6) tips.push([ 'warn', devName(m) + ': ' + leaves[m] + _(' отключений за период. Часто виновато энергосбережение Wi‑Fi на устройстве; попробуйте отключить его или включить «Фиксированный MAC» вместо частного.') ]);
 			const n24 = (bands['2g'] || {}).n || 0, n5 = (bands['5g'] || {}).n || 0;
@@ -1212,7 +1623,8 @@ return view.extend({
 		function renderWq() {
 			const R = S.wq;
 			if (R === undefined) { wqBody.replaceChildren(E('div', { class: 'nfm-empty' }, _('Загружаю…'))); return; }
-			const rows = R && R.rows || [];
+			const bridgeMacs = new Set(wifiDisplayRows().filter(c => c.proxyStation).map(c => String(c.mac).toLowerCase()));
+			const rows = (R && R.rows || []).filter(x => !bridgeMacs.has(String(x[1]).toLowerCase()));
 			if (!rows.length) {
 				const verdict = E('div', { class: 'nfm-note-s' });
 				const btn = E('button', { type: 'button', class: 'nfm-btn', click: () => {
@@ -1263,7 +1675,8 @@ return view.extend({
 		function renderWHeat() {
 			const R = S.whr;
 			if (R === undefined) { whBody.replaceChildren(E('div', { class: 'nfm-empty' }, _('Загружаю…'))); return; }
-			const rows = R && R.rows || [];
+			const bridgeMacs = new Set(wifiDisplayRows().filter(c => c.proxyStation).map(c => String(c.mac).toLowerCase()));
+			const rows = (R && R.rows || []).filter(x => !bridgeMacs.has(String(x[1]).toLowerCase()));
 			if (!rows.length) { whBody.replaceChildren(E('div', { class: 'nfm-hint' }, _('Данных пока нет: сборщик записывает средний сигнал каждого клиента раз в час (первые точки появятся через час после запуска) и хранит их на накопителе, если он подключён.') + (R === null ? _(' Обновите тему на роутере до последней версии.') : ''))); return; }
 			const week = S.whR === 'w', step = week ? 21600 : 3600, n = week ? 28 : 24, end = R.now;
 			const by = {};
@@ -1392,8 +1805,8 @@ return view.extend({
 			let ps = 0, pc = 0;
 			for (const r of D.h.rows || []) {
 				const d = new Date(r[0] * 1000), h = d.getHours();
-				if (r[4] >= 0 && r[5] >= 0) { hs[h] += r[4] + r[5]; hc[h]++; }
-				if (r[7] >= 0) { ps += r[7]; pc++; const k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(), t = byDay[k] || (byDay[k] = [ 0, 0 ]); t[0] += r[7]; t[1]++; }
+				if (r[4] >= 0 && r[5] >= 0) { hs[h] += trafficBytes(r[4]) + trafficBytes(r[5]); hc[h]++; }
+				if (r[7] >= 0) { const ping = trafficBytes(r[7]); ps += ping; pc++; const k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(), t = byDay[k] || (byDay[k] = [ 0, 0 ]); t[0] += ping; t[1]++; }
 			}
 			const av = hs.map((x, i) => hc[i] ? x / hc[i] : 0);
 			let bi = -1, bv = 0;
@@ -1403,17 +1816,14 @@ return view.extend({
 			/* тяжёлое устройство */
 			let heavy = [ '—', _('учёт по приложениям не включён или данных ещё нет') ];
 			const A = S.wkA;
-			if (A && (A.hist || A.day)) {
+			if (A && ((A.hist || []).length || (A.day || []).length)) {
 				const t = String(A.today || ''), base = /^\d{8}$/.test(t) ? new Date(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8)) : new Date();
 				base.setDate(base.getDate() - 6);
-				const from = base.getFullYear() * 10000 + (base.getMonth() + 1) * 100 + base.getDate(), tot = {};
-				for (const [ ip, , d, u ] of A.day || []) tot[ip] = (tot[ip] || 0) + d + u;
-				for (const [ dt, ip, , d, u ] of A.hist || []) if (+dt >= from) tot[ip] = (tot[ip] || 0) + d + u;
-				const ips = Object.keys(tot).filter(ip => !routerIps.has(ip)).sort((x, y) => tot[y] - tot[x]);
-				if (ips.length) {
-					let nmv = ips[0];
-					for (const mac in hints) if ((hints[mac].ipaddrs || []).indexOf(ips[0]) >= 0) nmv = hints[mac].name || ips[0];
-					heavy = [ nmv, fmtBytes(tot[ips[0]]) + _(' за неделю') + (ips[1] ? _(' · дальше ') + fmtBytes(tot[ips[1]]) : '') ];
+				const from = base.getFullYear() * 10000 + (base.getMonth() + 1) * 100 + base.getDate();
+				const top = sumMonitorAppDeviceTraffic(A, from, hints, S.devs && S.devs.neigh, S.wifi, routerIps, S.devs && S.devs.leases).filter(row => row.key !== 'router');
+				if (top.length) {
+					const name = row => row.mac ? ((hints[row.mac] || hints[row.mac.toLowerCase()] || {}).name || row.ip) : names[row.ip] || row.ip;
+					heavy = [ name(top[0]), fmtBytes(top[0].total) + _(' за неделю') + (top[1] ? _(' · дальше ') + fmtBytes(top[1].total) : '') ];
 				}
 			}
 			/* пинг */
@@ -1434,7 +1844,7 @@ return view.extend({
 			const { y, m } = S.mon, dim = new Date(y, m + 1, 0).getDate(), first = (new Date(y, m, 1).getDay() + 6) % 7;
 			const pre = String(y) + String(m + 1).padStart(2, '0'), by = {};
 			let rx = 0, tx = 0, mx = 1, days = 0, viaDev = 0;
-			for (const r of T.rows || []) if (r[0].indexOf(pre) === 0) { const d = +r[0].slice(6, 8); by[d] = r; rx += r[1]; tx += r[2]; mx = Math.max(mx, r[1] + r[2]); days++; if (r[3] === 1) viaDev++; }
+			for (const r of T.rows || []) if (r[0].indexOf(pre) === 0) { const d = +r[0].slice(6, 8), down = trafficBytes(r[1]), up = trafficBytes(r[2]); by[d] = [ r[0], down, up, r[3] ]; rx += down; tx += up; mx = Math.max(mx, down + up); days++; if (r[3] === 1) viaDev++; }
 			const cur = y === now.getFullYear() && m === now.getMonth(), elapsed = cur ? now.getDate() : dim, total = rx + tx;
 			const avg = days ? total / Math.max(1, Math.min(days, elapsed)) : 0, fc = cur ? total + avg * (dim - elapsed) : total;
 			const step = k => { const d = new Date(y, m + k, 1); S.mon = { y: d.getFullYear(), m: d.getMonth() }; renderMon(); };
@@ -1446,7 +1856,7 @@ return view.extend({
 			[ _('Пн'), _('Вт'), _('Ср'), _('Чт'), _('Пт'), _('Сб'), _('Вс') ].forEach(d => grid.appendChild(E('span', { class: 'nfm-mon-w' }, d)));
 			for (let i = 0; i < first; i++) grid.appendChild(E('span'));
 			for (let d = 1; d <= dim; d++) {
-				const r = by[d], v = r ? r[1] + r[2] : 0;
+				const r = by[d], v = r ? trafficBytes(r[1]) + trafficBytes(r[2]) : 0;
 				grid.appendChild(E('span', Object.assign({ class: 'nfm-mon-d' + (cur && d === now.getDate() ? ' today' : '') + (r ? ' has' : ''), style: r ? `--hv:${Math.max(8, Math.round(100 * v / mx))}%` : '',
 					title: r ? _('%s: ↓ %s, ↑ %s%s. Нажмите, чтобы увидеть, кто сколько скачал').format(d, fmtBytes(r[1]), fmtBytes(r[2]), r[3] === 1 ? _(' (по данным устройств)') : '') : _('%s: нет данных').format(d) },
 					r ? { role: 'button', tabindex: '0', click: () => dayReport(r[0]), keydown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); dayReport(r[0]); } } } : {}), [ E('b', {}, String(d)), E('i', {}, r ? fmtBytes(v) : '') ]));
@@ -1481,9 +1891,7 @@ return view.extend({
 			ui.showModal(title, [ body, E('div', { class: 'button-row' }, [ E('button', { class: 'btn', click: ui.hideModal }, _('Закрыть')) ]) ]);
 			const J = a => callHistory(a).catch(() => null);
 			Promise.all([ J([ 'devdaily' ]), J([ 'devices' ]), J([ 'devhr' ]) ]).then(([ dd, dv, hr ]) => {
-				const norm = ip => String(ip).toLowerCase(), ipMac = {};
-				for (const mac in hints) for (const ip of (hints[mac].ipaddrs || []).concat(hints[mac].ip6addrs || [])) ipMac[norm(ip)] = mac;
-				for (const [ ip, mac ] of (dv && dv.neigh) || []) if (!ipMac[norm(ip)]) ipMac[norm(ip)] = String(mac).toUpperCase();
+				const norm = normalizeMonitorIp, ipMac = monitorBuildIpMacMap(hints, dv && dv.neigh, S.wifi, dv && dv.leases);
 				routerIps.learn(dv && dv.info);
 				const ymdOf = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
 				const nowD = new Date(), today = ymdOf(nowD), yest = ymdOf(new Date(nowD.getTime() - 86400000));
@@ -1494,24 +1902,24 @@ return view.extend({
 				else if (ymd === yest && dv && dv.yday && dv.yday.length) { src = dv.yday.map(r => [ r[0], r[1], r[2], '' ]); how = _('Итоги за сутки по данным сборщика.'); }
 				else {
 					const by = {};
-					for (const r of (hr && hr.rows) || []) if (ymdOf(new Date(r[0] * 1000)) === ymd) { const e = by[r[1]] || (by[r[1]] = [ r[1], 0, 0, '' ]); e[1] += +r[2]; e[2] += +r[3]; }
+					for (const r of (hr && hr.rows) || []) if (ymdOf(new Date(r[0] * 1000)) === ymd) { const e = by[r[1]] || (by[r[1]] = [ r[1], 0, 0, '' ]); e[1] += trafficBytes(r[2]); e[2] += trafficBytes(r[3]); }
 					src = Object.values(by);
 					if (src.length) how = _('Собрано из почасовых итогов: точность до часа.');
 				}
 				const acc = {};
 				for (const [ ip, rx, tx, mac0 ] of src) {
-					const mac = mac0 || ipMac[norm(ip)] || '', k = routerIps.has(ip) ? 'router' : mac || (String(ip).indexOf(':') >= 0 ? 'v6' : ip);
+					const rowMac = String(mac0 || '').toUpperCase(), mac = rowMac && rowMac !== '-' ? rowMac : ipMac[norm(ip)] || '', k = routerIps.has(ip) ? 'router' : mac || (String(ip).indexOf(':') >= 0 ? 'v6' : ip);
 					const e = acc[k] || (acc[k] = { k, mac, ip, rx: 0, tx: 0 });
-					e.rx += +rx; e.tx += +tx;
+					e.rx += trafficBytes(rx); e.tx += trafficBytes(tx);
 				}
 				const list = Object.values(acc).sort((a, b) => (b.rx + b.tx) - (a.rx + a.tx));
 				const wan = ((S.tr && S.tr.rows) || []).find(r => r[0] === ymd);
 				const sumRx = list.reduce((a, e) => a + e.rx, 0), sumTx = list.reduce((a, e) => a + e.tx, 0), mx = Math.max(1, ...list.map(e => e.rx + e.tx));
 				const kids = [];
 				if (wan) kids.push(E('div', { class: 'nfm-mon-sum' }, [
-					E('div', {}, [ E('span', {}, wan[3] === 1 ? _('Всего (по устройствам)') : _('Всего через WAN')), E('b', {}, fmtBytes(wan[1] + wan[2])) ]),
-					E('div', {}, [ E('span', {}, _('↓ принято')), E('b', {}, fmtBytes(wan[1])) ]),
-					E('div', {}, [ E('span', {}, _('↑ отправлено')), E('b', {}, fmtBytes(wan[2])) ]) ]));
+					E('div', {}, [ E('span', {}, wan[3] === 1 ? _('Всего (по устройствам)') : _('Всего через WAN')), E('b', {}, fmtBytes(trafficBytes(wan[1]) + trafficBytes(wan[2]))) ]),
+					E('div', {}, [ E('span', {}, _('↓ принято')), E('b', {}, fmtBytes(trafficBytes(wan[1]))) ]),
+					E('div', {}, [ E('span', {}, _('↑ отправлено')), E('b', {}, fmtBytes(trafficBytes(wan[2]))) ]) ]));
 				if (!list.length) kids.push(E('div', { class: 'nfm-hint' }, _('По устройствам за этот день данных нет. Подробные итоги по устройствам копятся с версии 1.15 (в архив уходят сутки, закончившиеся после обновления), а почасовых данных хватает примерно на две недели. Чтобы они переживали перезагрузку, подключите накопитель (История → «Накопители»).')));
 				else {
 					kids.push(E('table', { class: 'nfm-table' }, [
@@ -1526,7 +1934,7 @@ return view.extend({
 						})) ]));
 					if (list.length > 40) kids.push(E('div', { class: 'nfm-note-s' }, _('Показаны 40 самых активных из ') + list.length + '.'));
 					if (list.some(e => e.k === 'router')) kids.push(E('div', { class: 'nfm-note-s', style: 'margin-top:8px' }, _('Строка «Сам роутер» (адрес вашего роутера у провайдера) — это трафик самого роутера: прокси или VPN на нём, обновления, DNS. Трафик устройств через такой прокси считается дважды: у устройства и у роутера. Поэтому в «Всего» и в календаре строка не входит.')));
-					if (wan && (wan[1] + wan[2]) > (sumRx + sumTx) * 1.15) kids.push(E('div', { class: 'nfm-note-s', style: 'margin-top:8px' }, _('Сумма по устройствам (') + fmtBytes(sumRx + sumTx) + _(') меньше счётчика WAN: часть трафика не приписывается устройствам (аппаратное ускорение пакетов, служебный трафик, устройства вне первой сотни записей).')));
+					if (wan && (trafficBytes(wan[1]) + trafficBytes(wan[2])) > (sumRx + sumTx) * 1.15) kids.push(E('div', { class: 'nfm-note-s', style: 'margin-top:8px' }, _('Сумма по устройствам (') + fmtBytes(sumRx + sumTx) + _(') меньше счётчика WAN: часть трафика не приписывается устройствам (аппаратное ускорение пакетов, служебный трафик, устройства вне первой сотни записей).')));
 				}
 				if (how) kids.push(E('div', { class: 'nfm-note-s', style: 'margin-top:8px' }, how));
 				body.replaceChildren(...kids);
@@ -1621,20 +2029,21 @@ return view.extend({
 		}
 		const isoD = s => /^\d{8}$/.test(String(s)) ? String(s).slice(0, 4) + '-' + String(s).slice(4, 6) + '-' + String(s).slice(6, 8) : String(s);
 		const isoT = ts => { const d = new Date(ts * 1000), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds()); };
-		const nonneg = v => (v == null || v < 0) ? '' : v;
+		const nonneg = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : ''; };
 		const stamp = () => isoD(new Date().getFullYear() * 10000 + (new Date().getMonth() + 1) * 100 + new Date().getDate());
 		const EXPORTS = [
 			[ _('Трафик по дням'), () => {
 				const r = S.tr && S.tr.rows; if (!r || !r.length) return null;
-				return [ 'nightfall-traffic-' + stamp() + '.csv', [ [ _('Дата'), _('Принято, байт'), _('Отправлено, байт'), _('Всего, байт') ] ].concat(r.map(x => [ isoD(x[0]), x[1], x[2], x[1] + x[2] ])) ];
+				return [ 'nightfall-traffic-' + stamp() + '.csv', [ [ _('Дата'), _('Принято, байт'), _('Отправлено, байт'), _('Всего, байт') ] ].concat(r.map(x => { const d = trafficBytes(x[1]), u = trafficBytes(x[2]); return [ isoD(x[0]), d, u, d + u ]; })) ];
 			} ],
 			[ _('Приложения'), () => {
-				const A = S.wkA; if (!A || !(A.hist || A.day || []).length) return null;
-				const nm = {}; for (const mac in hints) for (const ip of (hints[mac].ipaddrs || [])) nm[ip] = hints[mac].name || '';
+				const A = S.wkA; if (!A || !((A.hist || []).length || (A.day || []).length)) return null;
+				const nm = {}, map = monitorBuildIpMacMap(hints, S.devs && S.devs.neigh, S.wifi, S.devs && S.devs.leases);
+				for (const ip in map) { const h = hints[map[ip]] || hints[map[ip].toLowerCase()] || {}; if (h.name) nm[ip] = h.name; }
 				const t = /^\d{8}$/.test(String(A.today || '')) ? isoD(A.today) : stamp();
-				const out = [ [ _('Дата'), _('Устройство (IP)'), _('Имя'), _('Приложение'), _('Принято, байт'), _('Отправлено, байт') ] ];
-				for (const [ dt, ip, app, d, u ] of A.hist || []) out.push([ isoD(dt), ip, nm[ip] || '', app, d, u ]);
-				for (const [ ip, app, d, u ] of A.day || []) out.push([ t, ip, nm[ip] || '', app, d, u ]);
+				const out = [ [ _('Дата'), _('Устройство (IP)'), _('Имя'), _('Приложение'), _('Принято, байт'), _('Отправлено, байт'), _('Маршрут') ] ];
+				for (const [ dt, ip, app, route, d, u ] of A.hist || []) out.push([ isoD(dt), ip, nm[ip] || '', app, trafficBytes(d), trafficBytes(u), route ]);
+				for (const [ ip, app, route, d, u ] of A.day || []) out.push([ t, ip, nm[ip] || '', app, trafficBytes(d), trafficBytes(u), route ]);
 				return [ 'nightfall-apps-' + stamp() + '.csv', out ];
 			} ],
 			[ _('Графики (выбранный период)'), () => {
@@ -1653,7 +2062,7 @@ return view.extend({
 			saveCsv(r[0], r[1]); expNote.textContent = _('Сохранён файл ') + r[0] + _(' (записей: ') + (r[1].length - 1) + ').';
 		} }, '⬇ ' + label));
 
-		const hist = E('div', { hidden: true }, [
+		const hist = E('div', { class: 'nfm-history', hidden: true }, [
 			histNote,
 			E('div', { class: 'nfm-grid' }, [ card([ _('Сводка за день'), E('span', { class: 'nfm-spacer' }), E('span', { class: 'nfm-note-s' }, _('с 00:00 по данным сборщика')) ], dayBody) ]),
 			E('div', { class: 'nfm-grid' }, [ card([ _('Сводка недели'), E('span', { class: 'nfm-spacer' }), E('span', { class: 'nfm-note-s' }, _('последние 7 дней')) ], wkBody) ]),
@@ -1699,11 +2108,33 @@ return view.extend({
 			const a = E('a', { href: URL.createObjectURL(new Blob([ txt ], { type: 'text/csv;charset=utf-8' })), download: _('nightfall-журнал.csv') }); document.body.appendChild(a); a.click(); a.remove();
 		} }, _('Скачать CSV'));
 		/* ---- журнал самого роутера (logread): поиск, уровень, служба ---- */
-		const rlQ = E('input', { class: 'nfm-search', type: 'search', placeholder: _('Поиск по журналу роутера…'), 'aria-label': _('Поиск по журналу роутера'), input: () => renderRouterLog() });
-		const rlSvc = E('select', { class: 'nfm-sel', 'aria-label': _('Служба'), change: () => renderRouterLog() }, E('option', { value: '' }, _('Все службы')));
-		const RLV = [ [ 'all', _('Все') ], [ 'warn', _('Предупреждения и ошибки') ], [ 'err', _('Только ошибки') ] ];
-		const rlChips = E('div', { class: 'nfm-tabs', style: 'margin-bottom:10px' }, RLV.map(([ k, l ]) => E('button', { type: 'button', class: 'nfm-tab' + (k === 'all' ? ' on' : ''), 'data-k': k, click: () => { S.rlK = k; renderRouterLog(); } }, l)));
+		const rlQ = E('input', { class: 'nfm-search', type: 'search', placeholder: _('Поиск по журналу роутера…'), 'aria-label': _('Поиск по журналу роутера'), input: () => { S.rlLimit = 300; renderRouterLog(); } });
+		const rlSvc = E('select', { class: 'nfm-sel', 'aria-label': _('Служба'), change: () => { S.rlLimit = 300; renderRouterLog(); } }, E('option', { value: '' }, _('Все службы')));
+		const RLV = [ [ 'all', _('Все') ], [ 'warn', _('Предупреждения и ошибки') ], [ 'err', _('Только ошибки') ], [ 'info', _('Информация') ], [ 'debug', _('Отладка') ] ];
+		const rlChipRefs = {};
+		const rlChips = E('div', { class: 'nfm-tabs nfm-log-tabs', style: 'margin-bottom:8px' }, RLV.map(([ k, l ]) => {
+			const count = E('span', { class: 'nfm-log-tab-count' }, '0');
+			const button = E('button', { type: 'button', class: 'nfm-tab' + (k === 'all' ? ' on' : ''), 'data-k': k, click: () => { S.rlK = k; S.rlLimit = 300; renderRouterLog(); } }, [ l, count ]);
+			rlChipRefs[k] = { button, count };
+			return button;
+		}));
+		let rlVisible = [];
+		const rlSummary = E('div', { class: 'nfm-log-summary' });
+		const rlDiag = E('div', { class: 'nfm-log-diagnostics' });
+		const rlStatus = E('span', { class: 'nfm-log-status' }, _('Загрузка журнала…'));
+		const rlAutoBtn = E('button', { type: 'button', class: 'nfm-btn', title: _('Автоматически получать новые записи каждые 20 секунд'), click: () => {
+				S.rlAuto = S.rlAuto === false;
+				setRouterLogAutoLabel();
+				if (S.rlAuto) refreshRouterLog();
+			} }, _('Автообновление: вкл'));
+		const rlRefreshBtn = E('button', { type: 'button', class: 'nfm-btn', title: _('Получить журнал сейчас'), click: () => refreshRouterLog() }, _('Обновить'));
+		const rlCopyBtn = E('button', { type: 'button', class: 'nfm-btn', title: _('Скопировать отфильтрованные записи'), click: () => copyRouterLog() }, _('Копировать'));
+		const rlExportBtn = E('button', { type: 'button', class: 'nfm-btn', title: _('Скачать отфильтрованные записи в CSV'), click: () => exportRouterLog() }, _('Экспорт CSV'));
+		const rlGroupBtn = E('button', { type: 'button', class: 'nfm-btn', title: _('Объединять одинаковые сообщения'), click: () => { S.rlGrouped = S.rlGrouped === false; renderRouterLog(); } }, _('Повторы: сгруппированы'));
+		const rlTools = E('div', { class: 'nfm-log-tools' }, [ rlAutoBtn, rlRefreshBtn, rlCopyBtn, rlExportBtn, rlGroupBtn, rlStatus ]);
 		const rlBox = E('div', { class: 'nfm-evlist nfm-rlog' });
+		const rlMore = E('div', { class: 'nfm-log-more', hidden: '' }, E('button', { type: 'button', class: 'nfm-btn', click: () => { S.rlLimit = (S.rlLimit || 300) + 300; renderRouterLog(); } }, _('Показать ещё')));
+		const MONRU = { Jan: _('янв.'), Feb: _('февр.'), Mar: _('мар.'), Apr: _('апр.'), May: _('мая'), Jun: _('июн.'), Jul: _('июл.'), Aug: _('авг.'), Sep: _('сент.'), Oct: _('окт.'), Nov: _('нояб.'), Dec: _('дек.') };
 		const wifiTab = E('div', { hidden: true }, [
 			E('div', { class: 'nfm-grid' }, [
 				card([ _('Wi-Fi клиенты'), E('span', { class: 'nfm-spacer' }), E('span', { class: 'nfm-note-s' }, _('нажмите на строку — график сигнала · скорость — согласованная, не текущий трафик')) ],
@@ -1718,6 +2149,124 @@ return view.extend({
 			E('div', { class: 'nfm-grid' }, [ card([ _('Сигнал Wi‑Fi по часам'), E('span', { class: 'nfm-spacer' }), whTabs ], whBody) ]),
 			E('div', { class: 'nfm-grid' }, [ card([ _('Wi‑Fi: загруженность каналов'), E('span', { class: 'nfm-spacer' }) ], airBody) ]),
 		]);
+		const appTrafficBody = E('div', { class: 'nfm-app-traffic' }, E('div', { class: 'nfm-empty' }, _('Собираю статистику приложений…')));
+		const appPeriod = E('select', { class: 'nfm-sel', 'aria-label': _('Период статистики приложений'), change: ev => { S.appPeriod = ev.target.value; renderAppTraffic(); } }, [
+			E('option', { value: 'day' }, _('Сегодня')), E('option', { value: '7' }, _('7 дней')), E('option', { value: '30' }, _('30 дней'))
+		]);
+		const appDevice = E('select', { class: 'nfm-sel', 'aria-label': _('Устройство для статистики приложений'), change: ev => { S.appDevice = ev.target.value; renderAppTraffic(); } }, E('option', { value: '' }, _('Все устройства')));
+		let appRenderedData = null, appRenderedPeriod = null, appRenderedDevice = null;
+		function renderAppTraffic() {
+			const d = S.appTraffic;
+			if (d === undefined) { appTrafficBody.replaceChildren(E('div', { class: 'nfm-empty' }, _('Загружаю статистику приложений…'))); return; }
+			if (!d || typeof d.enabled === 'undefined') { appTrafficBody.replaceChildren(E('div', { class: 'nfm-empty' }, _('Не удалось получить статистику. Проверьте, что сборщик Nightfall запущен.'))); return; }
+			if (d.lite) { appTrafficBody.replaceChildren(E('div', { class: 'nfm-empty' }, [ E('b', {}, _('Учёт приложений недоступен в режиме Lite')), E('span', {}, _('Для экономии ресурсов режим Lite отключает DNS-журнал и разбор трафика по приложениям. Переключите монитор в режим «Мощный», если роутер справляется с нагрузкой.')) ])); return; }
+			if (!d.enabled) { appTrafficBody.replaceChildren(E('div', { class: 'nfm-empty' }, [ E('b', {}, _('Учёт трафика по приложениям выключен')), E('span', {}, _('Включите его в настройках монитора: История → Настройки → «Учёт трафика по приложениям». После включения потребуется время, чтобы накопить DNS-сопоставления.')) ])); return; }
+			if (d === appRenderedData && S.appPeriod === appRenderedPeriod && S.appDevice === appRenderedDevice) return;
+			const periodDays = S.appPeriod === '30' ? 30 : S.appPeriod === '7' ? 7 : 1;
+			const ips = Array.from(new Set([ ...(d.day || []).map(r => r[0]), ...(d.hist || []).map(r => r[1]) ])).filter(Boolean).sort();
+			/* Группировка адресов использует тот же resolver, что трафик устройств,
+			 * дневной отчёт и карточки. Неоднозначные DHCP/ARP записи не склеиваются. */
+			const ipMac = monitorBuildIpMacMap(hints, S.devs && S.devs.neigh, S.wifi, S.devs && S.devs.leases);
+			const deviceGroups = {};
+			for (const addr of ips) {
+				const macValue = ipMac[normalizeMonitorIp(addr)] || '';
+				const hint = macValue ? hints[macValue] || hints[macValue.toLowerCase()] || {} : {};
+				const knownIps = new Set((hint.ipaddrs || []).concat(hint.ip6addrs || []).map(normalizeMonitorIp));
+				/* Для одиночного IP сохраняем старый value select: это совместимо
+				 * с сохранённым выбором и существующими сценариями LuCI. */
+				const key = macValue && knownIps.size > 1 ? 'mac:' + macValue : addr;
+				const group = deviceGroups[key] || (deviceGroups[key] = { key, mac: macValue, ips: new Set(), label: '' });
+				group.ips.add(normalizeMonitorIp(addr));
+				group.label = hint.name || names[addr] || group.label || addr;
+			}
+			const options = Object.values(deviceGroups).sort((a, b) => a.label.localeCompare(b.label, NF_LOC));
+			if (!options.some(group => group.key === S.appDevice)) {
+				const legacy = options.find(group => group.ips.has(normalizeMonitorIp(S.appDevice || '')));
+				S.appDevice = legacy ? legacy.key : '';
+			}
+			appDevice.replaceChildren(E('option', { value: '' }, _('Все устройства')), ...options.map(group =>
+				E('option', { value: group.key }, group.label + (group.ips.size > 1 ? ' · ' + group.ips.size + _(' адреса') : ' · ' + Array.from(group.ips)[0]))
+			));
+			appDevice.value = S.appDevice;
+			appPeriod.value = S.appPeriod;
+			appRenderedData = d; appRenderedPeriod = S.appPeriod; appRenderedDevice = S.appDevice;
+			const selectedGroup = options.find(group => group.key === S.appDevice);
+			const result = sumMonitorAppTraffic(d, periodDays, selectedGroup ? selectedGroup.ips : '');
+			const total = result.total, fmtShare = n => total ? nf1.format(n / total * 100) + '%' : '0%';
+			const summary = E('div', { class: 'nfm-tiles t4 nfm-app-summary' }, [
+				[ _('Всего трафика'), total, 'c-cpu' ], [ 'VPN', result.routes.VPN, 'c-mem' ], [ _('Напрямую'), result.routes.Direct, 'c-temp' ], [ _('Неизвестный маршрут'), result.routes.Unknown, 'gx' ]
+			].map(x => E('div', { class: 'nfm-tile' }, [ x[0], E('b', {}, fmtBytes(x[1])), E('small', { class: 'nfm-note-s' }, fmtShare(x[1])) ])));
+			const appPalette = [ 'var(--c-cpu)', 'var(--c-mem)', 'var(--c-temp)', 'var(--c-down)', 'var(--c-up)', 'var(--c-flash)', 'var(--gx)' ];
+			const catRows = result.categories.map((c, i) => {
+				const apps = Object.values(c.apps).sort((a, b) => b.total - a.total);
+				const color = appPalette[i % appPalette.length];
+				const share = total ? c.total / total * 100 : 0;
+				const details = E('details', { class: 'nfm-app-category', style: '--nfm-app-color:' + color }, [
+					E('summary', {}, [
+						E('span', { class: 'nfm-app-category-icon', 'aria-hidden': 'true' }),
+						E('span', { class: 'nfm-app-category-name' }, _(c.name)),
+						E('span', { class: 'nfm-app-category-bar', 'aria-hidden': 'true' }, E('i', { style: 'width:' + share.toFixed(2) + '%' })),
+						E('b', {}, fmtBytes(c.total)), E('small', {}, fmtShare(c.total))
+					]),
+					E('div', { class: 'nfm-app-category-items' }, apps.map(a => E('div', { class: 'nfm-app-item' }, [
+						E('span', { class: 'nfm-app-item-name' }, appTrafficDisplayName(a.name)),
+						E('span', { class: 'nfm-app-item-route' }, [ 'VPN', 'Direct', 'Unknown' ].filter(k => a.routes[k] > 0).map(k => E('small', { class: 'nfm-chip', title: (k === 'VPN' ? 'VPN' : k === 'Direct' ? _('Напрямую') : _('Неизвестный маршрут')) + ': ' + fmtBytes(a.routes[k]) }, (k === 'VPN' ? 'VPN' : k === 'Direct' ? _('Напрямую') : _('Неизв.')) + ' ' + fmtBytes(a.routes[k])))),
+						E('b', {}, fmtBytes(a.total))
+					])))
+				]);
+				return details;
+			});
+			let donutOffset = 0;
+			const donutStops = result.categories.map((c, i) => {
+				const from = donutOffset;
+				donutOffset += total ? c.total / total * 100 : 0;
+				return appPalette[i % appPalette.length] + ' ' + from.toFixed(2) + '% ' + donutOffset.toFixed(2) + '%';
+			});
+			const donut = E('div', { class: 'nfm-app-donut', style: 'background:' + (total ? 'conic-gradient(' + donutStops.join(',') + ')' : 'var(--nfm-card2)') },
+				E('div', { class: 'nfm-app-donut-center' }, [ E('b', {}, fmtBytes(total)), E('small', {}, _('Всего')) ]));
+			const legendRows = result.categories.map((c, i) => E('div', { class: 'nfm-app-legend-row' }, [
+				E('i', { class: 'nfm-app-legend-dot', style: '--nfm-app-color:' + appPalette[i % appPalette.length] }),
+				E('span', {}, _(c.name)), E('b', {}, fmtShare(c.total)), E('small', { class: 'nfm-app-legend-size' }, fmtBytes(c.total))
+			]));
+			const primaryLegend = E('div', { class: 'nfm-app-legend' }, legendRows.slice(0, 6));
+			const remaining = legendRows.slice(6);
+			const remainingTotal = result.categories.slice(6).reduce((sum, c) => sum + c.total, 0);
+			if (remaining.length) primaryLegend.appendChild(E('details', { class: 'nfm-app-legend-more' }, [
+				E('summary', {}, [ E('span', {}, _('Прочие (') + remaining.length + _(' категорий)')), E('span', {}, fmtBytes(remainingTotal)) ]),
+				E('div', { class: 'nfm-app-legend' }, remaining)
+			]));
+			const donutBox = E('div', { class: 'nfm-app-distribution' }, [ donut, primaryLegend ]);
+			const top = result.apps.slice(0, 30);
+			const unknown = result.apps.filter(a => a.category === 'Не определено').slice(0, 12);
+			const unknownBox = E('div', { class: 'nfm-app-unknown-list' }, unknown.length ? unknown.map(a => E('div', { class: 'nfm-host' }, [
+				E('span', {}, appTrafficDisplayName(a.name)),
+				E('b', {}, fmtBytes(a.total)),
+				E('small', {}, [ 'VPN', 'Direct', 'Unknown' ].filter(k => a.routes[k] > 0).map(k => (k === 'VPN' ? 'VPN' : k === 'Direct' ? _('Напрямую') : _('Неизв.')) + ': ' + fmtBytes(a.routes[k])).join(' · '))
+			])) : [ E('div', { class: 'nfm-empty' }, _('Нераспознанных записей пока нет.')) ]);
+			const appsBox = E('div', { class: 'nfm-app-top-list' }, top.length ? top.map(a => E('div', { class: 'nfm-host' }, [
+				E('span', {}, [ appTrafficDisplayName(a.name), E('small', {}, _(a.category)) ]),
+				E('b', {}, fmtBytes(a.total)),
+				E('div', { class: 'nfm-bar' }, E('div', { class: 'nfm-bar-fill ' + (a.category === 'Не определено' ? 'gx' : 'c-cpu'), style: 'width:' + (a.total / Math.max(1, top[0].total) * 100).toFixed(1) + '%' }))
+			])) : [ E('div', { class: 'nfm-empty' }, _('За выбранный период трафик ещё не накоплен.')) ]);
+			appTrafficBody.replaceChildren(
+				E('div', { class: 'nfm-app-toolbar' }, [ appPeriod, appDevice ]),
+				summary,
+				E('div', { class: 'nfm-grid' }, [
+					card(_('Распределение по категориям'), donutBox)
+				]),
+				E('div', { class: 'nfm-grid' }, [
+					card(_('Трафик по категориям'), E('div', { class: 'nfm-app-categories' }, catRows.length ? catRows : [ E('div', { class: 'nfm-empty' }, _('Нет данных по категориям.')) ]))
+				]),
+				E('div', { class: 'nfm-grid nfm-g21' }, [
+					card(_('Топ приложений и доменов'), appsBox),
+					card([ _('Не распознано'), E('span', { class: 'nfm-note-s' }, unknown.length ? _('Первые 12 записей · без ложной атрибуции') : _('Проверка неизвестного трафика')) ], unknownBox)
+				]),
+				E('div', { class: 'nfm-note-s' }, _('Категории строятся по распознанным именам сервисов. Общие CDN, IP без DNS-имени и неоднозначные домены не приписываются приложениям. VPN / Direct / неизвестный маршрут учитываются независимо от категории.'))
+			);
+		}
+		const appsTab = E('div', { hidden: true }, [
+			E('div', { class: 'nfm-grid' }, [ card([ _('Трафик приложений'), E('span', { class: 'nfm-spacer' }), E('span', { class: 'nfm-note-s' }, _('Обновление данных раз в 30 секунд')) ], appTrafficBody) ])
+		]);
 		const devsTab = E('div', { hidden: true }, [
 			E('div', { class: 'nfm-grid nfm-g21' }, [ card([ _('Кто дома'), E('span', { class: 'nfm-note-s' }, _('по подключениям к Wi‑Fi')) ], homeBox), card(_('Необычная активность'), susBox) ]),
 			E('div', { class: 'nfm-grid' }, [
@@ -1730,8 +2279,8 @@ return view.extend({
 		]);
 		const logTab = E('div', { hidden: true }, [
 			E('div', { class: 'nfm-grid' }, [ card([ _('Журнал событий'), E('span', { class: 'nfm-spacer' }), logPer, logCsv, logQ ], E('div', {}, [ logChips, logBox ])) ]),
-			E('div', { class: 'nfm-grid' }, [ card(_('Журнал перезагрузок и обрывов связи'), E('div', {}, [ jrnTiles, jrnBox ])) ]),,
-			E('div', { class: 'nfm-grid' }, [ card([ _('Журнал роутера'), E('span', { class: 'nfm-spacer' }), rlSvc, rlQ ], E('div', {}, [ rlChips, rlBox ])) ])
+			E('div', { class: 'nfm-grid' }, [ card(_('Журнал перезагрузок и обрывов связи'), E('div', {}, [ jrnTiles, jrnBox ])) ]),
+			E('div', { class: 'nfm-grid' }, [ card([ _('Журнал роутера'), E('span', { class: 'nfm-spacer' }), rlSvc, rlQ ], E('div', {}, [ rlChips, rlSummary, rlDiag, rlTools, rlBox, rlMore ])) ])
 		]);
 		const diagTab = E('div', { hidden: true }, [
 			E('div', { class: 'nfm-grid' }, [ card(_('Диагностика сети'), diagBody) ]),
@@ -1762,9 +2311,9 @@ return view.extend({
 		const pill = E('span', { class: 'nfm-pill' }, _('обновляется каждые %s с').format(INTERVAL));
 		const pauseBtn = E('button', { class: 'nfm-btn', click: () => setPaused(!S.paused) }, _('Пауза'));
 		const onTab = (...k) => k.indexOf(S.tab) >= 0;
-		const TAB_KEYS = [ 'overview', 'net', 'wifi', 'devs', 'procs', 'svcs', 'diag', 'sec', 'log', 'hist' ];
+		const TAB_KEYS = [ 'overview', 'net', 'wifi', 'devs', 'apps', 'procs', 'svcs', 'diag', 'sec', 'log', 'hist' ];
 		const tabBtns = {};
-		const tabs = E('div', { class: 'nfm-tabs', role: 'tablist' }, [ [ 'overview', _('Обзор') ], [ 'net', _('Сеть') ], [ 'wifi', 'Wi‑Fi' ], [ 'devs', _('Устройства') ], [ 'procs', _('Программы') ], [ 'svcs', _('Службы') ], [ 'diag', _('Диагностика') ], [ 'sec', _('Безопасность') ], [ 'log', _('Журнал') ], [ 'hist', _('История') ] ]
+		const tabs = E('div', { class: 'nfm-tabs', role: 'tablist' }, [ [ 'overview', _('Обзор') ], [ 'net', _('Сеть') ], [ 'wifi', 'Wi‑Fi' ], [ 'devs', _('Устройства') ], [ 'apps', _('Трафик') ], [ 'procs', _('Программы') ], [ 'svcs', _('Службы') ], [ 'diag', _('Диагностика') ], [ 'sec', _('Безопасность') ], [ 'log', _('Журнал') ], [ 'hist', _('История') ] ]
 			.map(([ k, l ]) => tabBtns[k] = E('button', { class: 'nfm-tab nfm-ti', 'data-ic': k, role: 'tab', click: () => { S.tab = k; refresh(); } }, l)));
 
 		const svcFilter = E('input', { class: 'nfm-in', type: 'search', placeholder: _('Найти службу…'), input: () => renderServices() });
@@ -1782,7 +2331,7 @@ return view.extend({
 				E('div', {}, [ E('h2', {}, _('Монитор ресурсов')),
 					E('div', { class: 'nfm-sub' }, [ (board.model || board.hostname || 'OpenWrt') + _(' · работает '), t('uptime') ]) ]),
 				E('span', { class: 'nfm-spacer' }), modeBadge, pill, pauseBtn, tabs ]),
-			overview, net, wifiTab, devsTab, procs, svcs, diagTab, secTab, logTab, hist
+			overview, net, wifiTab, devsTab, appsTab, procs, svcs, diagTab, secTab, logTab, hist
 		]);
 
 		/* ---------- quick actions ---------- */
@@ -1923,7 +2472,7 @@ return view.extend({
 		function fetchExtras() {
 			const jobs = [];
 			if (due('alerts', ALERTS_EVERY * INTERVAL)) jobs.push(callHistory([ 'alerts' ]).then(r => { S.alerts = r; }));
-			if (onTab('net', 'devs', 'overview') && due('devs', DEVICES_EVERY * INTERVAL)) jobs.push(callHistory([ 'devices' ]).then(r => { S.devs = r; }));
+			if (onTab('net', 'devs', 'overview', 'wifi') && due('devs', DEVICES_EVERY * INTERVAL)) jobs.push(callHistory([ 'devices' ]).then(r => { S.devs = r; refreshIdentityNames(); }));
 			if (due('mode', 60)) jobs.push(callHistory([ 'mode' ]).then(setMode));
 			if (onTab('hist', 'log') && due('hist', HIST_EVERY * INTERVAL)) jobs.push(callHistory([ 'series', RANGES[S.range][0] ]).then(r => { S.hist = r; }));
 			if (S.tab === 'hist' && due('tr', 300)) jobs.push(callHistory([ 'traffic' ]).then(r => { S.tr = r; }));
@@ -1935,12 +2484,13 @@ return view.extend({
 			if (S.tab === 'net' && due('chan', DEVICES_EVERY * INTERVAL)) jobs.push(callHistory([ 'channel' ]).then(r => { S.chan = r; }));
 			if (S.tab === 'procs' && due('pm', 120)) jobs.push(callHistory([ 'procmem', String(S.pmH || 24) ]).then(r => { S.pm = r || null; }).catch(() => { S.pm = null; }));
 			if (S.tab === 'devs' && due('dd', 600)) jobs.push(callHistory([ 'devdaily' ]).then(r => { S.dd = r || null; }).catch(() => { S.dd = null; }));
+			if (S.tab === 'apps' && due('appTraffic', 30)) jobs.push(callHistory([ 'apps' ]).then(r => { S.appTraffic = r || null; }).catch(() => { S.appTraffic = null; }));
 			if (S.tab === 'net' && due('extip', 120)) jobs.push(callHistory([ 'extip' ]).then(r => { S.extip = r || null; }).catch(() => { S.extip = null; }));
 			if (S.tab === 'net' && due('dns', 30)) jobs.push(fs.exec('/usr/libexec/nightfall-dns', [ 'top' ]).then(r => { try { S.dns = JSON.parse(r.stdout); } catch (e) { S.dns = null; } }).catch(() => { S.dns = null; }));
 			if (S.tab === 'sec' && due('sec', 60)) jobs.push(fs.exec(SECBIN, [ 'summary' ]).then(r => { try { S.sec = JSON.parse(r.stdout); S.secErr = ''; } catch (e) { S.sec = null; S.secErr = _('ответ скрипта не разобран') + (r.stderr ? ': ' + String(r.stderr).slice(0, 120) : ''); } }).catch(e => { S.sec = null; S.secErr = String((e && e.message) || e).slice(0, 120); }));
 			if (S.tab === 'sec' && due('bans', 30)) jobs.push(fs.exec(SECBIN, [ 'bans' ]).then(r => { try { S.bans = JSON.parse(r.stdout); } catch (e) { S.bans = null; } }).catch(() => { S.bans = null; }));
 			if (S.tab === 'sec' && due('secu', 600)) jobs.push(fs.exec(SECBIN, [ 'updates' ]).then(r => { try { S.secu = JSON.parse(r.stdout); } catch (e) { S.secu = null; } }).catch(() => { S.secu = null; }));
-			if (S.tab === 'log' && due('rlog', 20)) jobs.push(fs.exec('/usr/libexec/nightfall-log', [ 'read', '800' ]).then(r => { try { S.rlog = JSON.parse(r.stdout); } catch (e) { S.rlog = null; } }).catch(() => { S.rlog = null; }));
+			if (S.tab === 'log' && (S.rlog === undefined || (S.rlAuto !== false && due('rlog', 20)))) jobs.push(fs.exec('/usr/libexec/nightfall-log', [ 'read', '800' ]).then(r => { try { S.rlog = JSON.parse(r.stdout); S.rlogUpdated = Date.now(); } catch (e) { S.rlog = null; } }).catch(() => { S.rlog = null; }));
 			if (S.tab === 'log' && due('blog', 30)) jobs.push(fs.exec('/usr/libexec/nightfall-block', [ 'log' ]).then(r => { try { S.blog = JSON.parse(r.stdout); } catch (e) { S.blog = null; } }).catch(() => { S.blog = null; }));
 			if (onTab('hist', 'log') && due('jrn', 30)) jobs.push(callHistory([ 'journal' ]).then(r => { S.jrn = r; }));
 			if (onTab('hist', 'diag') && due('spd', S.spdRun ? 3 : 30)) jobs.push(callHistory([ 'speed' ]).then(r => { S.spd = r; if (S.spdRun && Date.now() - (S.spdT || 0) > 4000 && (!r || !r.running)) { S.spdRun = false; if (r === false) ui.addNotification(null, E('p', {}, _('Замер завершён, но результат не прочитан: ') + MISSING), 'danger'); } }));
@@ -1961,11 +2511,14 @@ return view.extend({
 		function fillCfg(v) {
 			if (!v) { cfgMsg.textContent = _('Настройки недоступны: нужна служба сборщика и обновлённый пакет.'); return; }
 			cfgMsg.textContent = '';
-			for (const k in cfgInputs) cfgInputs[k].value = v[k] != null ? v[k] : '';
+			for (const k in cfgInputs) {
+				if (cfgBoolKeys.has(k)) cfgInputs[k].checked = String(v[k] == null ? '0' : v[k]) === '1';
+				else cfgInputs[k].value = v[k] != null ? v[k] : '';
+			}
 		}
 
 		function saveCfg() {
-			const args = [ 'set' ].concat(Object.keys(cfgInputs).map(k => k + '=' + cfgInputs[k].value.trim()));
+			const args = [ 'set' ].concat(Object.keys(cfgInputs).map(k => k + '=' + (cfgBoolKeys.has(k) ? (cfgInputs[k].checked ? '1' : '0') : cfgInputs[k].value.trim())));
 			callCfg(args).then(r => {
 				if (r && r.ok) {
 					cfgMsg.textContent = _('Сохранено, сборщик перезапущен.');
@@ -2048,9 +2601,25 @@ return view.extend({
 
 		function renderAlerts() {
 			const a = S.alerts && S.alerts.active || [];
-			alertsBox.toggleAttribute('hidden', !a.length);
-			alertsBox.replaceChildren(...a.map(x => E('div', { class: 'nfm-alert' + (x[2] === 'crit' ? ' crit' : '') },
-				[ E('b', {}, x[3]), E('small', {}, _('с ') + fmtTs(x[1])) ])));
+			let dismissed = {};
+			try { dismissed = JSON.parse(window.localStorage.getItem('nfm_alerts_dismissed') || '{}') || {}; } catch (e) {}
+			const visible = a.filter(x => {
+				const key = String(x && x[0] || 'unknown') + ':' + String(x && x[1] || 0);
+				return !dismissed[key];
+			});
+			alertsBox.toggleAttribute('hidden', !visible.length);
+			alertsBox.replaceChildren(...visible.map(x => {
+				const key = String(x && x[0] || 'unknown') + ':' + String(x && x[1] || 0);
+				const title = String(x && x[3] != null && x[3] !== '' ? x[3] : _('Предупреждение без описания'));
+				return E('div', { class: 'nfm-alert' + (x[2] === 'crit' ? ' crit' : '') }, [
+					E('div', { class: 'nfm-alert-copy' }, [ E('b', {}, title), E('small', {}, _('с ') + (x && x[1] ? fmtTs(x[1]) : _('время неизвестно'))) ]),
+					E('button', { type: 'button', class: 'nfm-alert-dismiss', title: _('Скрыть после просмотра'), click: () => {
+						dismissed[key] = Date.now();
+						try { window.localStorage.setItem('nfm_alerts_dismissed', JSON.stringify(dismissed)); } catch (e) {}
+						renderAlerts();
+					} }, _('Понятно'))
+				]);
+			}));
 
 			const last = S.alerts && S.alerts.last && S.alerts.last[0];
 			if (!S.alerts) T.wanMini.textContent = S.alerts === false ? _('история не собирается') : '–';
@@ -2067,9 +2636,14 @@ return view.extend({
 		function renderTop3() {
 			const list = (title, rows) => E('div', {}, [ E('div', { class: 'nfm-k', style: 'margin:0 0 4px' }, title) ].concat(rows.length ? rows.map(x => E('div', { class: 'nfm-host' }, [ E('span', {}, x[0]), E('b', {}, x[1]) ])) : [ E('div', { class: 'nfm-empty' }, _('Пока пусто')) ]));
 			const progs = S.full ? groupedProcs().sort((a, b) => b.rss - a.rss).slice(0, 3).map(e => [ e.label, fmtMB(e.rss) ]) : [];
-			const dv = S.devs && S.devs.day ? S.devs.day.map(x => ({ ip: x[0], t: (+x[1]) + (+x[2]) })).filter(x => x.t > 0 && !routerIps.has(x.ip)).sort((a, b) => b.t - a.t).slice(0, 3) : [];
-			const nm = ip => { const m = Object.keys(hints).find(k => (hints[k].ipaddrs || []).includes(ip)); return (m && devName(m)) || names[ip] || ip; };
-			top3Box.replaceChildren(list(_('Программы по памяти'), progs), E('div', { style: 'height:12px' }), list(_('Устройства по трафику сегодня'), dv.map(x => [ nm(x.ip), fmtBytes(x.t) ])));
+			const dv = S.devs && S.devs.day ? sumMonitorDeviceDailyTraffic(S.devs.day, hints, S.devs.neigh, S.wifi, routerIps, S.devs.leases).slice(0, 3) : [];
+			const identityMap = monitorBuildIpMacMap(hints, S.devs && S.devs.neigh, S.wifi, S.devs && S.devs.leases);
+			const nm = ip => {
+				const mac = identityMap[normalizeMonitorIp(ip)];
+				const h = mac ? hints[mac] || hints[mac.toLowerCase()] || {} : {};
+				return h.name || names[ip] || ip;
+			};
+			top3Box.replaceChildren(list(_('Программы по памяти'), progs), E('div', { style: 'height:12px' }), list(_('Устройства по трафику сегодня'), dv.map(x => [ x.mac ? ((hints[x.mac] || hints[x.mac.toLowerCase()] || {}).name || x.ip) : nm(x.ip), fmtBytes(x.total) ])));
 		}
 
 		function renderDevices() {
@@ -2083,25 +2657,13 @@ return view.extend({
 			const notes = [];
 			if (dv.info && dv.info.acct === '0') notes.push(_('Учёт байтов в conntrack выключен, цифр не будет. Включите: sysctl -w net.netfilter.nf_conntrack_acct=1 (и добавьте net.netfilter.nf_conntrack_acct=1 в /etc/sysctl.conf).'));
 			if (dv.info && dv.info.offload === '1') notes.push(_('Включён flow offloading: ускоренные соединения не попадают в conntrack-учёт, поэтому цифры по устройствам могут быть занижены. Это ограничение способа подсчёта, настройки файрвола менять не нужно.'));
+			if (dv.info && dv.info.flow_hw === '1') notes.push(_('Включён аппаратный flow offloading: часть пакетов обрабатывается аппаратно и может обходить программные счётчики. Поэтому трафик WAN, устройств и приложений может заметно различаться; Nightfall не меняет эту настройку автоматически.'));
 			if (notes.length) { devNote.textContent = notes.join(' '); devNote.removeAttribute('hidden'); }
 
 			/* conntrack prints IPv6 in full form, DHCP/NDP hints in short form: compare in one form */
-			const norm = ip => {
-				if (ip.indexOf(':') < 0) return ip;
-				const halves = ip.toLowerCase().split('::');
-				const a = halves[0] ? halves[0].split(':') : [], b = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
-				const mid = halves.length > 1 ? new Array(Math.max(0, 8 - a.length - b.length)).fill('0') : [];
-				return a.concat(mid, b).map(g => g.padStart(4, '0')).join(':');
-			};
-			const ipMac = {};
-			for (const mac in hints)
-				for (const ip of (hints[mac].ipaddrs || []).concat(hints[mac].ip6addrs || []))
-					ipMac[norm(ip)] = mac;
-			/* таблица соседей роутера (ip neigh): узнаём устройства без имени в DHCP и с временными адресами IPv6 */
-			for (const [ ip, mac ] of dv.neigh || []) {
-				const u = String(mac).toUpperCase();
-				if (!ipMac[norm(ip)]) ipMac[norm(ip)] = u;
-			}
+			const norm = normalizeMonitorIp;
+			/* Keep exact DHCP identity and avoid merging clients behind proxy-ARP/repeaters. */
+			const ipMac = monitorBuildIpMacMap(hints, dv.neigh || [], S.wifi, dv.leases || []);
 			routerIps.learn(dv.info);
 
 			const rows = {};
@@ -2110,8 +2672,8 @@ return view.extend({
 				return rows[k] || (rows[k] = { k, mac, ip, rd: 0, ru: 0, dd: 0, du: 0 });
 			};
 			const fresh = dv.now - dv.ts <= 60;
-			if (fresh) for (const [ ip, d, u ] of dv.rate) { const r = row(ip); r.rd += d; r.ru += u; }
-			for (const [ ip, d, u ] of dv[S.devDay] || []) { const r = row(ip); r.dd += d; r.du += u; if (!r.ip || r.ip.indexOf(':') >= 0) r.ip = ip; }
+			if (fresh) for (const [ ip, d, u ] of dv.rate) { const r = row(ip); r.rd += trafficBytes(d); r.ru += trafficBytes(u); }
+			for (const [ ip, d, u ] of dv[S.devDay] || []) { const r = row(ip); r.dd += trafficBytes(d); r.du += trafficBytes(u); if (!r.ip || r.ip.indexOf(':') >= 0) r.ip = ip; }
 
 			const all = Object.values(rows).filter(r => r.rd + r.ru + r.dd + r.du > 0)
 				.sort((a, b) => (b.dd + b.du) - (a.dd + a.du) || (b.rd + b.ru) - (a.rd + a.ru));
@@ -2122,10 +2684,14 @@ return view.extend({
 			for (const r of Object.values(rows)) { td += r.dd; tu += r.du; }
 			T.devTotal.textContent = list.length ? _('всего ↓ %s · ↑ %s').format(fmtBytes(td), fmtBytes(tu)) + (all.length > list.length ? _(' · показаны %s самых активных из %s').format(list.length, all.length) : '') : '';
 
+			const activeWifiMacs = new Set((S.wifi || []).map(c => String(c.mac || '').toUpperCase()).filter(Boolean));
 			devBody.replaceChildren(...(list.length ? list.map(r => {
-				const h = r.mac ? hints[r.mac] || {} : {};
+				const h = r.mac ? hints[r.mac] || hints[String(r.mac).toLowerCase()] || {} : {};
 				const id = r.mac && r.k !== 'router' && r.k !== 'v6' ? devId(r.mac, h.name) : null;
-				const label = r.k === 'v6' ? _('Другие адреса IPv6') : r.k === 'router' ? _('Сам роутер (VPN, DNS, обновления)') : (h.name || names[r.ip] || (id && id.known ? (id.label || _('Устройство')) : '') || r.ip);
+				/* Для активной станции не используем имя, найденное только по IP:
+				 * оно может принадлежать старой аренде другого MAC. */
+				const ipName = r.mac && activeWifiMacs.has(String(r.mac).toUpperCase()) ? '' : names[r.ip];
+				const label = r.k === 'v6' ? _('Другие адреса IPv6') : r.k === 'router' ? _('Сам роутер (VPN, DNS, обновления)') : (h.name || ipName || (id && id.known ? (id.label || _('Устройство')) : '') || r.ip);
 				const sub = r.k === 'v6' || r.k === 'router' ? '' : ((h.ipaddrs || [])[0] || r.ip);
 				return E('tr', { class: 'nfm-rowlink', tabindex: r.k === 'v6' || r.k === 'router' ? null : '0', title: r.k === 'v6' || r.k === 'router' ? null : _('Нажмите: карточка устройства'),
 					click: () => { if (r.k !== 'v6' && r.k !== 'router') openDevCard(r); }, keydown: ev => { if (ev.key === 'Enter' && r.k !== 'v6' && r.k !== 'router') openDevCard(r); } }, [
@@ -2139,8 +2705,11 @@ return view.extend({
 
 		/* ---- карточка устройства (по нажатию в «Устройствах»): трафик, приложения, сигнал, время появления, действия ---- */
 		function openDevCard(r) {
-			const mac = r.mac || '', ip = r.ip || '';
-			const h = mac ? hints[mac] || {} : {};
+			const mac = String(r.mac || '').toUpperCase(), ip = r.ip || '';
+			const h = mac ? hints[mac] || hints[mac.toLowerCase()] || {} : {};
+			/* В истории приложений ключом служит IP, поэтому собираем все известные
+			 * IPv4/IPv6-адреса устройства, а не только адрес текущей conntrack-строки. */
+			const deviceIps = new Set([ ip ].concat(h.ipaddrs || [], h.ip6addrs || []).filter(Boolean).map(normalizeMonitorIp));
 			const id = mac ? devId(mac, h.name) : null;
 			const label = (mac && devName(mac)) || names[ip] || ip || _('Устройство');
 			const body = E('div', { class: 'nfm nfm-dc' }, E('div', { class: 'nfm-empty' }, _('Собираю данные…')));
@@ -2152,20 +2721,22 @@ return view.extend({
 			ui.showModal(label, [ body, E('div', { class: 'button-row' }, acts.concat([ E('button', { class: 'btn', click: ui.hideModal }, _('Закрыть')) ])) ]);
 			const J = a => callHistory(a).catch(() => null);
 			Promise.all([ J([ 'devdaily' ]), J([ 'apps' ]), mac ? J([ 'wifi', mac ]) : Promise.resolve(null), J([ 'known' ]) ]).then(([ dd, ap, wf, kn ]) => {
+				/* В devdaily хранится MAC на момент записи. Добавляем прежние IP,
+				 * чтобы app history без MAC тоже попадала в карточку после смены адреса. */
+				if (mac) for (const row of (dd && dd.rows) || [])
+					if (String(row[4] || '').toUpperCase() === mac && row[1]) deviceIps.add(normalizeMonitorIp(row[1]));
 				const ymdOf = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-				const mine = (rowIp, rowMac) => (mac && rowMac && String(rowMac).toUpperCase() === mac) || (rowIp && rowIp === ip);
+				const mine = (rowIp, rowMac) => monitorDeviceOwnsHistoricalRow(mac, deviceIps, rowIp, rowMac);
+				const asBytes = value => { const n = Number(value); return Number.isFinite(n) && n > 0 ? n : 0; };
 				const days = {};
-				for (const x of (dd && dd.rows) || []) if (mine(x[1], x[4] !== '-' ? x[4] : '')) days[x[0]] = (days[x[0]] || 0) + (+x[2]) + (+x[3]);
+				for (const x of (dd && dd.rows) || []) if (mine(x[1], x[4])) days[x[0]] = (days[x[0]] || 0) + asBytes(x[2]) + asBytes(x[3]);
 				const nowD = new Date(), today = ymdOf(nowD);
 				days[today] = (r.dd || 0) + (r.du || 0);
 				const keys = []; for (let i = 13; i >= 0; i--) keys.push(ymdOf(new Date(nowD.getTime() - i * 86400000)));
 				const vals = keys.map(k => days[k] || 0), mx = Math.max(1, ...vals);
 				const total30 = Object.keys(days).filter(k => k >= ymdOf(new Date(nowD.getTime() - 29 * 86400000))).reduce((a, k) => a + days[k], 0);
 				const yest = days[ymdOf(new Date(nowD.getTime() - 86400000))];
-				const apps = {};
-				for (const x of (ap && ap.day) || []) if (x[0] === ip) apps[x[1]] = (apps[x[1]] || 0) + (+x[2]) + (+x[3]);
-				for (const x of (ap && ap.hist) || []) if (x[1] === ip) apps[x[2]] = (apps[x[2]] || 0) + (+x[3]) + (+x[4]);
-				const topApps = Object.entries(apps).sort((a, b) => b[1] - a[1]).slice(0, 6);
+				const topApps = sumMonitorDeviceApps(ap, deviceIps).slice(0, 6);
 				const sig = ((wf && wf.rows) || []).filter(x => !mac || String(x[1]).toUpperCase() === mac).map(x => +x[2]).filter(v => v < 0);
 				const evs = ((wf && wf.events) || []).filter(x => String(x[1]).toUpperCase() === mac).slice(-6).reverse();
 				const first = ((kn && kn.rows) || []).find(x => x[0] === mac);
@@ -2197,9 +2768,9 @@ return view.extend({
 			const hwFlow = !!(D.h && D.h.info && D.h.info.flow_hw === '1');
 			const mid = new Date().setHours(0, 0, 0, 0) / 1000;
 			const rows = (D.h.rows || []).filter(r => r[0] >= mid);
-			const col = i => rows.map(r => r[i]).filter(v => v != null && v >= 0);
+			const col = i => rows.map(r => Number(r[i])).filter(v => Number.isFinite(v) && v >= 0);
 			const max = a => a.length ? Math.max(...a) : null, avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
-			const sum = (list, k) => (list || []).reduce((s, x) => s + (x[k] || 0), 0);
+			const sum = (list, k) => (list || []).reduce((s, x) => s + trafficBytes(x[k]), 0);
 			let dd = sum(D.d && D.d.day, 1), du = sum(D.d && D.d.day, 2), yd = sum(D.d && D.d.yday, 1) + sum(D.d && D.d.yday, 2);
 			/* итоги дня берём из «Трафика по месяцам»: там уже выбран лучший источник (порт WAN или сумма по устройствам) */
 			let ryDev = false;
@@ -2212,7 +2783,7 @@ return view.extend({
 			/* свой трафик роутера (прокси, VPN, обновления) считаем отдельно, чтобы он не выдавал себя за устройство */
 			routerIps.learn(D.d && D.d.info);
 			let selfB = 0, cliD = 0, cliU = 0;
-			for (const [ ip, d, u ] of (D.d && D.d.day) || []) { if (routerIps.has(ip)) selfB += d + u; else { cliD += d; cliU += u; } }
+			for (const [ ip, d, u ] of (D.d && D.d.day) || []) { if (routerIps.has(ip)) selfB += trafficBytes(d) + trafficBytes(u); else { cliD += trafficBytes(d); cliU += trafficBytes(u); } }
 			let srcNote = _('Скачано и отдано: по счётчикам порта WAN.'), swDev = false;
 			const rtd = ((S.tr && S.tr.rows) || []).find(r => r[0] === (new Date().getFullYear() * 10000 + (new Date().getMonth() + 1) * 100 + new Date().getDate()) + '');
 			if (rtd && rtd[3] === 1) {
@@ -2236,11 +2807,9 @@ return view.extend({
 			const pk = (a, f) => a == null ? '–' : f(a);
 			const tile = (k, v, s) => E('div', { class: 'nfm-tile' }, [ k, E('b', {}, v), s ? E('span', { class: 'nfm-note-s' }, s) : '' ]);
 
-			const top = {};
-			for (const [ ip, d, u ] of (D.d && D.d.day) || []) if (!routerIps.has(ip)) top[ip] = (top[ip] || 0) + d + u;
-			const topAll = Object.keys(top).map(ip => [ ip, top[ip] ]).sort((a, b) => b[1] - a[1]);
+			const topAll = sumMonitorDeviceDailyTraffic(D.d && D.d.day, hints, D.d && D.d.neigh, S.wifi, routerIps, D.d && D.d.leases);
 			const list = topAll.slice(0, 3);
-			const mx = list.length ? list[0][1] : 1;
+			const mx = list.length ? list[0].total : 1;
 
 			dayBody.replaceChildren(
 				E('div', { class: 'nfm-tiles d4' }, [
@@ -2252,9 +2821,11 @@ return view.extend({
 					tile(_('Пик температуры'), pk(max(col(3)), v => nf1.format(v) + ' °C'), pk(avg(col(3)), v => _('в среднем ') + nf1.format(v) + ' °C')),
 					tile(_('Пик памяти'), pk(max(col(2)), v => nf0.format(v) + '%'), pk(avg(col(2)), v => _('в среднем ') + nf0.format(v) + '%'))
 				]),
-				list.length ? E('div', { class: 'nfm-day-top' }, [ E('div', { class: 'nfm-k' }, _('Больше всего трафика сегодня') + (topAll.length > list.length ? _(' · показаны ') + list.length + _(' из ') + topAll.length + _(' устройств') : '')) ].concat(list.map(([ ip, b ]) =>
-					E('div', { class: 'nfm-host' }, [ E('span', {}, [ names[ip] || ip, names[ip] && names[ip] !== ip ? E('small', {}, ip) : '' ]), E('b', {}, fmtBytes(b)),
-						E('div', { class: 'nfm-bar' }, E('div', { class: 'nfm-bar-fill c-down', style: `width:${100 * b / mx}%` })) ])))) : '',
+				list.length ? E('div', { class: 'nfm-day-top' }, [ E('div', { class: 'nfm-k' }, _('Больше всего трафика сегодня') + (topAll.length > list.length ? _(' · показаны ') + list.length + _(' из ') + topAll.length + _(' устройств') : '')) ].concat(list.map(row => {
+					const hint = row.mac ? hints[row.mac] || hints[row.mac.toLowerCase()] || {} : {}, label = hint.name || names[row.ip] || row.ip;
+					return E('div', { class: 'nfm-host' }, [ E('span', {}, [ label, label !== row.ip ? E('small', {}, row.ip) : '' ]), E('b', {}, fmtBytes(row.total)),
+						E('div', { class: 'nfm-bar' }, E('div', { class: 'nfm-bar-fill c-down', style: `width:${100 * row.total / mx}%` })) ]);
+				}))) : '',
 				E('div', { class: 'nfm-note-s', style: 'margin-top:8px' }, srcNote + (selfB > 0 ? _(' Собственный трафик роутера: ') + fmtBytes(selfB) + _(' (обновления, DNS, замер скорости, прокси или VPN на роутере). В список устройств он не входит.') : '')));
 		}
 
@@ -2268,7 +2839,7 @@ return view.extend({
 
 			const end = h.now;
 			const rows = (h.rows || []).filter(r => end - r[0] <= win);
-			const col = i => rows.map(r => r[i] < 0 ? null : r[i]);
+			const col = i => rows.map(r => { const v = Number(r[i]); return Number.isFinite(v) && v >= 0 ? v : null; });
 			const times = rows.map(r => r[0]);
 			const view = { win, end, labels: xLabels(end, win) };
 			const vmax = a => a.reduce((m, v) => v != null && v > m ? v : m, 0);
@@ -2304,8 +2875,9 @@ return view.extend({
 
 		/* ---------- что грузит канал ---------- */
 		function ipLabel(ip) {
-			for (const mac in hints) if ((hints[mac].ipaddrs || []).includes(ip) || (hints[mac].ip6addrs || []).includes(ip)) return hints[mac].name || ip;
-			return names[ip] || ip;
+			const map = monitorBuildIpMacMap(hints, S.devs && S.devs.neigh, S.wifi, S.devs && S.devs.leases);
+			const mac = map[normalizeMonitorIp(ip)], h = mac ? hints[mac] || hints[mac.toLowerCase()] || {} : {};
+			return h.name || names[ip] || ip;
 		}
 
 		function renderDns() {
@@ -2313,7 +2885,7 @@ return view.extend({
 			if (!d) { dnsBox.replaceChildren(E('div', { class: 'nfm-empty' }, d === false ? MISSING : _('Собираю данные…'))); return; }
 			if (!d.enabled) { dnsBox.replaceChildren(E('div', { class: 'nfm-empty' }, _('Журнал DNS-запросов выключен. Включить: uci set dhcp.@dnsmasq[0].logqueries=1; uci commit dhcp; /etc/init.d/dnsmasq restart'))); return; }
 			const list = (title, rows, nm) => E('div', {}, [ E('div', { class: 'nfm-k', style: 'margin-bottom:6px' }, title) ].concat(rows.length ? rows.slice(0, 8).map(x => E('div', { class: 'nfm-host' }, [ E('span', {}, nm ? nm(x[0]) : x[0]), E('b', {}, String(x[1])) ])) : [ E('div', { class: 'nfm-empty' }, _('Пока пусто')) ]));
-			const who = ip => { const m = Object.keys(hints).find(k => (hints[k].ipaddrs || []).includes(ip)); return (m && devName(m)) || names[ip] || ip; };
+			const who = ip => names[ip] || ip;
 			dnsBox.replaceChildren(
 				E('div', { class: 'nfm-note-s', style: 'grid-column:1/-1' }, _('Запросов в журнале: ') + d.total + _(', не нашлось имён: ') + d.nx + (d.types && d.types.length ? ' · ' + d.types.slice(0, 4).map(x => x[0] + ' ' + x[1]).join(', ') : '')),
 				list(_('Куда чаще обращаются'), d.sites || []), list(_('Кто спрашивает'), d.clients || [], who), list(_('Не нашлось (NXDOMAIN)'), d.nxd || []));
@@ -2335,12 +2907,12 @@ return view.extend({
 			for (const [ ip, proto, port, d, u ] of c.svc || []) {
 				if (sel && ip !== sel) continue;
 				const k = portLabel(proto, port), e = svc[k] || (svc[k] = { k, d: 0, u: 0 });
-				e.d += +d; e.u += +u;
+				e.d += trafficBytes(d); e.u += trafficBytes(u);
 			}
 			for (const [ ip, host, d, u ] of c.dst || []) {
 				if (sel && ip !== sel) continue;
 				const e = dst[host] || (dst[host] = { k: host, d: 0, u: 0 });
-				e.d += +d; e.u += +u;
+				e.d += trafficBytes(d); e.u += trafficBytes(u);
 			}
 			const list = (obj, what) => {
 				const rows = Object.values(obj).filter(r => r.d + r.u > 0).sort((a, b) => (b.d + b.u) - (a.d + a.u)).slice(0, 8);
@@ -2458,6 +3030,10 @@ return view.extend({
 			];
 			const est = i.persist === '1' && kb ? kb * 24 / hrs : 0;
 			flashBox.replaceChildren(
+				...(i.persist_error === '1' ? [ E('div', { class: 'nfm-hint', style: 'border-color:#e5484d' }, [
+					E('b', { class: 'nfm-warn' }, _('Не удалось сохранить историю. ')),
+					_('Проверьте, подключён ли накопитель, существует ли папка и есть ли права на запись. После исправления сборщик повторит сохранение автоматически.')
+				]) ] : []),
 				...(i.persist_blocked === '1' ? [ E('div', { class: 'nfm-hint', style: 'border-color:#e5484d' }, [ E('b', { class: 'nfm-warn' }, _('Запись заблокирована. ')),
 					_('Папка %s находится на встроенной флеш-памяти роутера, её нельзя изнашивать. Укажите папку на USB или SD-карте. Если это eMMC, SSD или SD-карта, которую можно писать, поставьте «Разрешить сохранение на встроенный накопитель» в 1.').format(i.persist_dir) ]) ] : []),
 				E('div', { class: 'nfm-lst' }, rows.map(([ a, b ]) => E('div', {}, [ E('b', {}, a), E('div', { class: 'nfm-note-s' }, b) ]))),
@@ -2688,18 +3264,242 @@ return view.extend({
 		const banBtn = ip => isExternalIp(ip) ? E('button', { type: 'button', class: 'nfm-btn', title: _('Роутер перестанет принимать пакеты с этого адреса на 24 часа (до перезагрузки роутера)'),
 			click: () => { if (window.confirm(_('Закрыть адрес ') + ip + _(' для роутера на 24 часа?'))) secAct([ 'ban', ip, '24' ]); } }, _('Закрыть на 24 ч')) : '';
 		const RISKY = { 21: _('FTP без шифрования'), 23: _('Telnet без шифрования'), 445: 'SMB', 139: 'SMB', 3389: _('удалённый рабочий стол'), 5900: 'VNC' };
+		const routerLogLevel = x => {
+			/* BusyBox crond logs a normal job dispatch at cron.err; it does not mean the job failed. */
+			if (String(x[2] || '').toLowerCase() === 'crond' && /^USER\s+\S+\s+pid\s+\d+\s+cmd\s+/.test(String(x[3] || ''))) return 'notice';
+			const priority = String(x[1] || '').trim().toLowerCase().split('.').pop();
+			const source = String(x[2] || '') + ' ' + String(x[3] || '');
+			const tagged = (source.match(/(?:^|[^a-z0-9_-])(?:[a-z0-9_.-]+)?\[(emerg|panic|alert|crit(?:ical)?|err(?:or)?|warn(?:ing)?|notice|info|debug)\]/i) || [])[1];
+			const value = String(tagged || priority || '').toLowerCase();
+			if (/^(emerg|panic|alert|crit|critical|err|error)$/.test(value)) return 'err';
+			if (/^(warn|warning)$/.test(value)) return 'warn';
+			if (value === 'notice') return 'notice';
+			if (value === 'debug') return 'debug';
+			if (value === 'info') return 'info';
+			return 'info';
+		};
+		const routerLogMeta = {
+			err: { cls: 'crit', tag: 'ERR', title: _('Ошибка') },
+			warn: { cls: 'warn', tag: 'WARN', title: _('Предупреждение') },
+			notice: { cls: 'notice', tag: 'NOTICE', title: _('Уведомление') },
+			info: { cls: 'info', tag: 'INFO', title: _('Информация') },
+			debug: { cls: 'debug', tag: 'DEBUG', title: _('Отладка') }
+		};
+		const routerLogDiagMeta = {
+			wan: { title: _('WAN / интернет'), hint: _('События потери или восстановления WAN-соединения'), cls: 'crit' },
+			dns: { title: 'DNS', hint: _('Ошибки DNS-службы или её конфигурации'), cls: 'warn' },
+			wifi: { title: 'Wi-Fi', hint: _('Частые отключения или ошибки аутентификации клиентов'), cls: 'warn' },
+			vpn: { title: _('VPN и прокси'), hint: _('Ошибки подключения, маршрута или handshake'), cls: 'warn' },
+			service: { title: _('Службы роутера'), hint: _('Перезапуски, аварийные завершения или нехватка памяти'), cls: 'crit' },
+			security: { title: _('Безопасность'), hint: _('Повторяющиеся неудачные попытки входа'), cls: 'warn' }
+		};
+		function routerLogDiagnosis(x) {
+			const svc = String(x[2] || '').toLowerCase(), msg = String(x[3] || '').toLowerCase();
+			const level = routerLogLevel(x);
+			if (/^(netifd|udhcpc|pppd|odhcp6c)$/.test(svc) &&
+				/(wan|interface|carrier|link|lease|lcp)/.test(msg) &&
+				/(now down|link is down|lost carrier|no lease|lease lost|lcp terminated|failed to bring up|network unreachable|no route to host|ifdown)/.test(msg))
+				return 'wan';
+			if (/dnsmasq|smartdns|unbound|https-dns|stubby/.test(svc) &&
+				/(no servers found|failed to create listening socket|failed to bind|cannot assign requested address|no address range available|cannot read .*resolv)/.test(msg))
+				return 'dns';
+			if (/^(sing-box|xray|v2ray|openvpn|wg|wireguard|tailscale|zerotier|nikki|podkop|mihomo|clash)$/.test(svc) &&
+				(level === 'err' || level === 'warn') &&
+				/(handshake.*timed out|timeout|connection refused|failed|error|unreachable|no route)/.test(msg))
+				return 'vpn';
+			if (/^(procd|kernel)$/.test(svc) &&
+				/(respawn|crash|segfault|out of memory|oom-kill|killed process|process .* exited)/.test(msg))
+				return 'service';
+			if (/^(hostapd|wpad|wpa_supplicant)$/.test(svc) &&
+				(level === 'err' || level === 'warn') &&
+				/(deauth|disassoc|disconnected|authentication failed|handshake failed)/.test(msg))
+				return 'wifi';
+			if (/^(dropbear|luci|uhttpd)$/.test(svc) &&
+				/(bad password|failed login|login attempt for nonexistent|authentication failed)/.test(msg))
+				return 'security';
+			return '';
+		}
+		function routerLogFingerprint(x) {
+			const svc = String(x[2] || 'unknown').toLowerCase();
+			const level = routerLogLevel(x);
+			const msg = String(x[3] || '').toLowerCase().replace(/\b(pid|port|id)[=: ]+\d+\b/g, '$1=#')
+				.replace(/\s+/g, ' ').trim();
+			return svc + '|' + level + '|' + msg;
+		}
+		function groupRouterLogRows(rows) {
+			if (S.rlGrouped === false) return rows.slice().reverse().map((x, i) => ({ rows: [ x ], lastIndex: rows.length - i, key: routerLogFingerprint(x) + '|' + String(x[0] || '') + '|' + String(x[3] || '') }));
+			const map = new Map();
+			rows.forEach((x, i) => {
+				const key = routerLogFingerprint(x);
+				if (!map.has(key)) map.set(key, { key, rows: [], lastIndex: i });
+				const group = map.get(key);
+				group.rows.push(x); group.lastIndex = i;
+			});
+			return Array.from(map.values()).sort((a, b) => b.lastIndex - a.lastIndex);
+		}
+		function setRouterLogAutoLabel() {
+			rlAutoBtn.textContent = S.rlAuto === false ? _('Автообновление: выкл') : _('Автообновление: вкл');
+			rlAutoBtn.classList.toggle('on', S.rlAuto !== false);
+		}
+		function routerLogRowText(x) {
+			return [ x[0], x[1], x[2], x[3] ].map(v => String(v == null ? '' : v)).join(' ');
+		}
+		function copyRouterLogRows(rows) {
+			const value = rows.map(routerLogRowText).join('\n');
+			if (!value) { rlStatus.textContent = _('Нет записей для копирования'); return; }
+			const done = () => { rlStatus.textContent = _('Скопировано: ') + rows.length + _(' записей'); };
+			const fallback = () => {
+				const area = document.createElement('textarea');
+				area.value = value; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0';
+				document.body.appendChild(area); area.select();
+				let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+				area.remove(); if (ok) done(); else rlStatus.textContent = _('Не удалось скопировать — используйте экспорт CSV');
+			};
+			if (window.navigator && window.navigator.clipboard && window.navigator.clipboard.writeText)
+				window.navigator.clipboard.writeText(value).then(done).catch(fallback);
+			else fallback();
+		}
+		function copyRouterLog() { copyRouterLogRows(rlVisible); }
+		function exportRouterLog() {
+			const quote = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+			const csv = _('\ufeffвремя;приоритет;служба;сообщение\n') + rlVisible.map(x => [ x[0], x[1], x[2], x[3] ].map(quote).join(';')).join('\n');
+			const url = URL.createObjectURL(new Blob([ csv ], { type: 'text/csv;charset=utf-8' }));
+			const a = E('a', { href: url, download: 'nightfall-router-log.csv' });
+			document.body.appendChild(a); a.click(); a.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+			rlStatus.textContent = _('Экспортировано: ') + rlVisible.length + _(' записей');
+		}
+		function refreshRouterLog() {
+			rlStatus.textContent = _('Обновляю журнал…');
+			S.at.rlog = Date.now();
+			fs.exec('/usr/libexec/nightfall-log', [ 'read', '800' ]).then(r => {
+				const data = JSON.parse(r.stdout);
+				if (!data || !data.ok || !Array.isArray(data.rows)) throw new Error(_('Некорректный ответ'));
+				S.rlog = data; S.rlogUpdated = Date.now();
+			}).catch(() => { S.rlog = null; })
+				.then(() => renderRouterLog());
+		}
 		function renderRouterLog() {
 			const R = S.rlog;
-			for (const b of rlChips.children) b.classList.toggle('on', b.getAttribute('data-k') === (S.rlK || 'all'));
-			if (R === undefined) { rlBox.replaceChildren(E('div', { class: 'nfm-empty' }, _('Загружаю…'))); return; }
-			if (!R || !R.ok) { rlBox.replaceChildren(E('div', { class: 'nfm-empty' }, _('Не удалось получить журнал. Выйдите из LuCI и войдите снова после обновления.'))); return; }
-			const svcs = Array.from(new Set(R.rows.map(x => x[2]))).sort();
-			if (rlSvc.options.length - 1 !== svcs.length) { const cur = rlSvc.value; rlSvc.replaceChildren(E('option', { value: '' }, _('Все службы')), ...svcs.map(v => E('option', { value: v }, v))); rlSvc.value = svcs.includes(cur) ? cur : ''; }
-			const q = rlQ.value.trim().toLowerCase(), k = S.rlK || 'all', sv = rlSvc.value;
-			const lvl = x => { const l = (x[1].split('.')[1] || '').toLowerCase(); return /^(emerg|alert|crit|err)/.test(l) ? 'err' : /^warn/.test(l) ? 'warn' : 'info'; };
-			const list = R.rows.filter(x => (!sv || x[2] === sv) && (k === 'all' || (k === 'err' ? lvl(x) === 'err' : lvl(x) !== 'info')) && (!q || (x[2] + ' ' + x[3]).toLowerCase().includes(q))).slice(-300).reverse();
-			rlBox.replaceChildren(...(list.length ? list.map(x => E('div', { class: 'nfm-ev-i ' + ({ err: 'crit', warn: 'warn', info: 'info' })[lvl(x)] }, [ E('i'), E('time', {}, fmtSyslogDay(x[0])), E('span', {}, [ E('b', {}, x[2] + ' '), x[3] ]) ]))
-				: [ E('div', { class: 'nfm-empty' }, _('Ничего не найдено.')) ]));
+			for (const key of Object.keys(rlChipRefs))
+				rlChipRefs[key].button.classList.toggle('on', key === (S.rlK || 'all'));
+			setRouterLogAutoLabel();
+			rlGroupBtn.textContent = S.rlGrouped === false ? _('Повторы: отдельно') : _('Повторы: сгруппированы');
+			rlGroupBtn.classList.toggle('on', S.rlGrouped !== false);
+			if (R === undefined) { rlBox.replaceChildren(E('div', { class: 'nfm-empty' }, _('Загружаю журнал роутера…'))); return; }
+			if (!R || !R.ok || !Array.isArray(R.rows)) {
+				rlVisible = []; rlSummary.replaceChildren(); rlDiag.replaceChildren();
+				rlBox.replaceChildren(E('div', { class: 'nfm-empty' }, _('Не удалось получить журнал. Выйдите из LuCI и войдите снова после обновления.')));
+				rlStatus.textContent = _('Нет данных'); rlMore.hidden = true; return;
+			}
+			const rows = R.rows.filter(x => Array.isArray(x) && x.length >= 4);
+			const levels = rows.map(x => routerLogLevel(x));
+			const counts = { all: rows.length, err: 0, warn: 0, info: 0, debug: 0 };
+			rows.forEach((x, i) => { const l = levels[i]; if (l === 'err') counts.err++; else if (l === 'warn') counts.warn++; else if (l === 'debug') counts.debug++; else counts.info++; });
+			const tabCounts = { all: counts.all, warn: counts.err + counts.warn, err: counts.err, info: counts.info, debug: counts.debug };
+			for (const key of Object.keys(rlChipRefs)) rlChipRefs[key].count.textContent = String(tabCounts[key] || 0);
+			const svcs = Array.from(new Set(rows.map(x => String(x[2] || _('неизвестно'))))).sort((a, b) => a.localeCompare(b, 'ru'));
+			const currentServices = Array.from(rlSvc.options).slice(1).map(o => o.value);
+			if (currentServices.join('\u0000') !== svcs.join('\u0000')) {
+				const cur = rlSvc.value;
+				rlSvc.replaceChildren(E('option', { value: '' }, _('Все службы')), ...svcs.map(v => E('option', { value: v }, v)));
+				rlSvc.value = svcs.includes(cur) ? cur : '';
+			}
+			const diagnostics = {};
+			rows.forEach(x => {
+				const cat = routerLogDiagnosis(x);
+				if (cat) {
+					if (!diagnostics[cat]) diagnostics[cat] = [];
+					diagnostics[cat].push(x);
+				}
+			});
+			/* Wi-Fi disconnects and failed logins are noisy individually; only surface repeated bursts. */
+			if (diagnostics.wifi && diagnostics.wifi.length < 5) delete diagnostics.wifi;
+			if (diagnostics.security && diagnostics.security.length < 3) delete diagnostics.security;
+			const diagKeys = Object.keys(diagnostics);
+			rlDiag.replaceChildren(...(diagKeys.length ? [
+				E('div', { class: 'nfm-log-diagnostics-head' }, [
+					E('b', {}, _('Возможные проблемы')),
+					E('span', {}, _('Подсказки по шаблонам журнала, не окончательный диагноз'))
+				]),
+				E('div', { class: 'nfm-log-diagnostic-list' }, diagKeys.map(cat => {
+					const meta = routerLogDiagMeta[cat], items = diagnostics[cat];
+					const button = E('button', { type: 'button', class: 'nfm-log-diagnostic ' + meta.cls + (S.rlDiag === cat ? ' on' : ''), click: () => { S.rlDiag = S.rlDiag === cat ? '' : cat; S.rlLimit = 300; renderRouterLog(); } }, [
+						E('span', { class: 'nfm-log-diagnostic-title' }, meta.title),
+						E('b', {}, String(items.length)),
+						E('small', {}, meta.hint)
+					]);
+					return button;
+				}))
+			] : [ E('div', { class: 'nfm-log-diagnostics-empty' }, _('По текущим записям явных повторяющихся проблем не обнаружено.')) ]));
+			const q = rlQ.value.trim().toLowerCase(), key = S.rlK || 'all', service = rlSvc.value;
+			const filtered = rows.filter((x, i) => {
+				const l = levels[i], searchable = (String(x[1]) + ' ' + String(x[2]) + ' ' + String(x[3])).toLowerCase();
+				const typeMatch = key === 'all' || (key === 'err' && l === 'err') ||
+					(key === 'warn' && (l === 'err' || l === 'warn')) ||
+					(key === 'info' && (l === 'notice' || l === 'info')) || (key === 'debug' && l === 'debug');
+				const diagMatch = !S.rlDiag || routerLogDiagnosis(x) === S.rlDiag;
+				return typeMatch && diagMatch && (!service || String(x[2] || _('неизвестно')) === service) && (!q || searchable.includes(q));
+			});
+			rlVisible = filtered.slice().reverse();
+			const groups = groupRouterLogRows(filtered);
+			const limit = Math.max(1, S.rlLimit || 300), visible = groups.slice(0, limit);
+			rlSummary.replaceChildren(
+				E('span', { class: 'nfm-log-count' }, [ _('В памяти: '), E('b', {}, String(rows.length)) ]),
+				E('span', { class: 'nfm-log-count crit' }, [ _('Ошибки: '), E('b', {}, String(counts.err)) ]),
+				E('span', { class: 'nfm-log-count warn' }, [ _('Предупреждения: '), E('b', {}, String(counts.warn)) ]),
+				E('span', { class: 'nfm-log-count info' }, [ _('Информация: '), E('b', {}, String(counts.info)) ]),
+				S.rlDiag ? E('button', { type: 'button', class: 'nfm-btn', click: () => { S.rlDiag = ''; renderRouterLog(); } }, _('Сбросить диагностику')) : ''
+			);
+			const logScrollTop = rlBox.scrollTop;
+			rlBox.replaceChildren(...(visible.length ? visible.map(group => {
+				const x = group.rows[group.rows.length - 1], l = routerLogLevel(x);
+				const meta = routerLogMeta[l] || routerLogMeta.info, serviceName = String(x[2] || _('неизвестно'));
+				const time = String(x[0] || '').replace(/^([A-Z][a-z]{2}) (\d+) /, (m, a, d) => d + ' ' + (MONRU[a] || a) + ', ');
+				const repeats = group.rows.length;
+				const occurrences = repeats > 1 ? E('div', { class: 'nfm-log-occurrences' }, group.rows.slice().reverse().map(row =>
+					E('div', {}, [ E('time', {}, String(row[0] || '')), E('span', {}, String(row[1] || '')), E('span', {}, String(row[3] || '')) ])
+				)) : '';
+				const groupKey = group.key || routerLogFingerprint(x);
+				const item = E('details', { class: 'nfm-rlog-item', 'data-log-key': groupKey }, [
+					E('summary', { class: 'nfm-ev-i ' + meta.cls, title: _('Раскрыть подробности записи') }, [
+						E('i', { 'aria-hidden': 'true' }), E('time', {}, time),
+						E('span', { class: 'nfm-log-line' }, [
+							E('b', { class: 'nfm-log-service' }, serviceName),
+							E('span', { class: 'nfm-log-level ' + meta.cls, title: meta.title }, meta.tag),
+							E('span', { class: 'nfm-log-text' }, String(x[3] || '')),
+							repeats > 1 ? E('span', { class: 'nfm-log-repeat' }, '× ' + repeats) : ''
+						])
+					]),
+					E('div', { class: 'nfm-log-detail' }, [
+						E('div', { class: 'nfm-log-detail-head' }, [
+							E('div', { class: 'nfm-log-detail-meta' }, [
+								E('span', {}, [ _('Служба: '), E('b', {}, serviceName) ]),
+								E('span', {}, [ _('Приоритет syslog: '), E('b', {}, String(x[1] || _('не указан'))) ]),
+								E('span', {}, [ _('Класс: '), E('b', {}, meta.title) ]),
+								E('span', {}, [ _('Повторов в буфере: '), E('b', {}, String(repeats)) ]),
+								E('span', {}, [ _('Первое событие: '), E('b', {}, String(group.rows[0][0] || _('не указано'))) ]),
+								E('span', {}, [ _('Последнее событие: '), E('b', {}, String(x[0] || _('не указано'))) ])
+							]),
+							E('button', { type: 'button', class: 'nfm-btn', click: ev => { ev.preventDefault(); copyRouterLogRows(group.rows); } }, repeats > 1 ? _('Копировать группу') : _('Копировать запись'))
+						]),
+						occurrences,
+						E('pre', { class: 'nfm-log-full' }, String(x[3] || ''))
+					])
+				]);
+				item.open = !!(S.rlExpanded && S.rlExpanded[groupKey]);
+				item.addEventListener('toggle', () => {
+					if (!item.isConnected) return;
+					if (!S.rlExpanded) S.rlExpanded = {};
+					if (item.open) S.rlExpanded[groupKey] = true;
+					else delete S.rlExpanded[groupKey];
+				});
+				return item;
+			}) : [ E('div', { class: 'nfm-empty' }, _('Ничего не найдено по выбранным условиям.')) ]));
+			rlBox.scrollTop = logScrollTop;
+			rlMore.hidden = groups.length <= visible.length;
+			rlMore.firstChild.textContent = _('Показать ещё (') + Math.min(300, groups.length - visible.length) + _(' из ') + groups.length + ')';
+			const updated = S.rlogUpdated ? new Date(S.rlogUpdated).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : _('ещё не обновлялся');
+			rlStatus.textContent = _('Показано ') + visible.length + _(' групп из ') + groups.length + _(' · записей ') + filtered.length + _(' · обновлено ') + updated;
 		}
 		function renderSec() {
 			const R = S.sec;
@@ -2776,7 +3576,7 @@ return view.extend({
 				tabBtns[k].setAttribute('aria-selected', S.tab === k);
 			}
 			show(overview, S.tab === 'overview'); show(net, S.tab === 'net'); show(procs, S.tab === 'procs'); show(svcs, S.tab === 'svcs'); show(hist, S.tab === 'hist');
-			show(wifiTab, S.tab === 'wifi'); show(devsTab, S.tab === 'devs'); show(diagTab, S.tab === 'diag'); show(secTab, S.tab === 'sec'); show(logTab, S.tab === 'log');
+			show(wifiTab, S.tab === 'wifi'); show(devsTab, S.tab === 'devs'); show(appsTab, S.tab === 'apps'); show(diagTab, S.tab === 'diag'); show(secTab, S.tab === 'sec'); show(logTab, S.tab === 'log');
 			if (!d) return;
 
 			T.uptime.textContent = fmtUptime(d.up);
@@ -2809,7 +3609,9 @@ return view.extend({
 			if (d.flash) {
 				rFlash.set(100 * d.flash[1] / d.flash[0], nf0.format(100 * d.flash[1] / d.flash[0]) + '%');
 				T.flashMain.textContent = _('%s из %s').format(fmtMB(d.flash[1]), fmtMB(d.flash[0]));
-				T.flashSub.textContent = _('свободно %s').format(fmtMB(d.flash[0] - d.flash[1]));
+				T.flashSub.textContent = _('Свободно: %s').format(fmtMB(d.flash[0] - d.flash[1]));
+				T.flashTotal.textContent = fmtMB(d.flash[0]);
+				T.flashFree.textContent = fmtMB(d.flash[0] - d.flash[1]);
 			}
 
 			/* charts */
@@ -2887,6 +3689,7 @@ return view.extend({
 			if (onTab('net', 'devs')) renderDevices();
 			if (S.tab === 'devs') renderDevExtra();
 			if (S.tab === 'procs') renderProcMem();
+			if (S.tab === 'apps') renderAppTraffic();
 			if (S.tab === 'net') { renderChannel(); renderDns(); renderExtIp(); }
 			if (S.tab === 'svcs') renderServices();
 			if (S.tab === 'hist') { renderHist(); renderDay(); renderHeat(); renderWeek(); renderCmp(); renderMon(); renderWq(); renderWHeat(); renderAir(); renderJournal(); renderSpeed(); renderFlash(); }
@@ -2907,18 +3710,19 @@ return view.extend({
 			}
 
 			/* wifi clients */
-			T.wifiMini.textContent = S.wifi ? nf0.format(S.wifi.length) : '–';
+			T.wifiMini.textContent = S.wifi ? nf0.format(wifiDisplayRows().length) : '–';
 			if (onTab('net', 'wifi')) {
-				const rows = (S.wifi || []).slice().sort((a, b) => (b.signal || -999) - (a.signal || -999)).map(c => {
+				const rows = wifiDisplayRows().slice().sort((a, b) => (b.signal || -999) - (a.signal || -999)).map(c => {
 					const mac = (c.mac || '').toUpperCase(), h = hints[mac] || hints[mac.toLowerCase()] || {};
-					const lvl = c.signal >= -55 ? 4 : c.signal >= -65 ? 3 : c.signal >= -75 ? 2 : 1;
+					const deviceName = c.displayName || (!c.proxyStation ? h.name : '') || (!c.proxyStation ? (h.ipaddrs || [])[0] : '') || (!c.proxyStation ? c.ip : '') || mac;
+					const lvl = c.proxy ? 0 : c.signal >= -55 ? 4 : c.signal >= -65 ? 3 : c.signal >= -75 ? 2 : 1;
 					const link = x => x && x.rate ? nf0.format(x.rate / 1000) + _('\u00a0Мбит/с') : '–';
-					return E('tr', { class: 'nfm-click', title: _('Показать сигнал в динамике'), click: () => wifiDialog(mac, h.name || (h.ipaddrs || [])[0] || mac, c) }, [
-						E('td', {}, [ h.name || (h.ipaddrs || [])[0] || mac, h.name ? E('span', { class: 'nfm-chip' }, mac) : '' ]),
-						E('td', {}, [ c.ssid, c.band ? E('span', { class: 'nfm-chip' }, BANDS[c.band] || c.band) : '' ]),
-						E('td', {}, [ E('span', { class: 'nfm-sig' + (lvl <= 2 ? ' weak' : '') }, [ 1, 2, 3, 4 ].map(n => E('i', { class: n <= lvl ? 'on' : '' }))), _('%s дБм').format(c.signal) ]),
-						E('td', { class: 'r' }, link(c.tx)), E('td', { class: 'r' }, link(c.rx)),
-						E('td', { class: 'r' }, c.connected_time != null ? fmtDur(c.connected_time) : '–') ]);
+					return E('tr', { class: 'nfm-click', title: _('Показать сигнал в динамике'), click: () => { if (!c.proxy) wifiDialog(mac, deviceName, c); } }, [
+						E('td', {}, [ deviceName, (c.displayName || (!c.proxyStation && h.name)) ? E('span', { class: 'nfm-chip' }, mac) : '' ]),
+						E('td', {}, [ c.ssid, c.proxy ? E('span', { class: 'nfm-chip' }, _('за точкой доступа')) : c.proxyStation ? E('span', { class: 'nfm-chip' }, _('точка доступа / мост')) : c.band ? E('span', { class: 'nfm-chip' }, BANDS[c.band] || c.band) : '' ]),
+						E('td', {}, c.proxy ? '—' : [ E('span', { class: 'nfm-sig' + (lvl <= 2 ? ' weak' : '') }, [ 1, 2, 3, 4 ].map(n => E('i', { class: n <= lvl ? 'on' : '' }))), c.signal + _(' дБм') ]),
+						E('td', { class: 'r' }, c.proxy ? '—' : link(c.tx)), E('td', { class: 'r' }, c.proxy ? '—' : link(c.rx)),
+						E('td', { class: 'r' }, c.proxy ? ((c.proxyState === 'REACHABLE' || c.proxyState === 'DELAY' || c.proxyState === 'PROBE') ? _('через ретранслятор · доступен') : _('через ретранслятор · не подтверждён')) : c.connected_time != null ? fmtDur(c.connected_time) : '–') ]);
 				});
 				wifiBody.replaceChildren(...(rows.length ? rows : [ E('tr', {}, E('td', { colspan: 6, class: 'nfm-empty' },
 					S.wifi ? _('Подключённых Wi-Fi клиентов нет') : _('Данные о Wi-Fi недоступны') + (wifiErr ? ' (' + wifiErr + ')' : ''))) ]));

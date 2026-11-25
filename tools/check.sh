@@ -47,13 +47,23 @@ for k in $(sed -n 's/^KEYS="\(.*\)"/\1/p' luci-app-nightfall-monitor/root/usr/li
   grep -q "^$k=" "$DEFC" || err "в $DEFC нет строки $k (страница покажет пустое поле и не сохранится)"
 done
 
+echo "== VPN accounting ==\n"
+sh tools/test-vpn-accounting.sh || err "проверка VPN accounting"
+
+echo "== Application catalog ==\n"
+sh tools/test-app-catalog.sh || err "проверка каталога приложений"
+echo "== DNS app map ==\n"
+sh tools/test-dns-map.sh || err "проверка DNS-карты приложений"
+if command -v node >/dev/null; then node tools/test-app-traffic-ui.js || err "проверка интерфейса статистики приложений"; fi
+if command -v node >/dev/null; then node tools/test-app-traffic-monitor.js || err "проверка вкладки трафика монитора"; fi
+
 echo "== Версия кэша =="
 b=$(grep -o '[0-9]\{8\}[a-z]' luci-theme-nightfall/ucode/template/themes/nightfall/header.ut | sort -u)
 echo "$b"
 [ "$(echo "$b" | wc -l)" = 1 ] || err "в header.ut разные версии кэша"
 
 echo "== Версия темы =="
-cv=$(sed -n 's/^## v\([0-9][0-9.]*\).*/\1/p' CHANGELOG.md | head -n 1)
+cv=$(sed -n 's/^## v\([^ ·]*\) ·.*/\1/p' CHANGELOG.md | head -n 1)
 vv=$(sed -n 's/.*"version"[^"]*"\([^"]*\)".*/\1/p' luci-theme-nightfall/htdocs/luci-static/nightfall/version.json)
 echo "CHANGELOG: $cv, version.json: $vv"
 [ -n "$cv" ] && [ "$cv" = "$vv" ] || err "version.json ($vv) не совпадает с верхней записью CHANGELOG.md ($cv)"
