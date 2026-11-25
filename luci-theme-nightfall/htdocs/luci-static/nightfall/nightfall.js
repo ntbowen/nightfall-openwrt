@@ -2362,7 +2362,7 @@
 	var hoverOk = window.matchMedia && window.matchMedia('(hover: hover)').matches;
 
 	function pill(box, itemSel, activeSel, follow) {
-		if (box.__nfPill || box.querySelector(':scope > .nf-pill')) return;
+		if (box.__nfPill) return;
 		var p = document.createElement('span');
 		p.className = 'nf-pill'; p.setAttribute('aria-hidden', 'true');
 		box.insertBefore(p, box.firstChild);
@@ -2401,7 +2401,7 @@
 		q = false;
 		document.querySelectorAll('.nfm-tabs:not(.nfm-diag-chips)').forEach(function (b) { pill(b, '.nfm-tab', '.nfm-tab.on', false); });
 		var nav = document.querySelector('header ul.nav:not(.dropdown-menu)');
-		if (nav) pill(nav, 'a', ':scope > li.active > a', true);
+		if (nav) pill(nav, 'a', ':scope > li.active > a', false);
 		document.querySelectorAll('input[type="range"]').forEach(function (r) { if (!r.__nfRange) range(r); });
 	}
 	function sched() { if (!q) { q = true; requestAnimationFrame(scan); } }
