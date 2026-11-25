@@ -54,7 +54,7 @@ const nf2 = new Intl.NumberFormat(NFLOC, { maximumFractionDigits: 2, minimumFrac
 
 /* card priority: lower goes first; unknown cards keep their order after the known ones */
 const PRIORITY = [
-	/Интернет|Internet|互联网/i, /^(Сеть|Network|网络|网口)$/i, /порт|Port|端口/i, /Беспровод|Wireless|Wi-?Fi|无线/i, /Топ клиентов|最多客户端|客户端排行/i, /Трафик по приложениям|应用流量/i, /Доступ в интернет|互联网连接/i/
+	/Интернет|Internet|互联网/i, /^(Сеть|Network|网络|网口)$/i, /порт|Port|端口/i, /Беспровод|Wireless|Wi-?Fi|无线/i, /Топ клиентов|最多客户端|客户端排行/i, /Трафик по приложениям|应用流量/i, /Доступ в интернет|互联网连接/i,
 	/Состояние роутера|路由器状态/, /сейчас$|^现在$|^当前/, /Лента событий|事件动态|事件流/, /Быстрые действия|快捷操作|快速操作/,
 	/^(Система|System|系统)$/i, /Температур|Temperature|温度/i, /Память|Memory|内存/i, /Хранилищ|Storage|存储/i, /DHCP|Аренд|租约/i, /DSL/i
 ];
