@@ -3715,7 +3715,7 @@ return view.extend({
 					const mac = (c.mac || '').toUpperCase(), h = hints[mac] || hints[mac.toLowerCase()] || {};
 					const deviceName = c.displayName || (!c.proxyStation ? h.name : '') || (!c.proxyStation ? (h.ipaddrs || [])[0] : '') || (!c.proxyStation ? c.ip : '') || mac;
 					const lvl = c.proxy ? 0 : c.signal >= -55 ? 4 : c.signal >= -65 ? 3 : c.signal >= -75 ? 2 : 1;
-					const link = x => x && x.rate ? nf0.format(x.rate / 1000) + _('\u00a0Мбит/с') : '–';
+					const link = x => x && x.rate ? nf0.format(x.rate / 1000) + '\u00a0' + _('Мбит/с') : '–';
 					return E('tr', { class: 'nfm-click', title: _('Показать сигнал в динамике'), click: () => { if (!c.proxy) wifiDialog(mac, deviceName, c); } }, [
 						E('td', {}, [ deviceName, (c.displayName || (!c.proxyStation && h.name)) ? E('span', { class: 'nfm-chip' }, mac) : '' ]),
 						E('td', {}, [ c.ssid, c.proxy ? E('span', { class: 'nfm-chip' }, _('за точкой доступа')) : c.proxyStation ? E('span', { class: 'nfm-chip' }, _('точка доступа / мост')) : c.band ? E('span', { class: 'nfm-chip' }, BANDS[c.band] || c.band) : '' ]),
