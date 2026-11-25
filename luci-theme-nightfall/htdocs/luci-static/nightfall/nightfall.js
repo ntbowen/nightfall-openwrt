@@ -2362,7 +2362,7 @@
 	var hoverOk = window.matchMedia && window.matchMedia('(hover: hover)').matches;
 
 	function pill(box, itemSel, activeSel, follow) {
-		if (box.__nfPill) return;
+		if (box.__nfPill || box.querySelector(':scope > .nf-pill')) return;
 		var p = document.createElement('span');
 		p.className = 'nf-pill'; p.setAttribute('aria-hidden', 'true');
 		box.insertBefore(p, box.firstChild);
