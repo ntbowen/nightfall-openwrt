@@ -2401,7 +2401,7 @@
 		q = false;
 		document.querySelectorAll('.nfm-tabs:not(.nfm-diag-chips)').forEach(function (b) { pill(b, '.nfm-tab', '.nfm-tab.on', false); });
 		var nav = document.querySelector('header ul.nav:not(.dropdown-menu)');
-		if (nav) pill(nav, 'a', ':scope > li.active > a', false);
+		if (nav) pill(nav, 'a', '.dropdown-menu li.active > a, :scope > li.active:not(:has(.dropdown-menu li.active)) > a', false);
 		document.querySelectorAll('input[type="range"]').forEach(function (r) { if (!r.__nfRange) range(r); });
 	}
 	function sched() { if (!q) { q = true; requestAnimationFrame(scan); } }
